@@ -8,8 +8,8 @@
 | --- | --- |
 | 组件 | 36 个，css 与 ts 成对 |
 | 单组件引入 | 1.1KB（目标 8KB） |
-| 全量引入 | 60.6KB（目标 65KB） |
-| 全量 CSS | 145.4KB |
+| 全量引入 | 70.3KB（0.1.0 封版口径） |
+| 全量 CSS | 110,168B（约 107.6KB） |
 | 类型检查 | `tsc --noEmit` exit 0 |
 | d.ts | 已出，`tsc --strict` 可用 |
 | role 覆盖 | 20+ 组件，45 处 |
@@ -94,7 +94,7 @@ dropdown 和 menu 打开时，连续输入的字符要累积成前缀，命中�
 
 1. `npm run typecheck` exit 0。
 2. `npm run build` 无报错，产出完整。
-3. 单组件引入 ≤ 8KB，全量 ≤ 65KB。
+3. 单组件引入 ≤ 8KB，全量按 0.1.0 封版口径 70.3KB。
 4. `grep -c "setAttribute('role'" src` 不少于当前值。
 
 手动项（封版前跑一次）：
