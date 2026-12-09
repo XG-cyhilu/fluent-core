@@ -46,7 +46,7 @@ export function FBreadcrumb(initial: FBreadcrumbOptions): FBreadcrumbHandle {
     state = { ...state, ...patch };
 
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-    else element.removeAttribute('aria-label');
+    else element.setAttribute('aria-label', '面包屑');
 
     element.replaceChildren();
     state.items.forEach((item, index) => {

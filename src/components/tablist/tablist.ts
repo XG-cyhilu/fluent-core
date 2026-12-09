@@ -13,6 +13,8 @@ export interface FTablistOptions {
   selected?: string;
   size?: 'small' | 'medium';
   ariaLabel?: string;
+  /** 对应 tabpanel 的 id；给了就给每个 tab 挂 aria-controls */
+  panelId?: string;
 }
 
 export interface FTablistHandle {
@@ -26,7 +28,10 @@ export interface FTablistHandle {
   focus(): void;
 }
 
+let tablistSeq = 0;
+
 export function FTablist(initial: FTablistOptions): FTablistHandle {
+  const seq = ++tablistSeq;
   const element = document.createElement('div');
   element.className = 'fc-tablist';
   element.setAttribute('role', 'tablist');
@@ -39,15 +44,17 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
   const render = () => {
     element.replaceChildren();
 
-    for (const tab of state.tabs) {
+    state.tabs.forEach((tab, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'fc-tab';
+      button.id = `fc-tablist-${seq}-tab-${index}`;
       button.setAttribute('role', 'tab');
       button.dataset.value = tab.value;
       button.setAttribute('aria-selected', tab.value === state.selected ? 'true' : 'false');
       button.tabIndex = tab.value === state.selected ? 0 : -1;
       button.disabled = !!tab.disabled;
+      if (state.panelId) button.setAttribute('aria-controls', state.panelId);
 
       const icon = document.createElement('span');
       icon.className = 'fc-tab__icon';
@@ -64,11 +71,11 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
       });
 
       element.append(button);
-    }
+    });
 
     element.dataset.size = state.size;
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-    else element.removeAttribute('aria-label');
+    else element.setAttribute('aria-label', '标签页');
   };
 
   const animateIndicator = (previousValue: string) => {
@@ -109,6 +116,8 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
       const selected = tab.dataset.value === state.selected;
       tab.setAttribute('aria-selected', selected ? 'true' : 'false');
       tab.tabIndex = selected ? 0 : -1;
+      if (state.panelId) tab.setAttribute('aria-controls', state.panelId);
+      else tab.removeAttribute('aria-controls');
     });
 
     if (previousSelected && previousSelected !== state.selected) {
@@ -116,14 +125,20 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
     }
   };
 
-  // 左右箭头切换选中（只抛事件，不自己改 selected）
+  // 左右箭头 / Home / End 切换选中（只抛事件，不自己改 selected）
   element.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (!keys.includes(event.key)) return;
     const enabled = state.tabs.filter((t) => !t.disabled);
     if (enabled.length === 0) return;
-    const index = Math.max(0, enabled.findIndex((t) => t.value === state.selected));
-    const delta = event.key === 'ArrowRight' ? 1 : -1;
-    const next = enabled[(index + delta + enabled.length) % enabled.length];
+    let next: FTabOption;
+    if (event.key === 'Home') next = enabled[0];
+    else if (event.key === 'End') next = enabled[enabled.length - 1];
+    else {
+      const index = Math.max(0, enabled.findIndex((t) => t.value === state.selected));
+      const delta = event.key === 'ArrowRight' ? 1 : -1;
+      next = enabled[(index + delta + enabled.length) % enabled.length];
+    }
     event.preventDefault();
     element.dispatchEvent(new CustomEvent('change', { detail: { value: next.value }, bubbles: true }));
     element.querySelector<HTMLButtonElement>(`.fc-tab[data-value="${next.value}"]`)?.focus();

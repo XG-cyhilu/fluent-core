@@ -127,6 +127,10 @@
   box-shadow: var(--shadow16);
 }
 
+.fc-dropdown__list:focus {
+  outline: none;
+}
+
 .fc-dropdown[data-open='false'] .fc-dropdown__list {
   display: none;
 }
@@ -142,7 +146,8 @@
   cursor: pointer;
 }
 
-.fc-dropdown__option:hover:not([data-disabled='true']) {
+.fc-dropdown__option:hover:not([data-disabled='true']),
+.fc-dropdown__option[data-active='true']:not([data-disabled='true']) {
   background-color: var(--colorNeutralBackground1Hover);
   color: var(--colorNeutralForeground1Hover);
 }

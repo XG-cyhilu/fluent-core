@@ -97,7 +97,7 @@ export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
     if (state.name) control.name = state.name;
     else control.removeAttribute('name');
     if (state.ariaLabel) control.setAttribute('aria-label', state.ariaLabel);
-    else control.removeAttribute('aria-label');
+    else control.setAttribute('aria-label', '搜索');
     syncFilled();
   };
 

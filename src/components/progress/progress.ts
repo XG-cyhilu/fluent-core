@@ -24,6 +24,8 @@ export function FProgress(initial: FProgressOptions = {}): FProgressHandle {
 
   const track = document.createElement('div');
   track.className = 'fc-progress__track';
+  track.setAttribute('role', 'presentation');
+  track.setAttribute('aria-hidden', 'true');
   const fill = document.createElement('div');
   fill.className = 'fc-progress__fill';
   track.append(fill);
@@ -59,10 +61,13 @@ export function FProgress(initial: FProgressOptions = {}): FProgressHandle {
       element.removeAttribute('aria-valuenow');
       element.removeAttribute('aria-valuemin');
       element.removeAttribute('aria-valuemax');
+      element.setAttribute('aria-busy', 'true');
     } else {
       element.setAttribute('aria-valuenow', String(state.value));
       element.setAttribute('aria-valuemin', '0');
       element.setAttribute('aria-valuemax', String(max));
+      element.setAttribute('aria-valuetext', `${Math.round(ratio * 100)}%`);
+      element.removeAttribute('aria-busy');
     }
 
     text.textContent = state.showText && !state.indeterminate ? `${Math.round(ratio * 100)}%` : '';

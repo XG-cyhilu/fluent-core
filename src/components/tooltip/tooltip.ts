@@ -13,16 +13,21 @@ export interface FTooltipHandle {
   update(patch: Partial<FTooltipOptions>): void;
 }
 
+let tooltipSeq = 0;
+
 export function FTooltip(initial: FTooltipOptions): FTooltipHandle {
+  const seq = ++tooltipSeq;
   const element = document.createElement('span');
   element.className = 'fc-tooltip';
 
   const surface = document.createElement('span');
   surface.className = 'fc-tooltip__surface';
+  surface.id = `fc-tooltip-${seq}`;
   surface.setAttribute('role', 'tooltip');
 
   const host = document.createElement('span');
   host.className = 'fc-tooltip__host';
+  host.setAttribute('role', 'none');
 
   element.append(surface, host);
 
@@ -30,6 +35,15 @@ export function FTooltip(initial: FTooltipOptions): FTooltipHandle {
     ...initial,
     placement: initial.placement ?? 'top',
     content: initial.content ?? null,
+  };
+
+  const linkDescribedBy = () => {
+    for (const child of Array.from(host.children)) {
+      if (!(child instanceof HTMLElement)) continue;
+      const ids = (child.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
+      if (!ids.includes(surface.id)) ids.push(surface.id);
+      child.setAttribute('aria-describedby', ids.join(' '));
+    }
   };
 
   const apply = (patch: Partial<FTooltipOptions>) => {
@@ -42,6 +56,7 @@ export function FTooltip(initial: FTooltipOptions): FTooltipHandle {
       if (Array.isArray(patch.content)) host.append(...patch.content);
       else if (patch.content) host.append(patch.content);
     }
+    linkDescribedBy();
   };
 
   apply(initial);

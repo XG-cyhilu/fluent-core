@@ -34,6 +34,8 @@ export function FToast(initial: FToastOptions): FToastHandle {
 
   const actionSlot = document.createElement('div');
   actionSlot.className = 'fc-toast__action';
+  actionSlot.setAttribute('role', 'group');
+  actionSlot.setAttribute('aria-label', '操作');
 
   element.append(iconSlot, body, actionSlot);
 
@@ -48,6 +50,10 @@ export function FToast(initial: FToastOptions): FToastHandle {
     state = { ...state, ...patch };
 
     element.dataset.intent = state.intent;
+    const alert = state.intent === 'error';
+    element.setAttribute('role', alert ? 'alert' : 'status');
+    element.setAttribute('aria-live', alert ? 'assertive' : 'polite');
+    element.setAttribute('aria-atomic', 'true');
     titleEl.textContent = state.title;
     textEl.textContent = state.text ?? '';
 

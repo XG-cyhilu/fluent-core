@@ -1,5 +1,6 @@
 // 下拉（select）。开合是纯 UI 状态，选中值只在 update({ value }) 时变。
 // 事件：change { value }、open-change { open }。
+// 键盘：ArrowDown 打开，Up/Down/Home/End 移动，Enter/Space 选中，Esc 关闭回 trigger。
 
 export interface FDropdownOption {
   value: string;
@@ -28,6 +29,8 @@ export interface FDropdownHandle {
   close(): void;
 }
 
+let dropdownSeq = 0;
+
 function chevronIcon(): SVGSVGElement {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 16 16');
@@ -55,12 +58,14 @@ function checkIcon(): SVGSVGElement {
 }
 
 export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
+  const seq = ++dropdownSeq;
   const element = document.createElement('div');
   element.className = 'fc-dropdown';
   element.dataset.open = 'false';
 
   const trigger = document.createElement('button');
   trigger.type = 'button';
+  trigger.id = `fc-dropdown-${seq}-trigger`;
   trigger.className = 'fc-dropdown__trigger fc-focusable';
   trigger.setAttribute('aria-haspopup', 'listbox');
   trigger.setAttribute('aria-expanded', 'false');
@@ -73,8 +78,12 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   trigger.append(valueEl, chevron);
 
   const list = document.createElement('ul');
+  list.id = `fc-dropdown-${seq}-list`;
   list.className = 'fc-dropdown__list';
   list.setAttribute('role', 'listbox');
+  list.tabIndex = -1;
+  list.setAttribute('aria-labelledby', trigger.id);
+  trigger.setAttribute('aria-controls', list.id);
 
   element.append(trigger, list);
 
@@ -84,17 +93,44 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
     disabled: initial.disabled ?? false,
   };
   let open = false;
+  let activeIndex = -1;
+
+  const optionEls = () => Array.from(list.querySelectorAll<HTMLElement>('.fc-dropdown__option'));
+  const enabledIndexes = () =>
+    optionEls()
+      .map((el, index) => ({ el, index }))
+      .filter(({ el }) => el.dataset.disabled !== 'true')
+      .map(({ index }) => index);
+
+  const setActive = (index: number) => {
+    const items = optionEls();
+    if (!items.length) {
+      activeIndex = -1;
+      list.removeAttribute('aria-activedescendant');
+      return;
+    }
+    const clamped = Math.max(0, Math.min(items.length - 1, index));
+    activeIndex = clamped;
+    items.forEach((item, i) => {
+      item.dataset.active = i === clamped ? 'true' : 'false';
+    });
+    const active = items[clamped];
+    if (active.id) list.setAttribute('aria-activedescendant', active.id);
+    active.scrollIntoView({ block: 'nearest' });
+  };
 
   const renderList = () => {
     list.replaceChildren();
-    for (const option of state.options) {
+    state.options.forEach((option, index) => {
       const item = document.createElement('li');
       item.className = 'fc-dropdown__option';
+      item.id = `fc-dropdown-${seq}-option-${index}`;
       item.setAttribute('role', 'option');
       item.dataset.value = option.value;
       item.dataset.selected = option.value === state.value ? 'true' : 'false';
       item.dataset.disabled = option.disabled ? 'true' : 'false';
       item.setAttribute('aria-selected', option.value === state.value ? 'true' : 'false');
+      item.setAttribute('aria-disabled', option.disabled ? 'true' : 'false');
 
       const check = checkIcon();
       check.classList.add('fc-dropdown__check');
@@ -107,13 +143,16 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
       item.append(check, label);
       item.addEventListener('click', () => {
         if (option.disabled) return;
+        activeIndex = index;
         setOpen(false);
         element.dispatchEvent(
           new CustomEvent('change', { detail: { value: option.value }, bubbles: true }),
         );
       });
       list.append(item);
-    }
+    });
+    activeIndex = -1;
+    list.removeAttribute('aria-activedescendant');
   };
 
   const setOpen = (next: boolean) => {
@@ -121,23 +160,57 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
     open = next;
     element.dataset.open = open ? 'true' : 'false';
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      const selectedIndex = state.options.findIndex((o) => o.value === state.value && !o.disabled);
+      const firstEnabled = enabledIndexes()[0] ?? 0;
+      setActive(selectedIndex >= 0 ? selectedIndex : firstEnabled);
+      list.focus({ preventScroll: true });
+    } else {
+      list.removeAttribute('aria-activedescendant');
+      activeIndex = -1;
+    }
     element.dispatchEvent(new CustomEvent('open-change', { detail: { open }, bubbles: true }));
+  };
+
+  const choose = (index: number) => {
+    const option = state.options[index];
+    if (!option || option.disabled) return;
+    setOpen(false);
+    trigger.focus();
+    element.dispatchEvent(
+      new CustomEvent('change', { detail: { value: option.value }, bubbles: true }),
+    );
+  };
+
+  const move = (delta: number) => {
+    const enabled = enabledIndexes();
+    if (!enabled.length) return;
+    const current = enabled.includes(activeIndex) ? activeIndex : enabled[0];
+    const pos = enabled.indexOf(current);
+    const next = enabled[(pos + delta + enabled.length) % enabled.length];
+    setActive(next);
   };
 
   const syncValue = () => {
     const selected = state.options.find((o) => o.value === state.value);
     valueEl.textContent = selected ? selected.label : state.placeholder ?? '';
     valueEl.dataset.placeholder = selected ? 'false' : 'true';
+    trigger.title = selected ? selected.label : state.placeholder ?? '';
   };
 
   const apply = (patch: Partial<FDropdownOptions>) => {
     state = { ...state, ...patch };
     element.dataset.size = state.size;
     trigger.disabled = !!state.disabled;
+    trigger.setAttribute('aria-disabled', state.disabled ? 'true' : 'false');
     if (state.ariaLabel) trigger.setAttribute('aria-label', state.ariaLabel);
-    else trigger.removeAttribute('aria-label');
+    else trigger.setAttribute('aria-label', '下拉框');
     syncValue();
     renderList();
+    if (open) {
+      const selectedIndex = state.options.findIndex((o) => o.value === state.value && !o.disabled);
+      setActive(selectedIndex >= 0 ? selectedIndex : enabledIndexes()[0] ?? 0);
+    }
   };
 
   trigger.addEventListener('click', () => {
@@ -146,13 +219,56 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   });
 
   trigger.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      setOpen(true);
+    if (state.disabled) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Enter' || event.key === ' ') {
+      if (!open) {
+        event.preventDefault();
+        setOpen(true);
+        if (event.key === 'ArrowUp') {
+          const enabled = enabledIndexes();
+          if (enabled.length) setActive(enabled[enabled.length - 1]);
+        }
+      }
     }
-    if (event.key === 'Escape' && open) {
-      event.preventDefault();
-      setOpen(false);
+  });
+
+  list.addEventListener('keydown', (event) => {
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        move(1);
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        move(-1);
+        break;
+      case 'Home':
+        event.preventDefault();
+        if (enabledIndexes().length) setActive(enabledIndexes()[0]);
+        break;
+      case 'End': {
+        event.preventDefault();
+        const enabled = enabledIndexes();
+        if (enabled.length) setActive(enabled[enabled.length - 1]);
+        break;
+      }
+      case 'Enter':
+      case ' ':
+        event.preventDefault();
+        choose(activeIndex);
+        break;
+      case 'Escape':
+        if (open) {
+          event.preventDefault();
+          setOpen(false);
+          trigger.focus();
+        }
+        break;
+      case 'Tab':
+        if (open) setOpen(false);
+        break;
+      default:
+        break;
     }
   });
 
@@ -161,7 +277,10 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
     if (!element.contains(event.target as Node)) setOpen(false);
   };
   const onDocKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      trigger.focus();
+    }
   };
   const watchOutside = () => {
     document.addEventListener('pointerdown', onDocPointerDown);

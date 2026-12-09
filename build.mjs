@@ -96,7 +96,11 @@ function buildCss() {
 cleanJs(join(root, 'dist'));
 
 await esbuild.build({
-  entryPoints: { index: join(root, 'src/index.ts'), ...componentEntries() },
+  entryPoints: {
+    index: join(root, 'src/index.ts'),
+    'tokens/tokens': join(root, 'src/tokens/tokens.ts'),
+    ...componentEntries(),
+  },
   outdir: join(root, 'dist'),
   bundle: true,
   splitting: true,

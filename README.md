@@ -50,6 +50,21 @@ import 'fluent-core/css';           // 全部样式
 
 深色主题给 `<html>` 或任意容器加 `data-theme="dark"`；不写则跟随系统（`prefers-color-scheme`）。TS 一行不用动。
 
+## 无障碍
+
+复合控件按原生语义补齐 ARIA 与键盘，鼠标行为不变：
+
+- `dropdown`：`aria-haspopup/expanded/controls`、`role=listbox` + `option`，打开后焦点在列表上，用 `aria-activedescendant` 移动；Up/Down/Home/End、Enter/Space 选中、Esc 关闭回 trigger。
+- `tablist`：`role=tablist` + `tab`，`panelId` 决定 `aria-controls`；Left/Right/Home/End 切换，roving `tabindex`。
+- `menu` / 右键菜单：`menu` + `menuitem(/checkbox)`，Up/Down/Home/End、首字母跳转；右键菜单打开进第一项，Esc 关闭并归还焦点。
+- `panel`：`role=dialog` + `aria-modal` + `aria-labelledby`，打开进第一个可聚焦元素，Tab 在内部循环，Esc 走 `dismiss`，关闭归还焦点。
+- `progress` / `spinner`：`role=progressbar`，不确定态 `aria-busy`；`toast` / `message-bar`：错误/警告 `role=alert`，其余 `role=status` + `aria-live`。
+- `tooltip`：气泡 `role=tooltip` + 唯一 `id`，触发元素 `aria-describedby` 指过去。
+- `field` 自动把 label、hint、validation 和输入框用 `for` / `aria-describedby` / `aria-invalid` 串起来；`search-box` 默认 `aria-label=搜索`。
+- `list` 默认 `role=list` + `listitem`；要可选中就传 `role='listbox'`，条目传 `role='option'`。
+
+键盘与读屏断言跑在 jsdom 里，覆盖上面八类复合控件。
+
 ## 命令
 
 ```bash

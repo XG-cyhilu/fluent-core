@@ -16,6 +16,18 @@
     "./css/tokens": "./dist/css/tokens.css",
     "./css/core": "./dist/css/core.css",
     "./css/*": "./dist/css/components/*.css",
+    "./tokens": {
+      "types": "./dist/tokens/tokens.d.ts",
+      "import": "./dist/tokens/tokens.js"
+    },
+    "./list-item": {
+      "types": "./dist/components/list-item/list.d.ts",
+      "import": "./dist/components/list-item/list.js"
+    },
+    "./switch": {
+      "types": "./dist/components/toggle/switch.d.ts",
+      "import": "./dist/components/toggle/switch.js"
+    },
     "./*": {
       "types": "./dist/components/*/*.d.ts",
       "import": "./dist/components/*/*.js"
@@ -34,5 +46,8 @@
   "devDependencies": {
     "esbuild": "^0.25.10",
     "typescript": "^5.7.3"
+  },
+  "dependencies": {
+    "fluent-core": "file:"
   }
 }

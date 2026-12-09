@@ -27,6 +27,8 @@ export interface FListOptions {
   size?: 'small' | 'medium';
   gap?: boolean;
   ariaLabel?: string;
+  /** 可选中列表传 listbox，静态列表保持 list */
+  role?: 'list' | 'listbox';
 }
 
 export interface FListHandle {
@@ -39,9 +41,10 @@ export function FList(initial: FListOptions = {}): FListHandle {
   element.className = 'fc-list';
   element.setAttribute('role', 'list');
 
-  let state: Required<Pick<FListOptions, 'size' | 'gap'>> & FListOptions = {
+  let state: Required<Pick<FListOptions, 'size' | 'gap' | 'role'>> & FListOptions = {
     size: 'medium',
     gap: false,
+    role: 'list',
     ...initial,
   };
 
@@ -49,6 +52,7 @@ export function FList(initial: FListOptions = {}): FListHandle {
     state = { ...state, ...patch };
     element.dataset.size = state.size;
     element.dataset.gap = state.gap ? 'true' : 'false';
+    element.setAttribute('role', state.role);
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
     else element.removeAttribute('aria-label');
   };
@@ -83,7 +87,7 @@ export function FListItem(initial: FListItemOptions): FListItemHandle {
     ...initial,
     selected: initial.selected ?? false,
     disabled: initial.disabled ?? false,
-    role: initial.role ?? 'option',
+    role: initial.role ?? 'listitem',
   };
   let icon: Node | null = null;
   let end: Node | null = null;
@@ -94,8 +98,13 @@ export function FListItem(initial: FListItemOptions): FListItemHandle {
     element.setAttribute('role', state.role);
     element.dataset.selected = state.selected ? 'true' : 'false';
     element.dataset.disabled = state.disabled ? 'true' : 'false';
-    element.setAttribute('aria-selected', state.selected ? 'true' : 'false');
-    element.tabIndex = state.disabled ? -1 : 0;
+    const selectable = state.role === 'option' || state.role === 'menuitem';
+    if (selectable) element.setAttribute('aria-selected', state.selected ? 'true' : 'false');
+    else element.removeAttribute('aria-selected');
+    if (state.role === 'option') element.setAttribute('aria-disabled', state.disabled ? 'true' : 'false');
+    else element.removeAttribute('aria-disabled');
+    if (selectable) element.tabIndex = state.disabled ? -1 : 0;
+    else element.removeAttribute('tabindex');
 
     primary.textContent = state.primary;
     secondary.textContent = state.secondary ?? '';

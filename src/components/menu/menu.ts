@@ -81,8 +81,9 @@ function renderItems(
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'fc-menu__item';
-    button.setAttribute('role', 'menuitemcheckbox');
-    button.setAttribute('aria-checked', item.checked ? 'true' : 'false');
+    const checkable = item.checked !== undefined;
+    button.setAttribute('role', checkable ? 'menuitemcheckbox' : 'menuitem');
+    if (checkable) button.setAttribute('aria-checked', item.checked ? 'true' : 'false');
     button.disabled = !!item.disabled;
     button.dataset.id = item.id;
 
@@ -113,6 +114,49 @@ function renderItems(
   }
 }
 
+/** 菜单键盘导航：只在启用的 menuitem 之间移动焦点。 */
+function menuKeydown(container: HTMLElement, event: KeyboardEvent): boolean {
+  const items = Array.from(container.querySelectorAll<HTMLButtonElement>('.fc-menu__item')).filter(
+    (item) => !item.disabled,
+  );
+  if (!items.length) return false;
+  const current = items.indexOf(document.activeElement as HTMLButtonElement);
+  let next = current;
+  switch (event.key) {
+    case 'ArrowDown':
+      next = current < 0 ? 0 : (current + 1) % items.length;
+      break;
+    case 'ArrowUp':
+      next = current < 0 ? items.length - 1 : (current - 1 + items.length) % items.length;
+      break;
+    case 'Home':
+      next = 0;
+      break;
+    case 'End':
+      next = items.length - 1;
+      break;
+    default:
+      return false;
+  }
+  event.preventDefault();
+  items[next].focus();
+  return true;
+}
+
+/** 首字母跳转。 */
+function menuTypeahead(container: HTMLElement, key: string): boolean {
+  if (key.length !== 1) return false;
+  const items = Array.from(container.querySelectorAll<HTMLButtonElement>('.fc-menu__item')).filter(
+    (item) => !item.disabled,
+  );
+  const start = Math.max(0, items.indexOf(document.activeElement as HTMLButtonElement) + 1);
+  const ordered = [...items.slice(start), ...items.slice(0, start)];
+  const hit = ordered.find((item) => (item.textContent ?? '').trim().toLowerCase().startsWith(key.toLowerCase()));
+  if (!hit) return false;
+  hit.focus();
+  return true;
+}
+
 export function FMenu(initial: FMenuOptions): FMenuHandle {
   const element = document.createElement('div');
   element.className = 'fc-menu';
@@ -125,10 +169,14 @@ export function FMenu(initial: FMenuOptions): FMenuHandle {
   };
 
   const apply = (patch: Partial<FMenuOptions>) => {
+    const activeId =
+      element.contains(document.activeElement) && document.activeElement instanceof HTMLElement
+        ? document.activeElement.dataset.id
+        : undefined;
     state = { ...state, ...patch };
     element.dataset.size = state.size;
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-    else element.removeAttribute('aria-label');
+    else element.setAttribute('aria-label', '菜单');
 
     renderItems(element, state.items, (item) => {
       const checked = state.toggleChecked && item.checked !== undefined ? !item.checked : !!item.checked;
@@ -136,9 +184,24 @@ export function FMenu(initial: FMenuOptions): FMenuHandle {
         new CustomEvent<FMenuSelectDetail>('select', { detail: { id: item.id, checked }, bubbles: true }),
       );
     });
+
+    if (activeId) {
+      element.querySelector<HTMLButtonElement>(`.fc-menu__item[data-id="${activeId}"]`)?.focus();
+    }
   };
 
   apply(initial);
+
+  element.addEventListener('keydown', (event) => {
+    if (menuKeydown(element, event)) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      element.dispatchEvent(new CustomEvent('close', { bubbles: true }));
+      (document.activeElement as HTMLElement | null)?.blur();
+      return;
+    }
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) menuTypeahead(element, event.key);
+  });
 
   return {
     element,
@@ -178,6 +241,7 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
   menu.hidden = true;
   document.body.append(menu);
 
+  let restoreTarget: HTMLElement | null = null;
   let state: FContextMenuOptions & Required<Pick<FContextMenuOptions, 'size' | 'toggleChecked'>> = {
     ...initial,
     size: initial.size ?? 'medium',
@@ -186,11 +250,13 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
 
   const close = () => {
     if (menu.hidden) return;
+    const hadFocus = menu.contains(document.activeElement);
     menu.hidden = true;
     document.removeEventListener('pointerdown', onOutside, true);
     document.removeEventListener('keydown', onKey, true);
     window.removeEventListener('scroll', close, true);
     window.removeEventListener('resize', close);
+    if (hadFocus && restoreTarget) restoreTarget.focus();
   };
 
   function onOutside(event: PointerEvent) {
@@ -204,7 +270,7 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
   const render = () => {
     menu.dataset.size = state.size;
     if (state.ariaLabel) menu.setAttribute('aria-label', state.ariaLabel);
-    else menu.removeAttribute('aria-label');
+    else menu.setAttribute('aria-label', '上下文菜单');
 
     renderItems(menu, state.items, (item) => {
       const checked = state.toggleChecked && item.checked !== undefined ? !item.checked : !!item.checked;
@@ -216,6 +282,7 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
   };
 
   const openAt = (x: number, y: number) => {
+    restoreTarget = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     render();
     menu.hidden = false;
     menu.style.left = `${x}px`;
@@ -230,11 +297,23 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
       menu.style.top = `${Math.max(margin, window.innerHeight - rect.height - margin)}px`;
     }
 
+    menu.querySelector<HTMLButtonElement>('.fc-menu__item:not(:disabled)')?.focus();
+
     document.addEventListener('pointerdown', onOutside, true);
     document.addEventListener('keydown', onKey, true);
     window.addEventListener('scroll', close, true);
     window.addEventListener('resize', close);
   };
+
+  menu.addEventListener('keydown', (event) => {
+    if (menuKeydown(menu, event)) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) menuTypeahead(menu, event.key);
+  });
 
   element.addEventListener('contextmenu', (event) => {
     event.preventDefault();

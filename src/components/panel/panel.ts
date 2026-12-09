@@ -38,7 +38,10 @@ function dismissIcon(): SVGSVGElement {
   return svg;
 }
 
+let panelSeq = 0;
+
 export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
+  const seq = ++panelSeq;
   const element = document.createElement('div');
   element.className = 'fc-panel';
   element.dataset.open = initial.open ? 'true' : 'false';
@@ -47,16 +50,21 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
 
   const backdrop = document.createElement('div');
   backdrop.className = 'fc-panel__backdrop';
+  backdrop.setAttribute('role', 'presentation');
+  backdrop.setAttribute('aria-hidden', 'true');
 
   const surface = document.createElement('div');
   surface.className = 'fc-panel__surface';
   surface.setAttribute('role', 'dialog');
   surface.setAttribute('aria-modal', 'true');
+  surface.id = `fc-panel-${seq}`;
+  surface.tabIndex = -1;
 
   const header = document.createElement('div');
   header.className = 'fc-panel__header';
   const titleEl = document.createElement('div');
   titleEl.className = 'fc-panel__title';
+  titleEl.id = `fc-panel-${seq}-title`;
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'fc-icon-btn fc-control';
@@ -86,7 +94,22 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
     ...initial,
   };
 
+  let restoreFocus: HTMLElement | null = null;
+
+  const focusables = (): HTMLElement[] =>
+    Array.from(
+      surface.querySelectorAll<HTMLElement>(
+        'button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => !el.hidden && !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true');
+
+  const focusFirst = () => {
+    const first = focusables()[0] ?? surface;
+    first.focus({ preventScroll: true });
+  };
+
   const apply = (patch: Partial<FPanelOptions>) => {
+    const wasOpen = state.open;
     state = { ...state, ...patch };
 
     element.dataset.open = state.open ? 'true' : 'false';
@@ -97,12 +120,12 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
     titleEl.textContent = state.title ?? '';
     closeBtn.hidden = !state.dismissible;
 
-    const labelId = `${element.className}-label`;
     if (state.title) {
-      titleEl.id = titleEl.id || labelId;
       surface.setAttribute('aria-labelledby', titleEl.id);
+      surface.removeAttribute('aria-label');
     } else {
       surface.removeAttribute('aria-labelledby');
+      surface.setAttribute('aria-label', '面板');
     }
 
     if ('content' in patch) {
@@ -114,6 +137,14 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
       footer.replaceChildren();
       if (patch.footer) footer.append(patch.footer);
     }
+
+    if (state.open && !wasOpen) {
+      restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      requestAnimationFrame(focusFirst);
+    } else if (!state.open && wasOpen) {
+      restoreFocus?.focus({ preventScroll: true });
+      restoreFocus = null;
+    }
   };
 
   const dismiss = () => {
@@ -122,6 +153,32 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
 
   closeBtn.addEventListener('click', dismiss);
   backdrop.addEventListener('click', dismiss);
+
+  element.addEventListener('keydown', (event) => {
+    if (!state.open) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      dismiss();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) {
+      event.preventDefault();
+      surface.focus();
+      return;
+    }
+    const first = items[0];
+    const last = items[items.length - 1];
+    const outside = !surface.contains(document.activeElement);
+    if (event.shiftKey && (document.activeElement === first || outside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || outside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
 
   apply({ content: initial.content, footer: initial.footer });
 

@@ -237,6 +237,11 @@ const feedbackCard = FCard({
 });
 
 // ---------- 列表与导航 ----------
+const tabsPanel = document.createElement('div');
+tabsPanel.id = 'demo-tabs-panel';
+tabsPanel.setAttribute('role', 'tabpanel');
+tabsPanel.tabIndex = 0;
+
 const tabs = FTablist({
   tabs: [
     { value: 'all', label: '全部' },
@@ -244,9 +249,13 @@ const tabs = FTablist({
     { value: 'archive', label: '归档', disabled: false },
   ],
   selected: 'all',
+  panelId: tabsPanel.id,
+  ariaLabel: '文件视图',
 });
 tabs.addEventListener('change', (event) => {
   tabs.update({ selected: (event as CustomEvent<{ value: string }>).detail.value });
+  const active = tabs.element.querySelector<HTMLElement>('[aria-selected="true"]');
+  if (active?.id) tabsPanel.setAttribute('aria-labelledby', active.id);
 });
 
 const list = FList({ gap: true });
@@ -273,9 +282,13 @@ group.element.append(avatar.element, avatarImage.element, FAvatar({ name: '李�
 
 const tooltip = FTooltip({ text: '刷新会丢掉未保存的改动', content: FButton({ label: '刷新', appearance: 'subtle', icon: svg(ICONS.sun) }).element });
 
+tabsPanel.append(list.element);
+const activeTab = tabs.element.querySelector<HTMLElement>('[aria-selected="true"]');
+if (activeTab?.id) tabsPanel.setAttribute('aria-labelledby', activeTab.id);
+
 const listCard = FCard({
   appearance: 'outline',
-  content: [tabs.element, list.element, row(group.element, tooltip.element)],
+  content: [tabs.element, tabsPanel, row(group.element, tooltip.element)],
 });
 
 // ---------- 面板 ----------

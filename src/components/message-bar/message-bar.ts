@@ -56,6 +56,8 @@ export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle
 
   const actions = document.createElement('div');
   actions.className = 'fc-message-bar__actions';
+  actions.setAttribute('role', 'group');
+  actions.setAttribute('aria-label', '操作');
 
   const dismissBtn = document.createElement('button');
   dismissBtn.type = 'button';
@@ -77,6 +79,10 @@ export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle
     state = { ...state, ...patch };
 
     element.dataset.intent = state.intent;
+    const urgent = state.intent === 'error' || state.intent === 'warning';
+    element.setAttribute('role', urgent ? 'alert' : 'status');
+    element.setAttribute('aria-live', urgent ? 'assertive' : 'polite');
+    element.setAttribute('aria-atomic', 'true');
     titleEl.textContent = state.title ?? '';
     bodyEl.textContent = state.body ?? '';
     dismissBtn.hidden = !state.dismissible;

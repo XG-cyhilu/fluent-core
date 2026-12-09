@@ -37,11 +37,11 @@ export function FSpinner(initial: FSpinnerOptions = {}): FSpinnerHandle {
   const apply = (patch: Partial<FSpinnerOptions>) => {
     state = { ...state, ...patch };
     element.dataset.size = state.size;
+    element.setAttribute('aria-busy', 'true');
     label.textContent = state.label ?? '';
 
-    const name = state.ariaLabel ?? state.label;
-    if (name) element.setAttribute('aria-label', name);
-    else element.removeAttribute('aria-label');
+    const name = state.ariaLabel ?? state.label ?? '加载中';
+    element.setAttribute('aria-label', name);
   };
 
   apply(initial);
