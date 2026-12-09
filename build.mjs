@@ -83,7 +83,12 @@ function buildCss() {
   writeCss(join(root, 'dist/css/tokens.css'), readCss([join(root, 'src/tokens/tokens.css')]));
   writeCss(join(root, 'dist/css/core.css'), readCss(coreFiles));
   for (const section of componentSections) {
-    writeCss(join(root, 'dist/css/components', `${section.name}.css`), readCss(section.files));
+    // 单组件 CSS 自带 token/core 依赖，外面只引一个文件也不会缺变量
+    const body = readCss(section.files);
+    writeCss(
+      join(root, 'dist/css/components', `${section.name}.css`),
+      `@import '../tokens.css';\n@import '../core.css';\n${body}`,
+    );
   }
   return all.length;
 }

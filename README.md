@@ -6,14 +6,15 @@ Fluent 2 的原生 TS 控件层。零依赖，不绑框架，给 WebView2 壳 / 
 
 ## 三条纪律
 
-1. **零依赖**：产物里只有自己的代码和 CSS（`dist/fluent-core.js` 里 0 个 `from "..."`）。
+1. **零依赖**：产物里只有自己的代码和 CSS（`dist/` 里没有一条指向外部包的 `from`）。
 2. **受控**：组件内部不存业务状态。值靠 `update()` 灌进来，交互靠事件抛出去。
 3. **主题只走 CSS 变量**：任何色值都不写在 TS 里。换肤 = 换一份 `tokens.css`。
 
 ## 用法
 
 ```ts
-import { FButton } from './fluent-core.js';
+import { FButton } from 'fluent-core';
+import 'fluent-core/css/button';
 
 const btn = FButton({ label: '确定', appearance: 'primary' });
 root.append(btn.element);
@@ -21,11 +22,30 @@ btn.addEventListener('click', () => save());
 btn.update({ label: '保存中…', disabled: true });
 ```
 
-样式两份一起引：
+按需只拿一个组件，JS 和 CSS 都走子路径；组件 CSS 自带 token/core 依赖，不用另外补：
+
+```ts
+import { FButton } from 'fluent-core/button';
+import 'fluent-core/css/button';
+```
+
+想一次全量引入：
+
+```ts
+import { FButton, FCard, FMenu } from 'fluent-core';
+import 'fluent-core/css';           // 全部样式
+// import 'fluent-core/css/tokens'; // 只要变量
+// import 'fluent-core/css/core';   // 只要 reset / 焦点 / 动效
+```
+
+直接挂 DOM 也行：
 
 ```html
-<link rel="stylesheet" href="./dist/fluent-core.css" />
-<script type="module" src="./dist/fluent-core.js"></script>
+<link rel="stylesheet" href="./node_modules/fluent-core/dist/fluent-core.css" />
+<script type="module">
+  import { FButton } from './node_modules/fluent-core/dist/index.js';
+  document.body.append(FButton({ label: '确定' }).element);
+</script>
 ```
 
 深色主题给 `<html>` 或任意容器加 `data-theme="dark"`；不写则跟随系统（`prefers-color-scheme`）。TS 一行不用动。
@@ -36,7 +56,7 @@ btn.update({ label: '保存中…', disabled: true });
 npm install
 npm run tokens     # 生成 src/tokens/tokens.css
 npm run typecheck  # tsc --noEmit
-npm run build      # dist/fluent-core.js + dist/fluent-core.css
+npm run build      # dist/index.js + dist/components/** + dist/css/** + dist/fluent-core.css
 npm run demo       # 构建 demo/app.js
 node scripts/serve.mjs 8123   # 本地预览 http://127.0.0.1:8123/demo/index.html
 ```
