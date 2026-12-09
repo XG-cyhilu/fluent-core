@@ -157,3 +157,6 @@ export type {
 
 export { token, fcVar, FC_PREFIX } from './tokens/tokens';
 export type { TokenName, FluentSize } from './tokens/tokens';
+
+export { setFluentLabels } from './core/labels';
+export type { FFluentLabels } from './core/labels';

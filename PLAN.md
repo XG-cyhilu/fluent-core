@@ -1,155 +1,124 @@
 # fluent-core 交付计划
 
-## 现状
+版本 0.1.0 · 下一步是封版，不是继续加组件。
 
-- 37 个组件，css 与 ts 成对，`src` 结构符合约定。
-- 视觉实现已达规范：圆角 4px、字重仅 regular/semibold、状态走 token 变体、尺寸三档、`prefers-reduced-motion` 有处理。
-- 交付层缺口：`dist` 只有 `fluent-core.js`（99.9KB）和 `fluent-core.css`（164.5KB），无类型声明、无入口声明、无压缩、无法按需。
+## 现状（实测）
 
-一句话：**自己用够，给别人用不够。**
+| 项 | 值 |
+| --- | --- |
+| 组件 | 36 个，css 与 ts 成对 |
+| 单组件引入 | 1.1KB（目标 8KB） |
+| 全量引入 | 60.6KB（目标 65KB） |
+| 全量 CSS | 145.4KB |
+| 类型检查 | `tsc --noEmit` exit 0 |
+| d.ts | 已出，`tsc --strict` 可用 |
+| role 覆盖 | 20+ 组件，45 处 |
+| 无 `as any` / `@ts-ignore` / `TODO` | 成立 |
 
-## 目标
+## 已完成（不要再动）
 
-一个别的项目 `npm i` 之后能直接跑的状态：
+1. 拼写修复：`FBadgeAppearance`。
+2. 压缩：JS minify、CSS 去注释。
+3. 入口：`main` / `module` / `types` / `exports`，含按组件子路径与分段 CSS。
+4. 类型声明：`tsconfig.build.json` + `tsc -p`。
+5. 无障碍主体：8 个必须补的组件全做，8 个顺带补的做了 7 个。
+
+已做对的关键点，改动时不要破坏：
+
+- dropdown 用 `aria-activedescendant`，不是把焦点塞进选项；
+- panel 有 `aria-modal`、焦点循环、`restoreFocus`；
+- tablist 有 roving tabindex（选中 0，其余 -1）；
+- progress 不确定态去掉 `aria-valuenow` 并给 `aria-busy`。
+
+## 剩余四件
+
+### 1. tabpanel 的 role 写进文档（30 分钟）
+
+库只给 tab 挂了 `aria-controls`，面板的 `role="tabpanel"` 必须由使用方加。现在没写清，接进项目会断。
+
+README 加一段：
+
+```html
+<div id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+```
+
+并给一个完整的 tablist + panel 配对示例。
+
+### 2. aria-label 默认值改成可配置（2 小时）
+
+现在 dropdown 默认“下拉框”、tablist 默认“标签页”，是硬编码中文。多语言项目接不进去。
+
+做法：加一个模块级配置
 
 ```ts
-import { FButton } from 'fluent-core/button';
-import 'fluent-core/css/button';
+import { setFluentLabels } from 'fluent-core';
+
+setFluentLabels({ dropdown: 'Dropdown', tablist: 'Tabs', spinner: 'Loading' });
 ```
 
-且 TS 有类型、体积按需、压缩后全量 JS ≤ 30KB。
+各组件读取时优先用 options 里传的 `ariaLabel`，其次读全局配置，最后才用内置中文默认值。三层优先级，不要改结构。
 
-## 五件事
+### 3. typeahead（半天）
 
-### 1. 修拼写（1 分钟）
+dropdown 和 menu 打开时，连续输入的字符要累积成前缀，命中第一个以此开头的项并移动高亮。判定窗口 300ms，超时清空 buffer。
 
-`src/index.ts` 第 49 行：
+只做首字符匹配，不要求拼音和模糊。这是 PLAN 里欠的一项。
 
-```ts
-FBadeAppearance,   // 改成 FBadgeAppearance
-```
+### 4. token 裁剪（2 小时）
 
-### 2. minify（5 分钟）
+`tokens.css` 45.2KB，定义 477 个变量，实际引用 163 个。
 
-`build.mjs` 两处 build 都加：
+`gen-tokens.mjs` 扫一遍 `src/components/**/*.css` 和 `src/core/*.css`，收集 `var(--x)` 的名字，只输出被引用到的定义。
 
-```js
-minify: true,
-```
+两个坑：
 
-CSS 合并时顺手做一次基础压缩：去掉注释头和多余空行即可，不要引入依赖。
+- `--fc-*` 是运行时变量（`--fc-progressValue` 等），不在 tokens 里，别误删也别补。
+- `var(--x, fallback)` 里的 fallback 不算引用，但变量名要算。
 
-### 3. 入口与类型声明（15 分钟）
-
-`package.json` 增加：
-
-```json
-"main": "./dist/index.js",
-"module": "./dist/index.js",
-"types": "./dist/index.d.ts",
-"exports": {
-  ".": {
-    "types": "./dist/index.d.ts",
-    "import": "./dist/index.js"
-  },
-  "./css": "./dist/fluent-core.css",
-  "./css/tokens": "./dist/css/tokens.css",
-  "./css/core": "./dist/css/core.css",
-  "./css/*": "./dist/css/components/*.css",
-  "./*": {
-    "types": "./dist/components/*/*.d.ts",
-    "import": "./dist/components/*/*.js"
-  }
-}
-```
-
-`types` 必须排在 `import` 前面，否则 TS 解析不到。
-
-### 4. 出 d.ts（30 分钟）
-
-`tsconfig` 是 `noEmit: true`，所以 esbuild 不管类型。新建 `tsconfig.build.json`：
-
-```json
-{
-  "extends": "./tsconfig.json",
-  "compilerOptions": {
-    "noEmit": false,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "outDir": "dist"
-  },
-  "include": ["src/**/*.ts"]
-}
-```
-
-`package.json`：
-
-```json
-"build": "node build.mjs && tsc -p tsconfig.build.json"
-```
-
-产物会保持目录结构，即 `dist/components/button/button.d.ts`，与上面 exports 的 `./dist/components/*/*.d.ts` 对得上。
-
-### 5. 多入口与按需 CSS（约 4 小时）
-
-**JS 多入口**：`build.mjs` 里遍历组件目录，按实际 ts 文件名建 entry（注意 `list-item` 目录里是 `list.ts`，不能按目录名猜）：
-
-```js
-const compEntries = {};
-for (const dir of readdirSync(join(root, 'src/components'), { withFileTypes: true })) {
-  if (!dir.isDirectory()) continue;
-  for (const f of readdirSync(join(root, 'src/components', dir.name))) {
-    if (!f.endsWith('.ts')) continue;
-    const base = f.replace(/\.ts$/, '');
-    compEntries[`components/${dir.name}/${base}`] = join(root, 'src/components', dir.name, f);
-  }
-}
-
-await esbuild.build({
-  entryPoints: { index: join(root, 'src/index.ts'), ...compEntries },
-  outdir: join(root, 'dist'),
-  bundle: true,
-  splitting: true,
-  format: 'esm',
-  minify: true,
-  target: 'es2020',
-  legalComments: 'none',
-});
-```
-
-`splitting: true` 会把共享代码抽成 chunk，避免每个组件各带一份 tokens 逻辑。**必须用 `outdir`，不能再用 `outfile`。**
-
-**CSS 分段**：与 JS 同结构，产出三份：
-
-- `dist/css/tokens.css`
-- `dist/css/core.css`
-- `dist/css/components/<name>.css`
-
-同时保留 `dist/fluent-core.css` 全量版，给不想按需的人用。
+预期：全量 CSS 145KB → 110KB 以下，单组件 CSS 45KB → 10KB 左右。
 
 ## 顺序与工时
 
-| 步骤 | 内容 | 工时 |
-| --- | --- | --- |
-| 1 | 修拼写 | 1 分钟 |
-| 2 | minify | 5 分钟 |
-| 3 | exports / types | 15 分钟 |
-| 4 | d.ts | 30 分钟 |
-| 5 | 多入口 + 按需 CSS | 4 小时 |
+| 顺序 | 内容 | 工时 | 理由 |
+| --- | --- | --- | --- |
+| 1 | tabpanel 文档 | 30 分钟 | 零成本，防接入翻车 |
+| 2 | aria-label 可配置 | 2 小时 | 会碰所有组件，早做早稳 |
+| 3 | typeahead | 半天 | 纯增量，最后做不影响别的 |
+| 4 | token 裁剪 | 2 小时 | 只改生成脚本，放最后 |
 
-1–4 做完就能给别人用了，第 5 步是把体积压下来的优化。
+合计约 1 天。
 
 ## 验收
 
-1. `npm run build` 一次通过，产出 `dist/index.js`、`dist/index.d.ts`、`dist/fluent-core.css`、`dist/components/*/*.js`、`dist/components/*/*.d.ts`。
-2. 新建一个 TS 测试项目，`import { FButton } from 'fluent-core/button'` 能运行，`appearance` 有类型提示。
-3. 只引一个组件时，实际载入 JS ≤ 8KB（压缩后）。
-4. 只引 `css/button` 时，样式完整，无缺 token。
-5. `dist/index.js` 压缩后 ≤ 30KB。
+自动项（每次改完都跑）：
+
+1. `npm run typecheck` exit 0。
+2. `npm run build` 无报错，产出完整。
+3. 单组件引入 ≤ 8KB，全量 ≤ 65KB。
+4. `grep -c "setAttribute('role'" src` 不少于当前值。
+
+手动项（封版前跑一次）：
+
+1. Tab 走完全页，焦点环可见，鼠标点击不亮框。
+2. dropdown：Up/Down 移动、Enter 选中、Esc 关闭且焦点回 trigger。
+3. tablist：Left/Right 切换，面板跟着换，只有选中项能被 Tab 到。
+4. menu：打开后焦点进第一项，Up/Down 移动，Esc 回焦点。
+5. panel：连按 Tab 十次，焦点不跑出面板。
+6. Narrator 抽查 dropdown、tablist、panel 三个，能读出完整状态。
+7. 鼠标回归：所有点击行为和视觉状态与改前一致。
+
+## 封版条件（0.1.0 → 1.0.0）
+
+1. 36 个组件全部有 role 与键盘路径。
+2. 上述手动项全部通过。
+3. README 有：安装、按需引入、CSS 分段引入、tabpanel 配对、label 配置。
+4. button / text-field / list 三个的 props 面冻结，之后只加不改。
+5. 至少一个真实项目接入并跑通（Visual Desktop 的桌面层或启动器的设置页）。
 
 ## 不做
 
-- 不发 npm。先本地目录 / git 依赖。
-- 不做 CJS 版本，只出 ESM。
-- 不做 SSR，组件依赖 DOM。
-- 不为体积做代码拆分以外的事，比如按需注册。
+- 不加新组件。要加，先证明两个以上项目需要。
+- 不发 npm，先本地目录 / git 依赖。
+- 不出 CJS，不做 SSR。
+- 不做拼音/模糊搜索。
+- 不为无障碍重写组件结构，只补属性与键盘。

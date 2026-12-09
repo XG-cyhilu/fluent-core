@@ -1,6 +1,9 @@
 // 菜单 + 右键菜单。选中/勾选只抛事件，真实动作在外面接。
 // 右键菜单自己管定位（纯 UI 状态），不做子菜单、不做动画排队。
 
+import { fLabel } from '../../core/labels';
+import { createTypeahead } from '../../core/typeahead';
+
 export type FMenuItemKind = 'item' | 'divider' | 'header';
 
 export interface FMenuItem {
@@ -152,18 +155,16 @@ function menuKeydown(container: HTMLElement, event: KeyboardEvent): boolean {
   return true;
 }
 
-/** 首字母跳转。 */
-function menuTypeahead(container: HTMLElement, key: string): boolean {
-  if (key.length !== 1) return false;
-  const items = Array.from(container.querySelectorAll<HTMLButtonElement>('.fc-menu__item')).filter(
-    (item) => !item.disabled,
+/** 首字母/前缀跳转，300ms 内累积。 */
+function createMenuTypeahead(container: HTMLElement) {
+  const items = () => Array.from(container.querySelectorAll<HTMLButtonElement>('.fc-menu__item')).filter((item) => !item.disabled);
+  const index = () => items().indexOf(document.activeElement as HTMLButtonElement);
+  return createTypeahead(
+    items,
+    (item) => (item.textContent ?? '').trim(),
+    (item) => item.focus(),
+    index,
   );
-  const start = Math.max(0, items.indexOf(document.activeElement as HTMLButtonElement) + 1);
-  const ordered = [...items.slice(start), ...items.slice(0, start)];
-  const hit = ordered.find((item) => (item.textContent ?? '').trim().toLowerCase().startsWith(key.toLowerCase()));
-  if (!hit) return false;
-  hit.focus();
-  return true;
 }
 
 export function FMenu(initial: FMenuOptions): FMenuHandle {
@@ -184,8 +185,7 @@ export function FMenu(initial: FMenuOptions): FMenuHandle {
         : undefined;
     state = { ...state, ...patch };
     element.dataset.size = state.size;
-    if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-    else element.setAttribute('aria-label', '菜单');
+    element.setAttribute('aria-label', fLabel('menu', state.ariaLabel));
 
     renderItems(element, state.items, (item) => {
       const checked = state.toggleChecked && item.checked !== undefined ? !item.checked : !!item.checked;
@@ -201,6 +201,7 @@ export function FMenu(initial: FMenuOptions): FMenuHandle {
 
   apply(initial);
 
+  const typeahead = createMenuTypeahead(element);
   element.addEventListener('keydown', (event) => {
     if (menuKeydown(element, event)) return;
     if (event.key === 'Escape') {
@@ -209,7 +210,7 @@ export function FMenu(initial: FMenuOptions): FMenuHandle {
       (document.activeElement as HTMLElement | null)?.blur();
       return;
     }
-    if (!event.altKey && !event.ctrlKey && !event.metaKey) menuTypeahead(element, event.key);
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) typeahead(event.key);
   });
 
   return {
@@ -278,8 +279,7 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
 
   const render = () => {
     menu.dataset.size = state.size;
-    if (state.ariaLabel) menu.setAttribute('aria-label', state.ariaLabel);
-    else menu.setAttribute('aria-label', '上下文菜单');
+    menu.setAttribute('aria-label', fLabel('contextMenu', state.ariaLabel));
 
     renderItems(menu, state.items, (item) => {
       const checked = state.toggleChecked && item.checked !== undefined ? !item.checked : !!item.checked;
@@ -314,6 +314,7 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
     window.addEventListener('resize', close);
   };
 
+  const typeahead = createMenuTypeahead(menu);
   menu.addEventListener('keydown', (event) => {
     if (menuKeydown(menu, event)) return;
     if (event.key === 'Escape') {
@@ -321,7 +322,7 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
       close();
       return;
     }
-    if (!event.altKey && !event.ctrlKey && !event.metaKey) menuTypeahead(menu, event.key);
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) typeahead(event.key);
   });
 
   element.addEventListener('contextmenu', (event) => {

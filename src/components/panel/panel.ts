@@ -1,6 +1,8 @@
 // 面板：dialog / drawer / sheet。开合由 open 控制，点关闭/遮罩只抛 dismiss，
 // 真正关不关由使用方决定——这样才守得住「受控」。
 
+import { fLabel } from '../../core/labels';
+
 export type FPanelVariant = 'dialog' | 'drawer' | 'sheet';
 export type FPanelSide = 'start' | 'end';
 
@@ -70,7 +72,7 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
   closeBtn.className = 'fc-icon-btn fc-control';
   closeBtn.dataset.appearance = 'subtle';
   closeBtn.dataset.size = 'medium';
-  closeBtn.setAttribute('aria-label', '关闭');
+  closeBtn.setAttribute('aria-label', fLabel('close'));
   const glyph = document.createElement('span');
   glyph.className = 'fc-icon-btn__glyph';
   glyph.append(dismissIcon());
@@ -119,13 +121,14 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
 
     titleEl.textContent = state.title ?? '';
     closeBtn.hidden = !state.dismissible;
+    closeBtn.setAttribute('aria-label', fLabel('close'));
 
     if (state.title) {
       surface.setAttribute('aria-labelledby', titleEl.id);
       surface.removeAttribute('aria-label');
     } else {
       surface.removeAttribute('aria-labelledby');
-      surface.setAttribute('aria-label', '面板');
+      surface.setAttribute('aria-label', fLabel('panel'));
     }
 
     if ('content' in patch) {

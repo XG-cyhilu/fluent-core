@@ -2,6 +2,9 @@
 // 事件：change { value }、open-change { open }。
 // 键盘：ArrowDown 打开，Up/Down/Home/End 移动，Enter/Space 选中，Esc 关闭回 trigger。
 
+import { fLabel } from '../../core/labels';
+import { createTypeahead } from '../../core/typeahead';
+
 export interface FDropdownOption {
   value: string;
   label: string;
@@ -119,6 +122,13 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
     active.scrollIntoView({ block: 'nearest' });
   };
 
+  const typeahead = createTypeahead(
+    () => enabledIndexes().map((index) => ({ index, label: state.options[index]?.label ?? '' })),
+    (item) => item.label,
+    (item) => setActive(item.index),
+    () => activeIndex,
+  );
+
   const renderList = () => {
     list.replaceChildren();
     state.options.forEach((option, index) => {
@@ -203,8 +213,8 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
     element.dataset.size = state.size;
     trigger.disabled = !!state.disabled;
     trigger.setAttribute('aria-disabled', state.disabled ? 'true' : 'false');
-    if (state.ariaLabel) trigger.setAttribute('aria-label', state.ariaLabel);
-    else trigger.setAttribute('aria-label', '下拉框');
+    const label = fLabel('dropdown', state.ariaLabel);
+    trigger.setAttribute('aria-label', label);
     syncValue();
     renderList();
     if (open) {
@@ -268,6 +278,9 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
         if (open) setOpen(false);
         break;
       default:
+        if (!event.altKey && !event.ctrlKey && !event.metaKey && typeahead(event.key)) {
+          event.preventDefault();
+        }
         break;
     }
   });

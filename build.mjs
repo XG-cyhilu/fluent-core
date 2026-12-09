@@ -20,7 +20,7 @@ function minifyCss(text) {
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean)
-    .join('\n');
+    .join('');
 }
 
 function readCss(files) {
@@ -105,8 +105,9 @@ await esbuild.build({
   bundle: true,
   splitting: true,
   format: 'esm',
-  target: 'es2020',
+  target: 'es2022',
   minify: true,
+  charset: 'utf8',
   sourcemap: false,
   legalComments: 'none',
   logLevel: 'info',

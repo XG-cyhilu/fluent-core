@@ -65,6 +65,59 @@ import 'fluent-core/css';           // 全部样式
 
 键盘与读屏断言跑在 jsdom 里，覆盖上面八类复合控件。
 
+### tablist 与 tabpanel 配对
+
+库只负责 tab 条，面板由使用方提供。`panelId` 会把每个 tab 的 `aria-controls` 指过去；面板必须有 `role="tabpanel"`、`aria-labelledby` 指向当前选中 tab，并自己维护 `hidden`：
+
+```ts
+const panel = document.createElement('div');
+panel.id = 'panel-1';
+panel.setAttribute('role', 'tabpanel');
+panel.tabIndex = 0;
+
+const tabs = FTablist({
+  tabs: [{ value: 'a', label: 'A' }, { value: 'b', label: 'B' }],
+  selected: 'a',
+  panelId: panel.id,
+});
+
+const syncPanel = () => {
+  const active = tabs.element.querySelector('[aria-selected="true"]');
+  if (active?.id) panel.setAttribute('aria-labelledby', active.id);
+};
+syncPanel();
+tabs.addEventListener('change', (event) => {
+  tabs.update({ selected: (event as CustomEvent<{ value: string }>).detail.value });
+  syncPanel();
+});
+```
+
+```html
+<div id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden></div>
+```
+
+### 多语言可访问名
+
+组件默认名是中文，可以在应用启动时统一覆盖。优先级：`options.ariaLabel` → 全局配置 → 内置中文：
+
+```ts
+import { setFluentLabels } from 'fluent-core';
+
+setFluentLabels({
+  dropdown: 'Dropdown',
+  tablist: 'Tabs',
+  spinner: 'Loading',
+  menu: 'Menu',
+  contextMenu: 'Context menu',
+  panel: 'Dialog',
+  breadcrumb: 'Breadcrumb',
+  search: 'Search',
+  close: 'Close',
+  dismiss: 'Dismiss',
+  actions: 'Actions',
+});
+```
+
 ## 命令
 
 ```bash
@@ -104,6 +157,8 @@ P2 五项已落地，并按官方仓库对齐：persona（6 档尺寸、4 行文
 ## token 快照
 
 `src/tokens/tokens.css` 与 `tokens.ts` 都由 `scripts/gen-tokens.mjs` 生成，数值来自官方仓库快照 `scripts/tokens.official.json`（459 个变量，315 个随主题变化）。快照由 `packages/tokens` 的 `webLightTheme` / `webDarkTheme` 导出，记录在 `meta.commit`。
+
+生成器会扫 `src/core`、`src/components` 和 `demo/index.html` 里的 `var(--x)`，只输出实际引用到的 token（当前 143 个，其中 73 个随主题变化）。`--fc-*` 是运行时变量，不在快照里，也不会被误删。
 
 刷新快照（需要本地有 fluentui 克隆，例如 `D:\dev\GitHubClone\fluentui`）：
 

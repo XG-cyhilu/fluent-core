@@ -1,6 +1,8 @@
 // 搜索框。回车抛 search，点清空抛 clear；输入过程走原生 input，不节流不防抖。
 // 比 text-field 的 search 变体多两件事：清空按钮、显式的 search 事件。
 
+import { fLabel } from '../../core/labels';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSearchBoxOptions {
@@ -96,8 +98,7 @@ export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
     if (state.placeholder !== undefined) control.placeholder = state.placeholder;
     if (state.name) control.name = state.name;
     else control.removeAttribute('name');
-    if (state.ariaLabel) control.setAttribute('aria-label', state.ariaLabel);
-    else control.setAttribute('aria-label', '搜索');
+    control.setAttribute('aria-label', fLabel('search', state.ariaLabel));
     syncFilled();
   };
 

@@ -1,5 +1,7 @@
 // 提示条。只管长相，生命周期（几秒消失、堆在哪个角落）交给外面。
 
+import { fLabel } from '../../core/labels';
+
 export type FToastIntent = 'info' | 'success' | 'warning' | 'error';
 
 export interface FToastOptions {
@@ -35,7 +37,7 @@ export function FToast(initial: FToastOptions): FToastHandle {
   const actionSlot = document.createElement('div');
   actionSlot.className = 'fc-toast__action';
   actionSlot.setAttribute('role', 'group');
-  actionSlot.setAttribute('aria-label', '操作');
+  actionSlot.setAttribute('aria-label', fLabel('actions'));
 
   element.append(iconSlot, body, actionSlot);
 
@@ -54,6 +56,7 @@ export function FToast(initial: FToastOptions): FToastHandle {
     element.setAttribute('role', alert ? 'alert' : 'status');
     element.setAttribute('aria-live', alert ? 'assertive' : 'polite');
     element.setAttribute('aria-atomic', 'true');
+    actionSlot.setAttribute('aria-label', fLabel('actions'));
     titleEl.textContent = state.title;
     textEl.textContent = state.text ?? '';
 

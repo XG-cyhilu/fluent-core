@@ -1,5 +1,7 @@
 // 面包屑。href 给了就是链接，没给就是按钮，current 那个不响应点击。
 
+import { fLabel } from '../../core/labels';
+
 export interface FBreadcrumbItem {
   label: string;
   href?: string;
@@ -45,8 +47,7 @@ export function FBreadcrumb(initial: FBreadcrumbOptions): FBreadcrumbHandle {
   const apply = (patch: Partial<FBreadcrumbOptions>) => {
     state = { ...state, ...patch };
 
-    if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-    else element.setAttribute('aria-label', '面包屑');
+    element.setAttribute('aria-label', fLabel('breadcrumb', state.ariaLabel));
 
     element.replaceChildren();
     state.items.forEach((item, index) => {

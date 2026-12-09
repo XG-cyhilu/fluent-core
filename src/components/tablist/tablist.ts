@@ -1,6 +1,8 @@
 // 标签页。受控：选中值来自 selected，点击只抛 change（detail.value）。
 // 键盘左右箭头在容器上自己走。
 
+import { fLabel } from '../../core/labels';
+
 export interface FTabOption {
   value: string;
   label: string;
@@ -74,8 +76,7 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
     });
 
     element.dataset.size = state.size;
-    if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-    else element.setAttribute('aria-label', '标签页');
+    element.setAttribute('aria-label', fLabel('tablist', state.ariaLabel));
   };
 
   const animateIndicator = (previousValue: string) => {

@@ -1,5 +1,7 @@
 // 消息条。静态一条，出现/消失由外面管；主动关只抛 dismiss。
 
+import { fLabel } from '../../core/labels';
+
 export type FMessageBarIntent = 'info' | 'success' | 'warning' | 'error';
 
 export interface FMessageBarOptions {
@@ -57,12 +59,12 @@ export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle
   const actions = document.createElement('div');
   actions.className = 'fc-message-bar__actions';
   actions.setAttribute('role', 'group');
-  actions.setAttribute('aria-label', '操作');
+  actions.setAttribute('aria-label', fLabel('actions'));
 
   const dismissBtn = document.createElement('button');
   dismissBtn.type = 'button';
   dismissBtn.className = 'fc-message-bar__dismiss';
-  dismissBtn.setAttribute('aria-label', '关闭提示');
+  dismissBtn.setAttribute('aria-label', fLabel('dismiss'));
   dismissBtn.append(dismissGlyph());
 
   element.append(iconSlot, content, actions, dismissBtn);
@@ -86,6 +88,8 @@ export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle
     titleEl.textContent = state.title ?? '';
     bodyEl.textContent = state.body ?? '';
     dismissBtn.hidden = !state.dismissible;
+    dismissBtn.setAttribute('aria-label', fLabel('dismiss'));
+    actions.setAttribute('aria-label', fLabel('actions'));
 
     if ('icon' in patch && patch.icon !== icon) {
       iconSlot.replaceChildren();

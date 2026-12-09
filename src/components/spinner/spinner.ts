@@ -1,5 +1,7 @@
 // 加载圈。
 
+import { fLabel } from '../../core/labels';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSpinnerOptions {
@@ -40,8 +42,7 @@ export function FSpinner(initial: FSpinnerOptions = {}): FSpinnerHandle {
     element.setAttribute('aria-busy', 'true');
     label.textContent = state.label ?? '';
 
-    const name = state.ariaLabel ?? state.label ?? '加载中';
-    element.setAttribute('aria-label', name);
+    element.setAttribute('aria-label', fLabel('spinner', state.ariaLabel ?? state.label));
   };
 
   apply(initial);
