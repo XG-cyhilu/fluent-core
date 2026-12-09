@@ -69,5 +69,33 @@ export type { FDropdownOptions, FDropdownHandle, FDropdownOption } from './compo
 export { FPanel } from './components/panel/panel';
 export type { FPanelOptions, FPanelHandle, FPanelVariant, FPanelSide } from './components/panel/panel';
 
+export { FTable } from './components/table/table';
+export type {
+  FTableOptions,
+  FTableHandle,
+  FTableColumn,
+  FTableRow,
+  FTableSort,
+  FTableCellValue,
+  FTableSortChangeDetail,
+} from './components/table/table';
+
+export { FMenu, FContextMenu } from './components/menu/menu';
+export type {
+  FMenuOptions,
+  FMenuHandle,
+  FMenuItem,
+  FMenuItemKind,
+  FMenuSelectDetail,
+  FContextMenuOptions,
+  FContextMenuHandle,
+} from './components/menu/menu';
+
+export { FSpinButton } from './components/spin-button/spin-button';
+export type { FSpinButtonOptions, FSpinButtonHandle } from './components/spin-button/spin-button';
+
+export { FSearchBox } from './components/search-box/search-box';
+export type { FSearchBoxOptions, FSearchBoxHandle } from './components/search-box/search-box';
+
 export { token, fcVar, FC_PREFIX } from './tokens/tokens';
 export type { TokenName, FluentSize } from './tokens/tokens';

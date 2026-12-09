@@ -1,0 +1,102 @@
+/* 表格。只给行、单元格、排序标记。虚拟滚动、分页、列宽拖拽都不在这里做。 */
+
+.fc-table-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: auto;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.fc-table th,
+.fc-table td {
+  box-sizing: border-box;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalL);
+  text-align: start;
+  vertical-align: middle;
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-table[data-size='small'] th,
+.fc-table[data-size='small'] td {
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-table thead th {
+  font-weight: var(--fontWeightSemibold);
+  color: var(--colorNeutralForeground2);
+  border-bottom-color: var(--colorNeutralStroke1);
+  background-color: var(--colorNeutralBackground1);
+}
+
+.fc-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fc-table[data-striped='true'] tbody tr:nth-child(even) td {
+  background-color: var(--colorNeutralBackground2);
+}
+
+.fc-table tbody tr:hover td {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+/* 排序头：整格可点，标记只显示方向 */
+.fc-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  max-width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: start;
+}
+
+.fc-table__sort:disabled {
+  cursor: default;
+}
+
+.fc-table__sort-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-table__sort-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-table__sort-icon[data-active='true'] {
+  color: var(--colorBrandForeground1);
+}
+
+.fc-table__cell-node {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+}

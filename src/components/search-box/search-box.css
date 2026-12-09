@@ -1,0 +1,110 @@
+/* 搜索框。输入框 + 放大镜 + 清空按钮，回车抛 search，清空抛 clear。 */
+
+.fc-search-box {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  width: 100%;
+  min-height: var(--fc-sizeMedium);
+  padding: 0 var(--spacingHorizontalXS) 0 var(--spacingHorizontalM);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  transition:
+    border-color var(--durationFast) var(--fc-curveEnter),
+    box-shadow var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-search-box[data-size='small'] {
+  min-height: var(--fc-sizeSmall);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-search-box[data-size='large'] {
+  min-height: var(--fc-sizeLarge);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-search-box:hover:not([data-disabled='true']) {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.fc-search-box:focus-within {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -2px 0 0 var(--colorBrandStroke1);
+}
+
+.fc-search-box__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-search-box__control {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.fc-search-box__control::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+.fc-search-box__control::-webkit-search-cancel-button {
+  display: none;
+}
+
+.fc-search-box__clear {
+  flex: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--colorNeutralForeground3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+}
+
+.fc-search-box__clear:hover {
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-search-box[data-filled='true'] .fc-search-box__clear {
+  display: inline-flex;
+}
+
+.fc-search-box[data-disabled='true'] {
+  color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fc-search-box[data-disabled='true'] .fc-search-box__control {
+  cursor: not-allowed;
+}

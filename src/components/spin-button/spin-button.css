@@ -1,0 +1,117 @@
+/* 数字步进器。输入框 + 右侧上下两个步进按钮，客户端自己算，不许调后端。 */
+
+.fc-spin-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 180px;
+  min-height: var(--fc-sizeMedium);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  overflow: hidden;
+  transition:
+    border-color var(--durationFast) var(--fc-curveEnter),
+    box-shadow var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-spin-button[data-size='small'] {
+  min-height: var(--fc-sizeSmall);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-spin-button[data-size='large'] {
+  min-height: var(--fc-sizeLarge);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-spin-button:hover:not([data-disabled='true']) {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.fc-spin-button:focus-within {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -2px 0 0 var(--colorBrandStroke1);
+}
+
+.fc-spin-button__control {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: 0 var(--spacingHorizontalM);
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-spin-button__control::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+.fc-spin-button__steppers {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 28px;
+  border-left: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.fc-spin-button__step {
+  display: flex;
+  flex: 1 1 50%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--colorNeutralForeground2);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--durationUltraFast) var(--fc-curveEnter);
+}
+
+.fc-spin-button__step:hover:not(:disabled) {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-spin-button__step:active:not(:disabled) {
+  background-color: var(--colorNeutralBackground1Pressed);
+}
+
+.fc-spin-button__step:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fc-spin-button__step + .fc-spin-button__step {
+  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.fc-spin-button__step svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.fc-spin-button[data-disabled='true'] {
+  color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fc-spin-button[data-disabled='true'] .fc-spin-button__control {
+  cursor: not-allowed;
+}

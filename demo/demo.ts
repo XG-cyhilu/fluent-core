@@ -7,6 +7,7 @@ import {
   FButton,
   FCard,
   FCheckbox,
+  FContextMenu,
   FCounterBadge,
   FDivider,
   FDropdown,
@@ -14,12 +15,16 @@ import {
   FIconButton,
   FList,
   FListItem,
+  FMenu,
   FPanel,
   FProgress,
   FRadioGroup,
+  FSearchBox,
   FSlider,
+  FSpinButton,
   FSpinner,
   FSwitch,
+  FTable,
   FTablist,
   FTextField,
   FToast,
@@ -299,6 +304,123 @@ const panelCard = FCard({
   content: [row(dialogBtn, drawerBtn, sheetBtn), note('点遮罩或右上角关闭，只抛 dismiss，开合由外面决定。')],
 });
 
+// ---------- 表格 ----------
+interface DemoRow {
+  name: string;
+  kind: string;
+  size: number;
+}
+
+const demoRows: DemoRow[] = [
+  { name: 'button', kind: 'components', size: 2 },
+  { name: 'dropdown', kind: 'components', size: 2 },
+  { name: 'panel', kind: 'components', size: 2 },
+  { name: 'tokens.css', kind: 'tokens', size: 1 },
+];
+
+const toTableRows = (rows: DemoRow[]) =>
+  rows.map((r) => ({ id: r.name, cells: { name: r.name, kind: r.kind, size: r.size } }));
+
+let sortState: { key: string; direction: 'asc' | 'desc' } | null = { key: 'name', direction: 'asc' };
+
+const sortRows = (rows: DemoRow[], sort: typeof sortState): DemoRow[] => {
+  if (!sort) return rows.slice();
+  const dir = sort.direction === 'asc' ? 1 : -1;
+  return rows.slice().sort((a, b) => {
+    const key = sort.key as keyof DemoRow;
+    const av = a[key];
+    const bv = b[key];
+    if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+    return String(av).localeCompare(String(bv)) * dir;
+  });
+};
+
+const table = FTable({
+  columns: [
+    { key: 'name', label: '控件', sortable: true },
+    { key: 'kind', label: '目录', sortable: true },
+    { key: 'size', label: '文件数', sortable: true, align: 'end', width: '88px' },
+  ],
+  rows: toTableRows(sortRows(demoRows, sortState)),
+  sort: sortState,
+  striped: true,
+  ariaLabel: '控件清单',
+});
+
+table.addEventListener('sort-change', (event) => {
+  const detail = (event as CustomEvent<{ key: string; direction: 'asc' | 'desc' | null }>).detail;
+  sortState = detail.direction ? { key: detail.key, direction: detail.direction } : null;
+  table.update({ sort: sortState, rows: toTableRows(sortRows(demoRows, sortState)) });
+});
+
+const tableCard = FCard({
+  content: [table.element, note('排序只抛 sort-change，排好的数据再回灌；不做虚拟滚动。')],
+});
+
+// ---------- 步进 / 搜索 ----------
+const spin = FSpinButton({ value: 24, min: 12, max: 96, step: 2, ariaLabel: '每行数量' });
+const spinNote = note('值 24');
+spin.addEventListener('change', (event) => {
+  spinNote.textContent = `值 ${(event as CustomEvent<{ value: number }>).detail.value}`;
+});
+
+const search = FSearchBox({ placeholder: '搜索控件…' });
+const searchNote = note('回车抛 search，点 × 抛 clear');
+search.addEventListener('search', (event) => {
+  const value = (event as CustomEvent<{ value: string }>).detail.value;
+  searchNote.textContent = value ? `搜索：${value}` : '搜索：空';
+});
+search.addEventListener('clear', () => {
+  searchNote.textContent = '已清空';
+});
+
+// ---------- 菜单 ----------
+const menu = FMenu({
+  toggleChecked: true,
+  items: [
+    { id: 'new', label: '新建控件', icon: svg(ICONS.add), shortcut: 'Ctrl+N' },
+    { id: 'open', label: '打开项目', icon: svg(ICONS.folder) },
+    { id: 'sep', label: '', kind: 'divider' },
+    { id: 'dock', label: '固定到工具栏', checked: true },
+    { id: 'legacy', label: '旧版主题', disabled: true },
+  ],
+  ariaLabel: '项目菜单',
+});
+
+const dropzone = document.createElement('div');
+dropzone.textContent = '在这块区域右键';
+Object.assign(dropzone.style, {
+  padding: '16px',
+  border: '1px dashed var(--colorNeutralStroke1)',
+  borderRadius: 'var(--borderRadiusMedium)',
+  color: 'var(--colorNeutralForeground3)',
+  fontSize: 'var(--fontSizeBase200)',
+  textAlign: 'center',
+  cursor: 'default',
+});
+
+const contextMenu = FContextMenu({
+  content: dropzone,
+  items: [
+    { id: 'copy', label: '复制', shortcut: 'Ctrl+C' },
+    { id: 'rename', label: '重命名', shortcut: 'F2' },
+    { id: 'sep', label: '', kind: 'divider' },
+    { id: 'delete', label: '删除' },
+  ],
+});
+
+const toolCard = FCard({
+  content: [
+    FField({ label: '每行数量', content: spin.element, hint: '步进按钮和手输都抛 change' }).element,
+    spinNote,
+    search.element,
+    searchNote,
+    divider(),
+    menu.element,
+    contextMenu.element,
+  ],
+});
+
 // ---------- 组装 ----------
 // 每块用 FCard 当壳，标题走 header 槽，避免卡片套卡片。
 const title = (text: string): HTMLElement => {
@@ -313,6 +435,8 @@ formCard.update({ header: title('开关 / 选择') });
 feedbackCard.update({ header: title('状态与反馈') });
 listCard.update({ header: title('列表与导航') });
 panelCard.update({ header: title('面板') });
+tableCard.update({ header: title('数据表格') });
+toolCard.update({ header: title('步进 / 搜索 / 菜单') });
 
 gallery.replaceChildren(
   buttonCard.element,
@@ -321,7 +445,11 @@ gallery.replaceChildren(
   feedbackCard.element,
   listCard.element,
   panelCard.element,
+  tableCard.element,
+  toolCard.element,
 );
+
+tableCard.element.classList.add('demo-span-2');
 
 for (const el of gallery.children) {
   el.classList.add('fc-elevation-2');

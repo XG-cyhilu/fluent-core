@@ -1,0 +1,125 @@
+/* 菜单与右键菜单。一层列表，不嵌套子菜单——真需要就外面自己开第二层。 */
+
+.fc-menu {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  min-width: 160px;
+  max-width: 320px;
+  padding: var(--spacingVerticalXS);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  box-shadow: var(--shadow8);
+}
+
+.fc-menu[data-size='small'] {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 var(--spacingHorizontalS);
+  font: inherit;
+  color: var(--colorNeutralForeground1);
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+}
+
+.fc-menu[data-size='small'] .fc-menu__item {
+  min-height: 28px;
+}
+
+.fc-menu__item:hover:not(:disabled) {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-menu__item:active:not(:disabled) {
+  background-color: var(--colorNeutralBackground1Pressed);
+}
+
+.fc-menu__item:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fc-menu__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-menu__icon:empty {
+  display: none;
+}
+
+.fc-menu__label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-menu__shortcut {
+  flex: none;
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}
+
+.fc-menu__check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconSmall);
+  height: var(--fc-iconSmall);
+  color: var(--colorBrandForeground1);
+  visibility: hidden;
+}
+
+.fc-menu__check[data-checked='true'] {
+  visibility: visible;
+}
+
+.fc-menu__header {
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-menu__divider {
+  height: var(--strokeWidthThin);
+  margin: var(--spacingVerticalXS) var(--spacingHorizontalS);
+  background-color: var(--colorNeutralStroke2);
+}
+
+/* 右键菜单：fixed 定位，贴着指针出现 */
+.fc-context-menu {
+  position: fixed;
+  z-index: 900;
+  margin: 0;
+}
+
+.fc-context-menu__host {
+  display: inline-flex;
+  min-width: 0;
+}
