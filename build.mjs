@@ -1,61 +1,110 @@
-// 构建：TS 打成一个 ESM（零依赖），CSS 按固定顺序拼成一份。
-// 用法：node build.mjs          → dist/fluent-core.js + dist/fluent-core.css
+// 构建：TS 打成 ESM（零依赖、可整包也可按组件），CSS 出全量 + 分段。
+// 用法：node build.mjs          → dist/index.js、dist/components/**、dist/css/**、dist/fluent-core.css
 //      node build.mjs --demo   → 额外构建 demo/app.js
 
 import * as esbuild from 'esbuild';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const withDemo = process.argv.includes('--demo');
+const compRoot = join(root, 'src/components');
 
 // CSS 顺序：token → core（reset 打头）→ components（按目录名排序）
 const coreOrder = ['reset.css', 'motion.css', 'elevation.css', 'focus.css', 'base.css'];
 
-function collectCss() {
-  const files = [];
-  files.push(join(root, 'src/tokens/tokens.css'));
-  for (const name of coreOrder) {
-    const p = join(root, 'src/core', name);
-    if (existsSync(p)) files.push(p);
-  }
-  const compRoot = join(root, 'src/components');
-  if (existsSync(compRoot)) {
-    for (const dir of readdirSync(compRoot, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      if (!dir.isDirectory()) continue;
-      for (const f of readdirSync(join(compRoot, dir.name)).filter((n) => n.endsWith('.css')).sort()) {
-        files.push(join(compRoot, dir.name, f));
-      }
+function minifyCss(text) {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+function readCss(files) {
+  return minifyCss(
+    files
+      .map((f) => `/* ---- ${f.replace(root, '').replace(/\\/g, '/')} ---- */\n${readFileSync(f, 'utf8').trim()}\n`)
+      .join('\n'),
+  );
+}
+
+function writeCss(outFile, text) {
+  mkdirSync(dirname(outFile), { recursive: true });
+  writeFileSync(outFile, text, 'utf8');
+}
+
+function componentDirs() {
+  if (!existsSync(compRoot)) return [];
+  return readdirSync(compRoot, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function componentEntries() {
+  const entries = {};
+  for (const dir of componentDirs()) {
+    for (const f of readdirSync(join(compRoot, dir.name)).filter((n) => n.endsWith('.ts')).sort()) {
+      const base = f.replace(/\.ts$/, '');
+      entries[`components/${dir.name}/${base}`] = join(compRoot, dir.name, f);
     }
   }
-  return files;
+  return entries;
 }
 
-function concatCss(outFile) {
-  const files = collectCss();
-  const chunks = files.map((f) => {
-    const label = f.replace(root, '').replace(/\\/g, '/');
-    return `/* ---- ${label} ---- */\n${readFileSync(f, 'utf8').trim()}\n`;
-  });
-  mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, chunks.join('\n'), 'utf8');
-  return files.length;
+// 构建前只清 JS，保留 tsc 产出的 .d.ts
+function cleanJs(dir) {
+  if (!existsSync(dir)) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) cleanJs(p);
+    else if (entry.name.endsWith('.js')) unlinkSync(p);
+  }
 }
+
+function buildCss() {
+  const coreFiles = coreOrder.map((n) => join(root, 'src/core', n)).filter((p) => existsSync(p));
+  const all = [join(root, 'src/tokens/tokens.css'), ...coreFiles];
+  const componentSections = [];
+
+  for (const dir of componentDirs()) {
+    const files = readdirSync(join(compRoot, dir.name))
+      .filter((n) => n.endsWith('.css'))
+      .sort()
+      .map((n) => join(compRoot, dir.name, n));
+    if (!files.length) continue;
+    all.push(...files);
+    componentSections.push({ name: dir.name, files });
+  }
+
+  writeCss(join(root, 'dist/fluent-core.css'), readCss(all));
+  writeCss(join(root, 'dist/css/tokens.css'), readCss([join(root, 'src/tokens/tokens.css')]));
+  writeCss(join(root, 'dist/css/core.css'), readCss(coreFiles));
+  for (const section of componentSections) {
+    writeCss(join(root, 'dist/css/components', `${section.name}.css`), readCss(section.files));
+  }
+  return all.length;
+}
+
+cleanJs(join(root, 'dist'));
 
 await esbuild.build({
-  entryPoints: [join(root, 'src/index.ts')],
-  outfile: join(root, 'dist/fluent-core.js'),
+  entryPoints: { index: join(root, 'src/index.ts'), ...componentEntries() },
+  outdir: join(root, 'dist'),
   bundle: true,
+  splitting: true,
   format: 'esm',
   target: 'es2020',
+  minify: true,
   sourcemap: false,
   legalComments: 'none',
   logLevel: 'info',
 });
 
-const count = concatCss(join(root, 'dist/fluent-core.css'));
-console.log(`CSS 已合并：${count} 个文件 → dist/fluent-core.css`);
+const count = buildCss();
+console.log(`CSS 已合并：${count} 个文件 → dist/fluent-core.css（另有 dist/css/ 分段）`);
 
 if (withDemo) {
   await esbuild.build({
@@ -64,6 +113,7 @@ if (withDemo) {
     bundle: true,
     format: 'esm',
     target: 'es2020',
+    minify: true,
     sourcemap: false,
     logLevel: 'info',
   });

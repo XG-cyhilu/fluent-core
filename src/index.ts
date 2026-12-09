@@ -46,7 +46,7 @@ export { FBadge, FCounterBadge } from './components/badge/badge';
 export type {
   FBadgeOptions,
   FBadgeHandle,
-  FBadeAppearance,
+  FBadgeAppearance,
   FCounterBadgeOptions,
   FCounterBadgeHandle,
 } from './components/badge/badge';

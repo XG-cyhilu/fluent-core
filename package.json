@@ -4,13 +4,31 @@
   "private": true,
   "type": "module",
   "description": "Fluent 2 的原生 TS 控件层。零依赖，不绑框架。",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./dist/fluent-core.css",
+    "./css/tokens": "./dist/css/tokens.css",
+    "./css/core": "./dist/css/core.css",
+    "./css/*": "./dist/css/components/*.css",
+    "./*": {
+      "types": "./dist/components/*/*.d.ts",
+      "import": "./dist/components/*/*.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist"
   ],
   "scripts": {
     "tokens": "node scripts/gen-tokens.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "node build.mjs",
+    "build": "node build.mjs && tsc -p tsconfig.build.json",
     "demo": "node build.mjs --demo"
   },
   "devDependencies": {

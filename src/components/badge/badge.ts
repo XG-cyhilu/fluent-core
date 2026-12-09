@@ -1,10 +1,10 @@
 // 徽标 + 计数徽标。
 
-export type FBadeAppearance = 'brand' | 'danger' | 'success' | 'warning' | 'subtle' | 'outline';
+export type FBadgeAppearance = 'brand' | 'danger' | 'success' | 'warning' | 'subtle' | 'outline';
 
 export interface FBadgeOptions {
   text?: string;
-  appearance?: FBadeAppearance;
+  appearance?: FBadgeAppearance;
   size?: 'small' | 'medium' | 'large';
   shape?: 'rounded' | 'circular';
 }
@@ -42,7 +42,7 @@ export interface FCounterBadgeOptions {
   count?: number;
   max?: number;
   showZero?: boolean;
-  appearance?: FBadeAppearance;
+  appearance?: FBadgeAppearance;
   ariaLabel?: string;
 }
 
