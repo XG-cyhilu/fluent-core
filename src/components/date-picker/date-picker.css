@@ -1,0 +1,201 @@
+/* 日历与日期选择器。日历自己画格子，日期选择器只负责「框 + 弹层」。 */
+
+.fc-calendar {
+  box-sizing: border-box;
+  width: 280px;
+  padding: var(--spacingVerticalM);
+  font-family: var(--fontFamilyBase);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  box-shadow: var(--shadow4);
+}
+
+.fc-calendar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  margin-bottom: var(--spacingVerticalM);
+}
+
+.fc-calendar__title {
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-calendar__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--colorNeutralForeground2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+}
+
+.fc-calendar__nav:hover {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-calendar__nav svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+
+.fc-calendar__weekdays,
+.fc-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.fc-calendar__weekdays {
+  margin-bottom: var(--spacingVerticalXS);
+}
+
+.fc-calendar__weekday {
+  padding: var(--spacingVerticalXS) 0;
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground3);
+  text-align: center;
+}
+
+.fc-calendar__grid {
+  gap: 2px;
+}
+
+.fc-calendar__day {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--fontSizeBase200);
+  font-variant-numeric: tabular-nums;
+  color: var(--colorNeutralForeground1);
+  background: transparent;
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+}
+
+.fc-calendar__day:hover {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-calendar__day[data-today='true'] {
+  border-color: var(--colorNeutralStroke1);
+  color: var(--colorBrandForeground1);
+}
+
+.fc-calendar__day[data-selected='true'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+  border-color: transparent;
+}
+
+.fc-calendar__day[data-selected='true']:hover {
+  background-color: var(--colorBrandBackgroundHover);
+}
+
+.fc-calendar__empty {
+  height: 32px;
+}
+
+/* 日期选择器：一个框，点开把内容弹出来 */
+.fc-date-picker {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 240px;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fc-date-picker__trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  width: 100%;
+  min-height: var(--fc-sizeMedium);
+  padding: 0 var(--spacingHorizontalS) 0 var(--spacingHorizontalM);
+  font: inherit;
+  color: var(--colorNeutralForeground1);
+  text-align: start;
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  cursor: pointer;
+  transition:
+    border-color var(--durationFast) var(--fc-curveEnter),
+    box-shadow var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-date-picker__trigger:hover:not(:disabled) {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.fc-date-picker[data-open='true'] .fc-date-picker__trigger {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -2px 0 0 var(--colorBrandStroke1);
+}
+
+.fc-date-picker__trigger:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  cursor: not-allowed;
+}
+
+.fc-date-picker[data-size='small'] .fc-date-picker__trigger {
+  min-height: var(--fc-sizeSmall);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-date-picker__value {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-date-picker__value[data-placeholder='true'] {
+  color: var(--colorNeutralForeground4);
+}
+
+.fc-date-picker__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-date-picker__popup {
+  position: absolute;
+  z-index: 600;
+  top: calc(100% + var(--spacingVerticalXS));
+  left: 0;
+}
+
+.fc-date-picker[data-open='false'] .fc-date-picker__popup {
+  display: none;
+}

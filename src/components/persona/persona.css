@@ -1,0 +1,142 @@
+/* 人物卡。头像 + 名字 + 副标题 + 在线状态，不做弹窗、不做菜单。 */
+
+.fc-persona {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalL);
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--spacingVerticalXS);
+  font-family: var(--fontFamilyBase);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground1);
+  transition: background-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-persona[data-interactive='true'] {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fc-persona[data-interactive='true']:hover {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-persona__avatar {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground5);
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  overflow: visible;
+}
+
+.fc-persona[data-size='small'] .fc-persona__avatar {
+  width: 24px;
+  height: 24px;
+  font-size: var(--fontSizeBase100);
+}
+
+.fc-persona[data-size='large'] .fc-persona__avatar {
+  width: 56px;
+  height: 56px;
+  font-size: var(--fontSizeBase500);
+}
+
+.fc-persona__avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+/* 状态点：贴着头像右下，白圈隔开 */
+.fc-persona__presence {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--colorNeutralBackground1);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorStatusSuccessBackground3);
+}
+
+.fc-persona[data-size='small'] .fc-persona__presence {
+  width: 12px;
+  height: 12px;
+}
+
+.fc-persona[data-size='large'] .fc-persona__presence {
+  width: 16px;
+  height: 16px;
+}
+
+.fc-persona[data-presence='available'] .fc-persona__presence {
+  background-color: var(--colorStatusSuccessBackground3);
+}
+
+.fc-persona[data-presence='busy'] .fc-persona__presence {
+  background-color: var(--colorStatusDangerBackground3);
+}
+
+.fc-persona[data-presence='away'] .fc-persona__presence {
+  background-color: var(--colorStatusWarningBackground3);
+}
+
+.fc-persona[data-presence='offline'] .fc-persona__presence {
+  background-color: var(--colorNeutralStrokeAccessible);
+}
+
+.fc-persona[data-presence='unknown'] .fc-persona__presence,
+.fc-persona[data-presence='none'] .fc-persona__presence {
+  display: none;
+}
+
+.fc-persona__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fc-persona__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+}
+
+.fc-persona[data-size='small'] .fc-persona__name {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-persona[data-size='large'] .fc-persona__name {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-persona__secondary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-persona__secondary:empty {
+  display: none;
+}

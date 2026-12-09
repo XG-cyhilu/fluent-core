@@ -118,5 +118,31 @@ export type { FPopoverOptions, FPopoverHandle, FPopoverPlacement } from './compo
 export { FSkeleton } from './components/skeleton/skeleton';
 export type { FSkeletonOptions, FSkeletonHandle, FSkeletonVariant } from './components/skeleton/skeleton';
 
+export { FPersona } from './components/persona/persona';
+export type { FPersonaOptions, FPersonaHandle, FPersonaPresence } from './components/persona/persona';
+
+export { FColorPicker, FSwatchPicker } from './components/color-picker/color-picker';
+export type {
+  FColorPickerOptions,
+  FColorPickerHandle,
+  FSwatchPickerOptions,
+  FSwatchPickerHandle,
+} from './components/color-picker/color-picker';
+
+export { FCalendar, FDatePicker } from './components/date-picker/date-picker';
+export type {
+  FCalendarOptions,
+  FCalendarHandle,
+  FDatePickerOptions,
+  FDatePickerHandle,
+  FDatePickerSize,
+} from './components/date-picker/date-picker';
+
+export { FCarousel } from './components/carousel/carousel';
+export type { FCarouselOptions, FCarouselHandle } from './components/carousel/carousel';
+
+export { FAccordion } from './components/accordion/accordion';
+export type { FAccordionOptions, FAccordionHandle, FAccordionItem } from './components/accordion/accordion';
+
 export { token, fcVar, FC_PREFIX } from './tokens/tokens';
 export type { TokenName, FluentSize } from './tokens/tokens';

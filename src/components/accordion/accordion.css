@@ -1,0 +1,97 @@
+/* 手风琴。标题行 + 可折面板，展开高度靠 grid 0fr/1fr 过渡，不量高度。 */
+
+.fc-accordion {
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  font-family: var(--fontFamilyBase);
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-accordion__item + .fc-accordion__item {
+  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.fc-accordion__header {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  width: 100%;
+  min-height: 40px;
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  font: inherit;
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-accordion__header:hover:not(:disabled) {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-accordion__header:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fc-accordion__chevron {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--colorNeutralForeground2);
+  transition: transform var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-accordion__item[data-expanded='true'] .fc-accordion__chevron {
+  transform: rotate(90deg);
+}
+
+.fc-accordion__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 0fr → 1fr：不用 JS 量高度，也不写死 max-height */
+.fc-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--durationNormal) var(--fc-curveEnter);
+}
+
+.fc-accordion__item[data-expanded='true'] .fc-accordion__panel {
+  grid-template-rows: 1fr;
+}
+
+.fc-accordion__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 var(--spacingHorizontalL);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-accordion__item[data-expanded='true'] .fc-accordion__panel-inner {
+  padding-bottom: var(--spacingVerticalL);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-accordion__panel {
+    transition-duration: 0.01ms;
+  }
+}

@@ -1,0 +1,104 @@
+/* 轮播。一次一页，左右箭头 + 圆点；不做自动播放——定时器不许进组件。 */
+
+.fc-carousel {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground2);
+}
+
+.fc-carousel__viewport {
+  overflow: hidden;
+}
+
+.fc-carousel__track {
+  display: flex;
+  transition: transform var(--durationSlow) var(--fc-curveEnter);
+}
+
+.fc-carousel__slide {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+
+.fc-carousel__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusCircular);
+  box-shadow: var(--shadow4);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--durationFast) var(--fc-curveEnter),
+    opacity var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-carousel__nav:hover:not(:disabled) {
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-carousel__nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.fc-carousel__nav[data-direction='prev'] {
+  left: var(--spacingHorizontalM);
+}
+
+.fc-carousel__nav[data-direction='next'] {
+  right: var(--spacingHorizontalM);
+}
+
+.fc-carousel__nav svg {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+}
+
+.fc-carousel__dots {
+  position: absolute;
+  bottom: var(--spacingVerticalM);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: var(--spacingHorizontalS);
+  transform: translateX(-50%);
+}
+
+.fc-carousel__dot {
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background-color: var(--colorNeutralStroke1);
+  border: 0;
+  border-radius: var(--borderRadiusCircular);
+  cursor: pointer;
+  transition:
+    background-color var(--durationFast) var(--fc-curveEnter),
+    transform var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-carousel__dot[data-selected='true'] {
+  background-color: var(--colorBrandBackground);
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-carousel__track {
+    transition-duration: 0.01ms;
+  }
+}

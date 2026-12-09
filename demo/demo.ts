@@ -1,15 +1,20 @@
 // 演示页：每个控件都在卡片里，顺带验证「十个控件同页零报错」和换肤只换 CSS。
 
 import {
+  FAccordion,
   FAvatar,
   FAvatarGroup,
   FBadge,
   FBreadcrumb,
   FButton,
+  FCalendar,
   FCard,
+  FCarousel,
   FCheckbox,
+  FColorPicker,
   FContextMenu,
   FCounterBadge,
+  FDatePicker,
   FDivider,
   FDropdown,
   FField,
@@ -20,6 +25,7 @@ import {
   FMenu,
   FMessageBar,
   FPanel,
+  FPersona,
   FPopover,
   FProgress,
   FRadioGroup,
@@ -28,6 +34,7 @@ import {
   FSlider,
   FSpinButton,
   FSpinner,
+  FSwatchPicker,
   FSwitch,
   FTable,
   FTablist,
@@ -525,6 +532,172 @@ const overlayCard = FCard({
   ],
 });
 
+// ---------- P2：人物 / 取色 ----------
+const personaOnline = FPersona({
+  name: '大肥鱼',
+  secondary: 'owner · 正在写控件',
+  presence: 'available',
+  interactive: true,
+});
+const personaBusy = FPersona({ name: '李雷', secondary: '协作者 · 忙', presence: 'busy' });
+const personaOffline = FPersona({ name: 'XG', secondary: '离线', presence: 'offline', size: 'small' });
+
+const colorPicker = FColorPicker({ value: '#0f6cbd', ariaLabel: '主题色' });
+const colorNote = note('主题色 #0f6cbd');
+colorPicker.addEventListener('change', (event) => {
+  const value = (event as CustomEvent<{ value: string }>).detail.value;
+  colorPicker.update({ value });
+  colorNote.textContent = `主题色 ${value}`;
+});
+
+const swatchPicker = FSwatchPicker({
+  colors: ['#0f6cbd', '#107c10', '#d13438', '#f7b52c', '#5c2d91', '#00b7c3'],
+  value: '#0f6cbd',
+  ariaLabel: '强调色',
+});
+swatchPicker.addEventListener('change', (event) => {
+  const value = (event as CustomEvent<{ value: string }>).detail.value;
+  swatchPicker.update({ value });
+  colorNote.textContent = `强调色 ${value}`;
+});
+
+const personaCard = FCard({
+  content: [
+    row(personaOnline.element, personaBusy.element, personaOffline.element),
+    divider(),
+    row(colorPicker.element, swatchPicker.element),
+    colorNote,
+    note('头像不给就画名字首字；状态点只认 available / busy / away / offline。'),
+  ],
+});
+
+// ---------- P2：日期 ----------
+const todayStr = new Date().toISOString().slice(0, 10);
+
+const calendarStandalone = FCalendar({ value: todayStr, ariaLabel: '日历' });
+const calendarInPicker = FCalendar({ value: todayStr });
+const dateNote = note(`选中 ${todayStr}`);
+
+const datePicker = FDatePicker({
+  value: todayStr,
+  placeholder: '选择日期',
+  content: calendarInPicker.element,
+  ariaLabel: '选择日期',
+});
+datePicker.addEventListener('open-change', (event) => {
+  const open = (event as CustomEvent<{ open: boolean }>).detail.open;
+  dateNote.textContent = open ? '日历已展开' : dateNote.textContent;
+});
+
+calendarInPicker.addEventListener('select', (event) => {
+  const date = (event as CustomEvent<{ date: string }>).detail.date;
+  datePicker.update({ value: date });
+  dateNote.textContent = `选中 ${date}`;
+  datePicker.close();
+});
+
+calendarStandalone.addEventListener('select', (event) => {
+  const date = (event as CustomEvent<{ date: string }>).detail.date;
+  calendarStandalone.update({ value: date });
+  dateNote.textContent = `日历选中 ${date}`;
+});
+
+const dateCard = FCard({
+  content: [
+    row(datePicker.element, calendarStandalone.element),
+    dateNote,
+    note('点框弹日历，选完自动收起；值还是靠外面回灌。'),
+  ],
+});
+
+// ---------- P2：轮播 / 手风琴 ----------
+const slide = (eyebrow: string, text: string): HTMLElement => {
+  const el = document.createElement('div');
+  Object.assign(el.style, {
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    gap: '6px',
+    height: '150px',
+    padding: '28px 36px',
+    color: 'var(--colorNeutralForeground1)',
+  });
+  const small = document.createElement('span');
+  small.textContent = eyebrow;
+  Object.assign(small.style, {
+    fontSize: 'var(--fontSizeBase200)',
+    color: 'var(--colorNeutralForeground3)',
+    letterSpacing: '0.04em',
+  });
+  const big = document.createElement('span');
+  big.textContent = text;
+  Object.assign(big.style, {
+    fontSize: 'var(--fontSizeBase500)',
+    fontWeight: '600',
+  });
+  el.append(small, big);
+  return el;
+};
+
+const carousel = FCarousel({
+  items: [
+    slide('01 · 零依赖', '产物里只有自己的代码和 CSS'),
+    slide('02 · 受控', '值靠 update 灌进来，交互靠事件抛出去'),
+    slide('03 · 换肤', '换一份 tokens.css，TS 一行不动'),
+  ],
+  index: 0,
+  ariaLabel: '三条纪律',
+});
+let carouselIndex = 0;
+carousel.addEventListener('change', (event) => {
+  carouselIndex = (event as CustomEvent<{ index: number }>).detail.index;
+  carousel.update({ index: carouselIndex });
+});
+
+const accordionItems = [
+  {
+    id: 'persona',
+    title: '人物卡里不存业务状态',
+    expanded: true,
+    content: note('名字、副标题、状态点都是灌进来的；点了只冒泡原生 click。'),
+  },
+  {
+    id: 'calendar',
+    title: '日历自己管视图月',
+    expanded: false,
+    content: note('翻月是纯 UI，选中的值只抛 select，不替你记。'),
+  },
+  {
+    id: 'legacy',
+    title: '旧版主题（禁用）',
+    disabled: true,
+    expanded: false,
+    content: note('这一条点不动。'),
+  },
+];
+
+const accordion = FAccordion({ ariaLabel: 'P2 说明', items: accordionItems });
+
+accordion.addEventListener('toggle', (event) => {
+  const detail = (event as CustomEvent<{ id: string; expanded: boolean }>).detail;
+  accordion.update({
+    items: accordionItems.map((item) => ({
+      ...item,
+      expanded: item.id === detail.id ? detail.expanded : false,
+    })),
+  });
+});
+
+const mediaCard = FCard({
+  content: [
+    carousel.element,
+    note('一次一页；上一页/下一页/圆点都只抛 change，index 回灌。'),
+    divider(),
+    accordion.element,
+  ],
+});
+
 // ---------- 组装 ----------
 // 每块用 FCard 当壳，标题走 header 槽，避免卡片套卡片。
 const title = (text: string): HTMLElement => {
@@ -543,6 +716,9 @@ tableCard.update({ header: title('数据表格') });
 toolCard.update({ header: title('步进 / 搜索 / 菜单') });
 pathCard.update({ header: title('路径 / 提示 / 标签') });
 overlayCard.update({ header: title('工具栏 / 浮层 / 骨架') });
+personaCard.update({ header: title('人物 / 取色') });
+dateCard.update({ header: title('日期') });
+mediaCard.update({ header: title('轮播 / 手风琴') });
 
 gallery.replaceChildren(
   buttonCard.element,
@@ -555,9 +731,15 @@ gallery.replaceChildren(
   toolCard.element,
   pathCard.element,
   overlayCard.element,
+  personaCard.element,
+  dateCard.element,
+  mediaCard.element,
 );
 
 tableCard.element.classList.add('demo-span-2');
+personaCard.element.classList.add('demo-span-3');
+dateCard.element.classList.add('demo-span-3');
+mediaCard.element.classList.add('demo-span-3');
 
 for (const el of gallery.children) {
   el.classList.add('fc-elevation-2');

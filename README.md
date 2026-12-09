@@ -60,7 +60,11 @@ P0 24 项已全部落地：button（含 icon / toggle 变体）、icon-button、
 
 P1 7 项也已落地：breadcrumb、message-bar、tag、popover、toolbar、info-label、skeleton。
 
-P2 还差 5 项（persona、color-picker + swatch-picker、date-picker + calendar、carousel、accordion），见 `AGENTS.md` 的控件表。
+P2 五项已落地：persona、color-picker + swatch-picker、date-picker + calendar、carousel、accordion。
+
+> `AGENTS.md` 的「不许做」里还留着一条「不做日期选择器」，跟 P2 表里的 date-picker 冲突。这里按 P2 表执行：date-picker 只做「框 + 弹层」，日历本体是独立 `FCalendar`，两者都不做时区换算、不做日期区间、不做业务格式化。
+>
+> `AGENTS.md` 的目录清单只列了四份 core css，实际多一份 `base.css` 放公共骨架（尺寸三档、状态层、禁用、圆角过渡）。四份规则层没动，骨架单独成文件。
 
 ## 约定
 

@@ -1,0 +1,115 @@
+/* 取色器与色板。只搬用户给的 color 字符串，不在 TS 里算色值、不判断主题。 */
+
+.fc-color-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  box-sizing: border-box;
+  min-height: var(--fc-sizeMedium);
+  padding: 0 var(--spacingHorizontalS) 0 var(--spacingHorizontalXS);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  cursor: pointer;
+}
+
+.fc-color-picker:hover:not([data-disabled='true']) {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.fc-color-picker:focus-within {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -2px 0 0 var(--colorBrandStroke1);
+}
+
+.fc-color-picker__swatch {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusSmall);
+  background-color: transparent;
+  overflow: hidden;
+}
+
+/* 原生取色框盖在色块上，点它就直接开系统取色 */
+.fc-color-picker__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fc-color-picker__hex {
+  flex: 1 1 auto;
+  min-width: 4.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.fc-color-picker[data-disabled='true'] {
+  color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fc-color-picker[data-disabled='true'] .fc-color-picker__native {
+  cursor: not-allowed;
+}
+
+/* 色板：一排圆点，选中的套一圈 */
+.fc-swatch-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalM);
+}
+
+.fc-swatch {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusCircular);
+  cursor: pointer;
+  transition: box-shadow var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-swatch:hover:not(:disabled) {
+  box-shadow: 0 0 0 2px var(--colorNeutralBackground1), 0 0 0 4px var(--colorNeutralStroke1);
+}
+
+.fc-swatch[data-selected='true'] {
+  box-shadow: 0 0 0 2px var(--colorNeutralBackground1), 0 0 0 4px var(--colorBrandStroke1);
+}
+
+.fc-swatch:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.fc-swatch-picker[data-size='small'] .fc-swatch {
+  width: 16px;
+  height: 16px;
+}
+
+.fc-swatch-picker[data-size='large'] .fc-swatch {
+  width: 32px;
+  height: 32px;
+}
