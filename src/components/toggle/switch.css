@@ -1,0 +1,103 @@
+/* 开关。轨道 + 滑块，选中才走品牌色。 */
+
+.fc-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fc-switch:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.fc-switch__track {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 20px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground1);
+  transition:
+    background-color var(--durationFast) var(--fc-curveEnter),
+    border-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-switch__thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralForeground1);
+  transform: translateY(-50%);
+  transition:
+    left var(--durationFast) var(--fc-curveEnter),
+    background-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-switch[data-size='small'] .fc-switch__track {
+  width: 32px;
+  height: 16px;
+}
+
+.fc-switch[data-size='small'] .fc-switch__thumb {
+  left: 2px;
+  width: 10px;
+  height: 10px;
+}
+
+.fc-switch[data-size='large'] .fc-switch__track {
+  width: 48px;
+  height: 24px;
+}
+
+.fc-switch[data-size='large'] .fc-switch__thumb {
+  left: 3px;
+  width: 16px;
+  height: 16px;
+}
+
+.fc-switch[data-checked='true'] .fc-switch__track {
+  border-color: var(--colorBrandBackground);
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-switch[data-checked='true'] .fc-switch__thumb {
+  left: calc(100% - 16px);
+  background-color: var(--colorNeutralBackground1);
+}
+
+.fc-switch[data-size='small'][data-checked='true'] .fc-switch__thumb {
+  left: calc(100% - 12px);
+}
+
+.fc-switch[data-size='large'][data-checked='true'] .fc-switch__thumb {
+  left: calc(100% - 19px);
+}
+
+.fc-switch:disabled .fc-switch__track {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+}
+
+.fc-switch:disabled .fc-switch__thumb,
+.fc-switch[data-checked='true']:disabled .fc-switch__thumb {
+  background-color: var(--colorNeutralForegroundDisabled);
+}
+
+.fc-switch:disabled[data-checked='true'] .fc-switch__track {
+  border-color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+}

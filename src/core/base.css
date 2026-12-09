@@ -1,0 +1,124 @@
+/* 公共骨架：尺寸三档、状态层、禁用态、圆角与过渡。
+   控件本身只是「骨架 + 自己的皮」。骨架不统一，二十个控件就是二十种手感。 */
+
+:root {
+  --fc-sizeSmall: 24px;
+  --fc-sizeMedium: 32px;
+  --fc-sizeLarge: 40px;
+
+  --fc-iconSmall: 16px;
+  --fc-iconMedium: 20px;
+  --fc-iconLarge: 24px;
+
+  /* 状态层：叠一层半透明 tint，不改 background。用 currentColor 算，深浅主题自动跟着走。 */
+  --fc-tintHover: color-mix(in srgb, currentColor 8%, transparent);
+  --fc-tintPressed: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.fc-control {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacingHorizontalS);
+  min-width: 0;
+  min-height: var(--fc-sizeMedium);
+  padding: 0 var(--spacingHorizontalL);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: transparent;
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    color var(--durationFast) var(--fc-curveEnter),
+    background-color var(--durationFast) var(--fc-curveEnter),
+    border-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-control[data-size='small'] {
+  min-height: var(--fc-sizeSmall);
+  padding: 0 var(--spacingHorizontalM);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-control[data-size='large'] {
+  min-height: var(--fc-sizeLarge);
+  padding: 0 var(--spacingHorizontalXL);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-control[data-block='true'] {
+  display: flex;
+  width: 100%;
+}
+
+/* 状态层。hover/pressed 都叠在这一层上，谁的底色都不许动。 */
+.fc-control::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color var(--durationUltraFast) var(--fc-curveEnter);
+}
+
+.fc-control:hover:not(:disabled):not([aria-disabled='true'])::after {
+  background-color: var(--fc-tintHover);
+}
+
+.fc-control:active:not(:disabled):not([aria-disabled='true'])::after {
+  background-color: var(--fc-tintPressed);
+}
+
+/* 禁用：颜色降级，不响应指针 */
+.fc-control:disabled,
+.fc-control[aria-disabled='true'] {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.fc-control:disabled::after,
+.fc-control[aria-disabled='true']::after {
+  display: none;
+}
+
+/* 图标尺寸跟着档位走 */
+.fc-icon {
+  flex: none;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: inherit;
+  fill: currentColor;
+}
+
+.fc-icon[data-size='small'] {
+  width: var(--fc-iconSmall);
+  height: var(--fc-iconSmall);
+}
+
+.fc-icon[data-size='large'] {
+  width: var(--fc-iconLarge);
+  height: var(--fc-iconLarge);
+}
+
+/* 文本被截断时的兜底 */
+.fc-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

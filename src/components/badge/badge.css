@@ -1,0 +1,87 @@
+/* 徽标与计数徽标。小圆角药丸，字号不跟档位走——它本来就小。 */
+
+.fc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacingHorizontalXS);
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 var(--spacingHorizontalS);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+  white-space: nowrap;
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-badge[data-size='small'] {
+  height: 16px;
+  padding: 0 var(--spacingHorizontalXS);
+  font-size: var(--fontSizeBase100);
+  line-height: var(--lineHeightBase100);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-badge[data-size='large'] {
+  height: 24px;
+  padding: 0 var(--spacingHorizontalM);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fc-badge[data-appearance='brand'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-badge[data-appearance='danger'] {
+  color: var(--colorNeutralForegroundInverted);
+  background-color: var(--colorStatusDangerBackground3);
+}
+
+.fc-badge[data-appearance='success'] {
+  color: var(--colorNeutralForegroundInverted);
+  background-color: var(--colorStatusSuccessBackground3);
+}
+
+.fc-badge[data-appearance='warning'] {
+  color: var(--colorNeutralForegroundInverted);
+  background-color: var(--colorStatusWarningBackground3);
+}
+
+.fc-badge[data-appearance='subtle'] {
+  background-color: var(--colorNeutralBackground3);
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-badge[data-appearance='outline'] {
+  background-color: transparent;
+  border-color: var(--colorNeutralStroke1);
+  color: var(--colorNeutralForeground2);
+}
+
+/* 计数徽标：数字等宽，超上限显示 max+ */
+.fc-counter-badge {
+  min-width: 20px;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--borderRadiusCircular);
+  padding: 0 var(--spacingHorizontalMNudge);
+}
+
+.fc-badge[data-shape='circular'] {
+  border-radius: var(--borderRadiusCircular);
+}
+
+.fc-badge__dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--borderRadiusCircular);
+  background-color: currentColor;
+}

@@ -1,0 +1,17 @@
+/* 焦点环：内 2px + 外 2px，只在键盘 Tab 时出现，鼠标点击不出现。
+   内圈用 inset 阴影画（贴着控件边缘），外圈用 outline 画（贴在外面），两圈分开。 */
+
+:root {
+  --fc-focusInner: var(--colorStrokeFocus2);
+  --fc-focusOuter: var(--colorStrokeFocus1);
+}
+
+:where(.fc-control, .fc-focusable):focus-visible {
+  outline: 2px solid var(--fc-focusOuter);
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px var(--fc-focusInner);
+}
+
+:where(.fc-control, .fc-focusable):focus:not(:focus-visible) {
+  outline: none;
+}

@@ -1,0 +1,328 @@
+// 演示页：每个控件都在卡片里，顺带验证「十个控件同页零报错」和换肤只换 CSS。
+
+import {
+  FAvatar,
+  FAvatarGroup,
+  FBadge,
+  FButton,
+  FCard,
+  FCheckbox,
+  FCounterBadge,
+  FDivider,
+  FDropdown,
+  FField,
+  FIconButton,
+  FList,
+  FListItem,
+  FPanel,
+  FProgress,
+  FRadioGroup,
+  FSlider,
+  FSpinner,
+  FSwitch,
+  FTablist,
+  FTextField,
+  FToast,
+  FTooltip,
+  type FluentSize,
+} from '../src/index';
+
+// ---- 图标：直接内联 SVG，不给库加图标依赖 ----
+const svg = (path: string, size = 16): SVGSVGElement => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  el.setAttribute('viewBox', '0 0 16 16');
+  el.setAttribute('width', String(size));
+  el.setAttribute('height', String(size));
+  el.setAttribute('aria-hidden', 'true');
+  el.setAttribute('fill', 'currentColor');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', path);
+  el.append(p);
+  return el;
+};
+
+const ICONS = {
+  add: 'M8 2a1 1 0 0 1 1 1v4h4a1 1 0 0 1 0 2h-4v4a1 1 0 0 1-2 0v-4H3a1 1 0 0 1 0-2h4V3a1 1 0 0 1 1-1z',
+  search:
+    'M7 1.5a5.5 5.5 0 0 1 4.4 8.8l3 3a1 1 0 1 1-1.5 1.4l-3-3A5.5 5.5 0 1 1 7 1.5zm0 2a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z',
+  settings:
+    'M8 5a3 3 0 1 0 0 6a3 3 0 0 0 0-6zm0-4a1 1 0 0 1 1 1v1.1l1 .4l.8-.8a1 1 0 0 1 1.4 1.4l-.8.8l.4 1h1.1a1 1 0 0 1 0 2h-1.1l-.4 1l.8.8a1 1 0 0 1-1.4 1.4l-.8-.8l-1 .4v1.1a1 1 0 0 1-2 0v-1.1l-1-.4l-.8.8a1 1 0 0 1-1.4-1.4l.8-.8l-.4-1H2a1 1 0 0 1 0-2h1.1l.4-1l-.8-.8a1 1 0 0 1 1.4-1.4l.8.8l1-.4V2a1 1 0 0 1 1-1z',
+  doc: 'M4 1h5l4 4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm4 1v4h4l-4-4z',
+  folder:
+    'M2 3a1 1 0 0 1 1-1h3l2 2h5a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3z',
+  sun: 'M8 5a3 3 0 1 0 0 6a3 3 0 0 0 0-6zM8 0a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V1a1 1 0 0 1 1-1zm0 13a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1z',
+  info: 'M8 1a7 7 0 1 0 0 14a7 7 0 0 0 0-14zm0 3.5a1 1 0 1 1 0 2a1 1 0 0 1-1-1a1 1 0 0 1 1-1zm-1 4a1 1 0 0 1 1 1v3a1 1 0 0 1-2 0v-3a1 1 0 0 1 1-1z',
+  check: 'M8 1a7 7 0 1 0 0 14a7 7 0 0 0 0-14zm3.4 4.3a1 1 0 0 1 .2 1.4l-4 4.5a1 1 0 0 1-1.5 0l-2-2.3a1 1 0 0 1 1.5-1.3l1.2 1.4l3.3-3.7a1 1 0 0 1 1.3-.1z',
+};
+
+const toolbar = document.getElementById('toolbar')!;
+const gallery = document.getElementById('gallery')!;
+
+// 主题只改一个属性，TS 一行色值都没有
+const themeParam = new URLSearchParams(location.search).get('theme');
+if (themeParam === 'dark' || themeParam === 'light') {
+  document.documentElement.dataset.theme = themeParam;
+}
+
+const row = (...children: (Node | string)[]): HTMLElement => {
+  const el = document.createElement('div');
+  el.className = 'demo-row';
+  el.append(...children);
+  return el;
+};
+
+const note = (text: string): HTMLElement => {
+  const el = document.createElement('div');
+  el.className = 'demo-note';
+  el.textContent = text;
+  return el;
+};
+
+const divider = (): HTMLElement => FDivider().element;
+
+// ---------- 工具栏：主题切换 ----------
+const themeBtn = FIconButton({
+  label: '切换深浅主题',
+  appearance: 'secondary',
+  icon: svg(ICONS.sun),
+});
+themeBtn.addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+});
+toolbar.append(themeBtn.element, note('Tab 走一圈看焦点环，鼠标点击不亮'));
+
+// ---------- 按钮 ----------
+const btnPrimary = FButton({ label: '确定', appearance: 'primary' });
+const btnSecondary = FButton({ label: '取消', appearance: 'secondary' });
+const btnSubtle = FButton({ label: '次要操作', appearance: 'subtle' });
+const btnOutline = FButton({ label: '描边', appearance: 'outline' });
+const btnTransparent = FButton({ label: '透明', appearance: 'transparent' });
+const btnIcon = FButton({ label: '新建', appearance: 'primary', icon: svg(ICONS.add) });
+const btnToggle = FButton({ label: '已关注', appearance: 'toggle', selected: true, icon: svg(ICONS.check) });
+
+btnToggle.addEventListener('click', () => {
+  const next = !btnToggle.element.dataset.selected || btnToggle.element.dataset.selected === 'false';
+  btnToggle.update({ selected: next });
+});
+
+const sizeBtn = (size: FluentSize): HTMLElement =>
+  FButton({ label: size, appearance: 'secondary', size }).element;
+
+const disabledBtn = FButton({ label: '禁用', appearance: 'primary', disabled: true });
+const iconOnly = FIconButton({ label: '设置', icon: svg(ICONS.settings) });
+
+const buttonCard = FCard({
+  appearance: 'outline',
+  content: [
+    row(btnPrimary.element, btnSecondary.element, btnSubtle.element),
+    row(btnOutline.element, btnTransparent.element, btnIcon.element, btnToggle.element),
+    row(iconOnly.element, disabledBtn.element),
+    note('小 / 中 / 大三档：高度、内边距、字号一起变'),
+    row(sizeBtn('small'), sizeBtn('medium'), sizeBtn('large')),
+  ],
+});
+
+// ---------- 表单 ----------
+const tfName = FTextField({ placeholder: '用户名', value: '大肥鱼' });
+tfName.addEventListener('input', () => {
+  const control = tfName.control;
+  tfName.update({ value: control.value });
+});
+
+const tfSearch = FTextField({ variant: 'search', placeholder: '搜索控件…', icon: svg(ICONS.search) });
+const tfArea = FTextField({ variant: 'textarea', placeholder: '多行备注', rows: 3 });
+
+const fieldCard = FCard({
+  appearance: 'outline',
+  content: [
+    FField({ label: '用户名', required: true, content: tfName.element, hint: '受控：值靠 update 灌进来' }).element,
+    FField({ label: '搜索', content: tfSearch.element }).element,
+    FField({ label: '备注', content: tfArea.element }).element,
+  ],
+});
+
+const sw = FSwitch({ checked: true, label: '开机自启' });
+sw.addEventListener('change', (event) => {
+  sw.update({ checked: (event as CustomEvent<{ checked: boolean }>).detail.checked });
+});
+
+const cb = FCheckbox({ checked: true, label: '记住这次选择' });
+cb.addEventListener('change', () => {
+  cb.update({ checked: cb.input.checked });
+});
+
+const cbMixed = FCheckbox({ indeterminate: true, label: '半选（部分应用）' });
+
+const radio = FRadioGroup({
+  options: [
+    { value: 'light', label: '浅色' },
+    { value: 'dark', label: '深色' },
+    { value: 'system', label: '跟随系统' },
+  ],
+  value: 'system',
+});
+radio.addEventListener('change', () => {
+  const checked = radio.element.querySelector<HTMLInputElement>('input:checked');
+  if (checked) radio.update({ value: checked.value });
+});
+
+const slider = FSlider({ value: 40, showValue: true, ariaLabel: '音量' });
+
+const dropdown = FDropdown({
+  options: [
+    { value: 'medium', label: '中号 · 32px' },
+    { value: 'small', label: '小号 · 24px' },
+    { value: 'large', label: '大号 · 40px' },
+  ],
+  value: 'medium',
+  ariaLabel: '控件尺寸',
+});
+dropdown.addEventListener('change', (event) => {
+  dropdown.update({ value: (event as CustomEvent<{ value: string }>).detail.value });
+});
+
+const formCard = FCard({
+  appearance: 'outline',
+  content: [
+    row(sw.element),
+    row(cb.element),
+    row(cbMixed.element),
+    divider(),
+    radio.element,
+    slider.element,
+    FField({ label: '尺寸', content: dropdown.element }).element,
+  ],
+});
+
+// ---------- 反馈 ----------
+const progress = FProgress({ value: 0.62, thickness: 'medium', ariaLabel: '安装进度' });
+const progressIndeterminate = FProgress({ indeterminate: true, ariaLabel: '正在准备' });
+const spinner = FSpinner({ label: '正在加载…', size: 'small' });
+const badgeBrand = FBadge({ text: '新版', appearance: 'brand' });
+const badgeOutline = FBadge({ text: '预览', appearance: 'outline' });
+const counter = FCounterBadge({ count: 128, max: 99 });
+
+const toastSuccess = FToast({ title: '保存成功', text: '改动已在本地生效', intent: 'success', icon: svg(ICONS.check) });
+const toastError = FToast({ title: '同步失败', text: '网络中断，稍后重试', intent: 'error', icon: svg(ICONS.info) });
+
+const feedbackCard = FCard({
+  appearance: 'outline',
+  content: [
+    progress.element,
+    progressIndeterminate.element,
+    row(spinner.element, badgeBrand.element, badgeOutline.element, counter.element),
+    toastSuccess.element,
+    toastError.element,
+  ],
+});
+
+// ---------- 列表与导航 ----------
+const tabs = FTablist({
+  tabs: [
+    { value: 'all', label: '全部' },
+    { value: 'pinned', label: '置顶' },
+    { value: 'archive', label: '归档', disabled: false },
+  ],
+  selected: 'all',
+});
+tabs.addEventListener('change', (event) => {
+  tabs.update({ selected: (event as CustomEvent<{ value: string }>).detail.value });
+});
+
+const list = FList({ gap: true });
+const item1 = FListItem({
+  primary: '控件规范',
+  secondary: '上次修改 · 今天',
+  icon: svg(ICONS.doc),
+  selected: true,
+  end: FBadge({ text: 'P0', appearance: 'subtle' }).element,
+});
+const item2 = FListItem({
+  primary: 'tokens.css',
+  secondary: '生成物，手改无效',
+  icon: svg(ICONS.folder),
+  end: FCounterBadge({ count: 12 }).element,
+});
+const item3 = FListItem({ primary: '已归档', secondary: '只读', icon: svg(ICONS.folder), disabled: true });
+list.element.append(item1.element, item2.element, item3.element);
+
+const avatar = FAvatar({ name: '大肥鱼' });
+const avatarImage = FAvatar({ name: 'XG', image: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#0f6cbd"/><text x="32" y="42" font-size="28" fill="#fff" text-anchor="middle" font-family="sans-serif">XG</text></svg>') });
+const group = FAvatarGroup({ ariaLabel: '协作者' });
+group.element.append(avatar.element, avatarImage.element, FAvatar({ name: '李雷', size: 'small' }).element);
+
+const tooltip = FTooltip({ text: '刷新会丢掉未保存的改动', content: FButton({ label: '刷新', appearance: 'subtle', icon: svg(ICONS.sun) }).element });
+
+const listCard = FCard({
+  appearance: 'outline',
+  content: [tabs.element, list.element, row(group.element, tooltip.element)],
+});
+
+// ---------- 面板 ----------
+const dialogPanel = FPanel({
+  title: '删除这个控件？',
+  content: note('删除后需要重新接入，tokens 和骨架都不受影响。'),
+  footer: row(
+    FButton({ label: '取消', appearance: 'secondary' }).element,
+    FButton({ label: '删除', appearance: 'primary' }).element,
+  ),
+});
+const drawerPanel = FPanel({
+  variant: 'drawer',
+  side: 'end',
+  title: '组件详情',
+  content: note('drawer 从右侧滑入，宽度 360。'),
+});
+const sheetPanel = FPanel({
+  variant: 'sheet',
+  title: '导出设置',
+  content: note('sheet 从底部升起，最高 85vh。'),
+});
+document.body.append(dialogPanel.element, drawerPanel.element, sheetPanel.element);
+
+for (const p of [dialogPanel, drawerPanel, sheetPanel]) {
+  p.addEventListener('dismiss', () => p.update({ open: false }));
+}
+
+const openBtn = (label: string): HTMLElement => FButton({ label, appearance: 'secondary' }).element;
+
+const dialogBtn = openBtn('对话框');
+dialogBtn.addEventListener('click', () => dialogPanel.update({ open: true }));
+const drawerBtn = openBtn('抽屉');
+drawerBtn.addEventListener('click', () => drawerPanel.update({ open: true }));
+const sheetBtn = openBtn('底部面板');
+sheetBtn.addEventListener('click', () => sheetPanel.update({ open: true }));
+
+const panelCard = FCard({
+  appearance: 'outline',
+  content: [row(dialogBtn, drawerBtn, sheetBtn), note('点遮罩或右上角关闭，只抛 dismiss，开合由外面决定。')],
+});
+
+// ---------- 组装 ----------
+// 每块用 FCard 当壳，标题走 header 槽，避免卡片套卡片。
+const title = (text: string): HTMLElement => {
+  const el = document.createElement('span');
+  el.textContent = text;
+  return el;
+};
+
+buttonCard.update({ header: title('按钮') });
+fieldCard.update({ header: title('表单字段') });
+formCard.update({ header: title('开关 / 选择') });
+feedbackCard.update({ header: title('状态与反馈') });
+listCard.update({ header: title('列表与导航') });
+panelCard.update({ header: title('面板') });
+
+gallery.replaceChildren(
+  buttonCard.element,
+  fieldCard.element,
+  formCard.element,
+  feedbackCard.element,
+  listCard.element,
+  panelCard.element,
+);
+
+for (const el of gallery.children) {
+  el.classList.add('fc-elevation-2');
+}

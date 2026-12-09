@@ -1,0 +1,162 @@
+/* 面板：dialog / drawer / sheet 共用一套壳，只换定位和动效。 */
+
+.fc-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.fc-panel[data-open='false'] {
+  pointer-events: none;
+}
+
+.fc-panel__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.44);
+  opacity: 0;
+  transition: opacity var(--fc-durationExit) var(--fc-curveExit);
+}
+
+.fc-panel[data-open='true'] .fc-panel__backdrop {
+  opacity: 1;
+  transition: opacity var(--fc-durationEnter) var(--fc-curveEnter);
+}
+
+.fc-panel__surface {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusLarge);
+  box-shadow: var(--shadow28);
+  overflow: hidden;
+  font-family: var(--fontFamilyBase);
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-panel[data-variant='dialog'] .fc-panel__surface {
+  top: 50%;
+  left: 50%;
+  width: min(560px, calc(100% - 48px));
+  max-height: 80vh;
+  transform: translate(-50%, -50%) scale(0.96);
+  opacity: 0;
+  transition:
+    transform var(--fc-durationExit) var(--fc-curveExit),
+    opacity var(--fc-durationExit) var(--fc-curveExit);
+}
+
+.fc-panel[data-variant='dialog'][data-open='true'] .fc-panel__surface {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  transition:
+    transform var(--fc-durationEnter) var(--fc-curveEnter),
+    opacity var(--fc-durationEnter) var(--fc-curveEnter);
+}
+
+.fc-panel[data-variant='drawer'] .fc-panel__surface {
+  top: 0;
+  bottom: 0;
+  width: min(360px, 92%);
+  border-radius: 0;
+  opacity: 0;
+}
+
+.fc-panel[data-variant='drawer'][data-side='end'] .fc-panel__surface {
+  right: 0;
+  transform: translateX(100%);
+}
+
+.fc-panel[data-variant='drawer'][data-side='start'] .fc-panel__surface {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+.fc-panel[data-variant='drawer'][data-open='true'] .fc-panel__surface {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.fc-panel[data-variant='drawer'] .fc-panel__surface {
+  transition:
+    transform var(--fc-durationExit) var(--fc-curveExit),
+    opacity var(--fc-durationExit) var(--fc-curveExit);
+}
+
+.fc-panel[data-variant='drawer'][data-open='true'] .fc-panel__surface {
+  transition:
+    transform var(--fc-durationEnter) var(--fc-curveEnter),
+    opacity var(--fc-durationEnter) var(--fc-curveEnter);
+}
+
+.fc-panel[data-variant='sheet'] .fc-panel__surface {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 85vh;
+  border-radius: var(--borderRadiusLarge) var(--borderRadiusLarge) 0 0;
+  border-bottom: 0;
+  transform: translateY(100%);
+  transition: transform var(--fc-durationExit) var(--fc-curveExit);
+}
+
+.fc-panel[data-variant='sheet'][data-open='true'] .fc-panel__surface {
+  transform: translateY(0);
+  transition: transform var(--fc-durationEnter) var(--fc-curveEnter);
+}
+
+.fc-panel__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  min-height: 48px;
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+}
+
+.fc-panel__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-panel__title:empty {
+  display: none;
+}
+
+.fc-panel__body {
+  flex: 1 1 auto;
+  padding: 0 var(--spacingHorizontalL) var(--spacingVerticalL);
+  overflow-y: auto;
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-panel__footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacingHorizontalM);
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+}
+
+.fc-panel__footer:empty,
+.fc-panel__header:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-panel[data-open='true'] .fc-panel__surface,
+  .fc-panel[data-open='true'] .fc-panel__backdrop {
+    transition-duration: 0.01ms;
+  }
+}

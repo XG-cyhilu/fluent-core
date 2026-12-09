@@ -1,0 +1,120 @@
+/* 列表与列表项。只给容器和条目，不做虚拟化——谁要滚谁自己叠。 */
+
+.fc-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-list[data-gap='true'] {
+  gap: var(--spacingVerticalXS);
+}
+
+.fc-list-item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  min-height: 44px;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground1);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-list[data-size='small'] .fc-list-item {
+  min-height: 36px;
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
+}
+
+/* 状态层：和按钮同一套规则 */
+.fc-list-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: transparent;
+  pointer-events: none;
+  transition: background-color var(--durationUltraFast) var(--fc-curveEnter);
+}
+
+.fc-list-item:hover:not([data-disabled='true'])::after {
+  background-color: var(--fc-tintHover);
+}
+
+.fc-list-item:active:not([data-disabled='true'])::after {
+  background-color: var(--fc-tintPressed);
+}
+
+.fc-list-item[data-selected='true'] {
+  background-color: var(--colorNeutralBackground1Selected);
+}
+
+.fc-list-item[data-selected='true']::after {
+  background-color: transparent;
+}
+
+.fc-list-item[data-disabled='true'] {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.fc-list-item__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-list-item__icon:empty {
+  display: none;
+}
+
+.fc-list-item[data-selected='true'] .fc-list-item__icon {
+  color: var(--colorBrandForeground1);
+}
+
+.fc-list-item__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fc-list-item__primary,
+.fc-list-item__secondary,
+.fc-list-item__end {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-list-item__secondary {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-list-item__end {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}

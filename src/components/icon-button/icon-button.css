@@ -1,0 +1,76 @@
+/* 图标按钮：方形，只有图标，必须给 aria-label。 */
+
+.fc-icon-btn {
+  width: var(--fc-sizeMedium);
+  min-height: var(--fc-sizeMedium);
+  padding: 0;
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-icon-btn[data-size='small'] {
+  width: var(--fc-sizeSmall);
+  min-height: var(--fc-sizeSmall);
+  padding: 0;
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-icon-btn[data-size='large'] {
+  width: var(--fc-sizeLarge);
+  min-height: var(--fc-sizeLarge);
+  padding: 0;
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-icon-btn__glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: inherit;
+  fill: currentColor;
+}
+
+.fc-icon-btn[data-size='small'] .fc-icon-btn__glyph {
+  width: var(--fc-iconSmall);
+  height: var(--fc-iconSmall);
+}
+
+.fc-icon-btn[data-size='large'] .fc-icon-btn__glyph {
+  width: var(--fc-iconLarge);
+  height: var(--fc-iconLarge);
+}
+
+/* 外观沿用按钮那套语义，只是底色更轻 */
+.fc-icon-btn[data-appearance='primary'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-icon-btn[data-appearance='secondary'] {
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border-color: var(--colorNeutralStroke1);
+}
+
+.fc-icon-btn[data-appearance='secondary']:hover:not(:disabled) {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.fc-icon-btn[data-appearance='subtle'],
+.fc-icon-btn[data-appearance='transparent'] {
+  color: var(--colorNeutralForeground2);
+  background-color: transparent;
+}
+
+.fc-icon-btn[data-appearance='subtle']:hover:not(:disabled),
+.fc-icon-btn[data-appearance='transparent']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-icon-btn[data-appearance='secondary']:disabled,
+.fc-icon-btn[data-appearance='primary']:disabled {
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+}

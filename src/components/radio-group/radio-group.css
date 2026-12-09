@@ -1,0 +1,88 @@
+/* 单选组。原生 radio 打底，圆圈自绘，方向键可用。 */
+
+.fc-radio-group {
+  display: flex;
+  gap: var(--spacingHorizontalL);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fc-radio-group[data-orientation='vertical'] {
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+}
+
+.fc-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  cursor: pointer;
+  color: var(--colorNeutralForeground1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fc-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fc-radio__dot {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground1);
+  transition: border-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-radio__dot::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorBrandBackground);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity var(--durationFaster) var(--fc-curveEnter),
+    transform var(--durationFaster) var(--fc-curveEnter);
+}
+
+.fc-radio[data-checked='true'] .fc-radio__dot {
+  border-color: var(--colorNeutralStrokeAccessible);
+}
+
+.fc-radio[data-checked='true'] .fc-radio__dot::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.fc-radio:hover:not([data-disabled='true']) .fc-radio__dot {
+  border-color: var(--colorNeutralStrokeAccessible);
+}
+
+.fc-radio[data-disabled='true'] {
+  cursor: not-allowed;
+  color: var(--colorNeutralForegroundDisabled);
+  pointer-events: none;
+}
+
+.fc-radio[data-disabled='true'] .fc-radio__dot {
+  border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+}
+
+.fc-radio[data-disabled='true'] .fc-radio__dot::after {
+  background-color: var(--colorNeutralForegroundDisabled);
+}

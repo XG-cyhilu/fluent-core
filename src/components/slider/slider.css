@@ -1,0 +1,101 @@
+/* 滑块。原生 range 打底，轨道/滑块自绘。 */
+
+.fc-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  width: 100%;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-slider__input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: var(--fc-sizeMedium);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fc-slider__input:disabled {
+  cursor: not-allowed;
+}
+
+/* 轨道：品牌色填充 + 中性色剩余 */
+.fc-slider__input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--borderRadiusCircular);
+  background: linear-gradient(
+    to right,
+    var(--colorBrandBackground) 0 var(--fc-sliderFill, 0%),
+    var(--colorNeutralStroke1) var(--fc-sliderFill, 0%) 100%
+  );
+}
+
+/* 滑块 */
+.fc-slider__input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border: 2px solid var(--colorNeutralBackground1);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorBrandBackground);
+  transition: background-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-slider__input:hover:not(:disabled)::-webkit-slider-thumb {
+  background-color: var(--colorBrandBackgroundHover);
+}
+
+.fc-slider__input:active:not(:disabled)::-webkit-slider-thumb {
+  background-color: var(--colorBrandBackgroundPressed);
+}
+
+.fc-slider__input:disabled::-webkit-slider-runnable-track {
+  background: var(--colorNeutralStrokeDisabled);
+}
+
+.fc-slider__input:disabled::-webkit-slider-thumb {
+  background-color: var(--colorNeutralForegroundDisabled);
+}
+
+/* Firefox 兜底 */
+.fc-slider__input::-moz-range-track {
+  height: 4px;
+  border-radius: var(--borderRadiusCircular);
+  background: var(--colorNeutralStroke1);
+}
+
+.fc-slider__input::-moz-range-progress {
+  height: 4px;
+  border-radius: var(--borderRadiusCircular);
+  background: var(--colorBrandBackground);
+}
+
+.fc-slider__input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--colorNeutralBackground1);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-slider__value {
+  min-width: 2.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-slider__value:empty {
+  display: none;
+}
+
+.fc-slider[data-size='small'] .fc-slider__input {
+  height: var(--fc-sizeSmall);
+}

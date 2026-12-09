@@ -1,0 +1,17 @@
+/* 四档 elevation。数值抄官方，不许自己调。 */
+
+.fc-elevation-2 {
+  box-shadow: var(--shadow2);
+}
+
+.fc-elevation-4 {
+  box-shadow: var(--shadow4);
+}
+
+.fc-elevation-8 {
+  box-shadow: var(--shadow8);
+}
+
+.fc-elevation-16 {
+  box-shadow: var(--shadow16);
+}

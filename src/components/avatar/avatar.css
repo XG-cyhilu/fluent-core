@@ -1,0 +1,78 @@
+/* 头像与头像组。字头像、图头像、彩色兜底三种来源。 */
+
+.fc-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: 1;
+  color: var(--colorBrandForeground2);
+  background-color: var(--colorBrandBackground2);
+  border-radius: var(--borderRadiusCircular);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fc-avatar[data-size='small'] {
+  width: 24px;
+  height: 24px;
+  font-size: var(--fontSizeBase100);
+}
+
+.fc-avatar[data-size='large'] {
+  width: 40px;
+  height: 40px;
+  font-size: var(--fontSizeBase300);
+}
+
+.fc-avatar[data-size='xlarge'] {
+  width: 56px;
+  height: 56px;
+  font-size: var(--fontSizeBase500);
+}
+
+.fc-avatar[data-shape='square'] {
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fc-avatar__initials {
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* 头像组：叠一层，右侧留白靠负 margin */
+.fc-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.fc-avatar-group .fc-avatar {
+  margin-left: -8px;
+  box-shadow: 0 0 0 2px var(--colorNeutralBackground1);
+}
+
+.fc-avatar-group .fc-avatar:first-child {
+  margin-left: 0;
+}
+
+.fc-avatar-group .fc-avatar[data-size='small'] {
+  margin-left: -6px;
+}
+
+.fc-avatar-group .fc-avatar[data-size='large'] {
+  margin-left: -10px;
+}

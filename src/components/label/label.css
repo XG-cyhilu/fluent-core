@@ -1,0 +1,35 @@
+/* 标签。只负责字和必填星号，绑定关系交给 field。 */
+
+.fc-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacingHorizontalXS);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+}
+
+.fc-label[data-size='small'] {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-label[data-size='large'] {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-label[data-disabled='true'] {
+  color: var(--colorNeutralForegroundDisabled);
+}
+
+.fc-label__required {
+  color: var(--colorStatusDangerForeground1);
+  font-weight: var(--fontWeightRegular);
+}
+
+.fc-label__required:empty {
+  display: none;
+}

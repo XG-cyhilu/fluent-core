@@ -1,0 +1,90 @@
+/* 提示条。静态卡片，出现/消失和堆叠由使用方管。 */
+
+.fc-toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacingHorizontalM);
+  width: 100%;
+  min-width: 240px;
+  max-width: 420px;
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  box-shadow: var(--shadow8);
+}
+
+.fc-toast[data-intent='success'] {
+  background-color: var(--colorStatusSuccessBackground1);
+  border-color: var(--colorStatusSuccessBackground3);
+}
+
+.fc-toast[data-intent='error'] {
+  background-color: var(--colorStatusDangerBackground1);
+  border-color: var(--colorStatusDangerBackground3);
+}
+
+.fc-toast[data-intent='warning'] {
+  background-color: var(--colorStatusWarningBackground1);
+  border-color: var(--colorStatusWarningBackground3);
+}
+
+.fc-toast__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-toast__icon:empty {
+  display: none;
+}
+
+.fc-toast[data-intent='success'] .fc-toast__icon {
+  color: var(--colorStatusSuccessForeground1);
+}
+
+.fc-toast[data-intent='error'] .fc-toast__icon {
+  color: var(--colorStatusDangerForeground1);
+}
+
+.fc-toast[data-intent='warning'] .fc-toast__icon {
+  color: var(--colorStatusWarningForeground1);
+}
+
+.fc-toast__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  min-width: 0;
+}
+
+.fc-toast__title {
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fc-toast__text {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-toast__text:empty {
+  display: none;
+}
+
+.fc-toast__action {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+}

@@ -1,0 +1,46 @@
+/* 动效：曲线与时长统一从这里取，控件里不许写死数字。 */
+
+:root {
+  /* 进场 200ms / 退场 150ms，曲线抄官方 */
+  --fc-durationEnter: var(--durationNormal);
+  --fc-durationExit: var(--durationFast);
+  --fc-curveEnter: var(--curveEasyEase);
+  --fc-curveExit: var(--curveDecelerateMid);
+}
+
+.fc-motion-enter {
+  animation: fc-fade-in var(--fc-durationEnter) var(--fc-curveEnter) both;
+}
+
+.fc-motion-exit {
+  animation: fc-fade-out var(--fc-durationExit) var(--fc-curveExit) both;
+}
+
+@keyframes fc-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacingVerticalXS));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fc-fade-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--spacingVerticalXS));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fc-durationEnter: 0.01ms;
+    --fc-durationExit: 0.01ms;
+  }
+}

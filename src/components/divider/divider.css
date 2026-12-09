@@ -1,0 +1,30 @@
+/* 分隔线。横竖两向，间距自己定。 */
+
+.fc-divider {
+  border: 0;
+  margin: 0;
+  background-color: var(--colorNeutralStroke2);
+}
+
+.fc-divider[data-orientation='horizontal'] {
+  width: 100%;
+  height: var(--strokeWidthThin);
+}
+
+.fc-divider[data-orientation='vertical'] {
+  width: var(--strokeWidthThin);
+  height: 100%;
+  align-self: stretch;
+}
+
+.fc-divider[data-size='large'] {
+  background-color: var(--colorNeutralStroke1);
+}
+
+.fc-divider[data-inset='true'][data-orientation='horizontal'] {
+  margin-inline: var(--spacingHorizontalL);
+}
+
+.fc-divider[data-inset='true'][data-orientation='vertical'] {
+  margin-block: var(--spacingVerticalM);
+}

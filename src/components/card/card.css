@@ -1,0 +1,71 @@
+/* 卡片。只做容器：底色、描边、圆角、内边距，不猜内容。 */
+
+.fc-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-card[data-appearance='filled'] {
+  background-color: var(--colorNeutralBackground2);
+  border-color: transparent;
+}
+
+.fc-card[data-appearance='subtle'] {
+  background-color: var(--colorNeutralBackground3);
+  border-color: transparent;
+}
+
+.fc-card[data-interactive='true'] {
+  cursor: pointer;
+  transition:
+    background-color var(--durationFast) var(--fc-curveEnter),
+    border-color var(--durationFast) var(--fc-curveEnter),
+    box-shadow var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-card[data-interactive='true']:hover {
+  border-color: var(--colorNeutralStroke1);
+  box-shadow: var(--shadow4);
+}
+
+.fc-card[data-interactive='true']:active {
+  background-color: var(--colorNeutralBackground1Pressed);
+}
+
+.fc-card__header,
+.fc-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  min-width: 0;
+}
+
+.fc-card__header {
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  min-width: 0;
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-card__header:empty,
+.fc-card__body:empty,
+.fc-card__footer:empty {
+  display: none;
+}

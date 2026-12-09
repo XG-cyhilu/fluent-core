@@ -1,0 +1,73 @@
+/* 标签页。只给 tablist 和 tab，面板切换由使用方自己管。 */
+
+.fc-tablist {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  box-sizing: border-box;
+  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fc-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  min-height: 36px;
+  padding: 0 var(--spacingHorizontalL);
+  margin-bottom: -1px;
+  color: var(--colorNeutralForeground2);
+  background-color: transparent;
+  border: 0;
+  border-bottom: var(--strokeWidthMedium) solid transparent;
+  border-radius: var(--borderRadiusMedium) var(--borderRadiusMedium) 0 0;
+  cursor: pointer;
+  transition:
+    color var(--durationFast) var(--fc-curveEnter),
+    background-color var(--durationFast) var(--fc-curveEnter),
+    border-color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-tab:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorSubtleBackgroundHover);
+}
+
+.fc-tab:active:not(:disabled) {
+  background-color: var(--colorSubtleBackgroundPressed);
+}
+
+.fc-tab[aria-selected='true'] {
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+  border-bottom-color: var(--colorBrandBackground);
+}
+
+.fc-tab:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.fc-tab__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconSmall);
+  height: var(--fc-iconSmall);
+  color: inherit;
+}
+
+.fc-tab__icon:empty {
+  display: none;
+}
+
+.fc-tablist[data-size='small'] .fc-tab {
+  min-height: 32px;
+  padding: 0 var(--spacingHorizontalM);
+  font-size: var(--fontSizeBase200);
+}

@@ -1,0 +1,20 @@
+{
+  "name": "fluent-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fluent 2 的原生 TS 控件层。零依赖，不绑框架。",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "tokens": "node scripts/gen-tokens.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs",
+    "demo": "node build.mjs --demo"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10",
+    "typescript": "^5.7.3"
+  }
+}

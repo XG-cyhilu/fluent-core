@@ -1,0 +1,51 @@
+/* 工具提示。包一层，靠 hover / focus 出现，不做定时器。 */
+
+.fc-tooltip {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.fc-tooltip__surface {
+  position: absolute;
+  z-index: 900;
+  left: 50%;
+  bottom: calc(100% + var(--spacingVerticalM));
+  transform: translateX(-50%) translateY(2px);
+  box-sizing: border-box;
+  max-width: 240px;
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalM);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForegroundInverted);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  box-shadow: var(--shadow8);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--durationFast) var(--fc-curveExit),
+    transform var(--durationFast) var(--fc-curveExit),
+    visibility 0s linear var(--durationFast);
+  white-space: normal;
+}
+
+.fc-tooltip[data-placement='bottom'] .fc-tooltip__surface {
+  top: calc(100% + var(--spacingVerticalM));
+  bottom: auto;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.fc-tooltip:hover .fc-tooltip__surface,
+.fc-tooltip:focus-within .fc-tooltip__surface {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+  transition:
+    opacity var(--durationFast) var(--fc-curveEnter),
+    transform var(--durationFast) var(--fc-curveEnter),
+    visibility 0s;
+}

@@ -1,0 +1,109 @@
+/* 按钮。皮只负责外观，尺寸/状态层/禁用全部来自 core/base.css。 */
+
+.fc-btn {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fc-btn__label,
+.fc-btn__icon {
+  flex: none;
+}
+
+.fc-btn__label:empty {
+  display: none;
+}
+
+.fc-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fc-btn__icon:empty {
+  display: none;
+}
+
+/* primary：品牌底 + 反白字。hover 只叠 tint，不换底色 */
+.fc-btn[data-appearance='primary'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-btn[data-appearance='primary']:hover:not(:disabled) {
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-btn[data-appearance='primary']:active:not(:disabled) {
+  background-color: var(--colorBrandBackgroundPressed);
+}
+
+/* secondary：默认形态，白底 + 1px 描边 */
+.fc-btn[data-appearance='secondary'] {
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border-color: var(--colorNeutralStroke1);
+}
+
+.fc-btn[data-appearance='secondary']:hover:not(:disabled) {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.fc-btn[data-appearance='secondary']:active:not(:disabled) {
+  border-color: var(--colorNeutralStroke1Pressed);
+}
+
+/* subtle：无边框，只有 hover 的状态层 */
+.fc-btn[data-appearance='subtle'] {
+  color: var(--colorNeutralForeground2);
+  background-color: var(--colorSubtleBackground);
+  border-color: transparent;
+}
+
+.fc-btn[data-appearance='subtle']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1);
+}
+
+/* outline：透明底 + 描边 */
+.fc-btn[data-appearance='outline'] {
+  color: var(--colorNeutralForeground1);
+  background-color: transparent;
+  border-color: var(--colorNeutralStroke1);
+}
+
+.fc-btn[data-appearance='outline']:hover:not(:disabled) {
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+/* transparent：什么都不画 */
+.fc-btn[data-appearance='transparent'] {
+  color: var(--colorNeutralForeground2);
+  background-color: var(--colorTransparentBackground);
+  border-color: transparent;
+}
+
+/* toggle：选中即品牌底 */
+.fc-btn[data-appearance='toggle'] {
+  color: var(--colorNeutralForeground2);
+  background-color: var(--colorSubtleBackground);
+  border-color: transparent;
+}
+
+.fc-btn[data-appearance='toggle'][data-selected='true'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-btn[data-appearance='toggle'][data-selected='true']:active:not(:disabled) {
+  background-color: var(--colorBrandBackgroundPressed);
+}
+
+/* 禁用时描边和底色一起降级，不许留品牌色 */
+.fc-btn[data-appearance='secondary']:disabled,
+.fc-btn[data-appearance='outline']:disabled,
+.fc-btn[data-appearance='primary']:disabled,
+.fc-btn[data-appearance='toggle'][data-selected='true']:disabled {
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  color: var(--colorNeutralForegroundDisabled);
+}

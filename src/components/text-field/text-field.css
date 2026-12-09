@@ -1,0 +1,124 @@
+/* 输入框：input / textarea / search 共用一套皮。 */
+
+.fc-textfield {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  width: 100%;
+  min-height: var(--fc-sizeMedium);
+  padding: 0 var(--spacingHorizontalM);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-radius: var(--borderRadiusMedium);
+  transition:
+    border-color var(--durationFast) var(--fc-curveEnter),
+    background-color var(--durationFast) var(--fc-curveEnter),
+    box-shadow var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-textfield[data-size='small'] {
+  min-height: var(--fc-sizeSmall);
+  padding: 0 var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-textfield[data-size='large'] {
+  min-height: var(--fc-sizeLarge);
+  padding: 0 var(--spacingHorizontalL);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-textfield:hover:not([data-disabled='true']) {
+  border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessible);
+}
+
+.fc-textfield:focus-within {
+  border-bottom-color: transparent;
+  box-shadow: inset 0 -2px 0 0 var(--colorBrandStroke1);
+}
+
+.fc-textfield[data-variant='textarea'] {
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--spacingVerticalMNudge) var(--spacingHorizontalM);
+  min-height: 80px;
+}
+
+.fc-textfield__control {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: calc(var(--fc-sizeMedium) - 2px);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.fc-textfield[data-variant='textarea'] .fc-textfield__control {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.fc-textfield__control::placeholder {
+  color: var(--colorNeutralForeground4);
+  opacity: 1;
+}
+
+.fc-textfield__control:read-only {
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-textfield__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-textfield__icon:empty {
+  display: none;
+}
+
+.fc-textfield[data-size='small'] .fc-textfield__icon {
+  width: var(--fc-iconSmall);
+  height: var(--fc-iconSmall);
+}
+
+/* 校验：错误态把底线和底边换掉 */
+.fc-textfield[data-validation='error'] {
+  border-color: var(--colorStatusDangerForeground1);
+  border-bottom-color: transparent;
+}
+
+.fc-textfield[data-validation='error']:focus-within {
+  box-shadow: inset 0 -2px 0 0 var(--colorStatusDangerForeground1);
+}
+
+.fc-textfield[data-disabled='true'] {
+  color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
+  border-color: var(--colorNeutralStrokeDisabled);
+  border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fc-textfield[data-disabled='true'] .fc-textfield__control {
+  cursor: not-allowed;
+}

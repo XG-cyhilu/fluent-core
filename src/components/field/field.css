@@ -1,0 +1,59 @@
+/* 字段：标签 + 控件 + 提示/校验文字，只管排版和语气，不管控件本身。 */
+
+.fc-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  min-width: 0;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-field__label-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacingHorizontalS);
+}
+
+.fc-field__hint {
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-field__hint:empty {
+  display: none;
+}
+
+.fc-field__validation {
+  display: none;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  color: var(--colorStatusDangerForeground1);
+}
+
+.fc-field[data-validation='error'] .fc-field__validation,
+.fc-field[data-validation='warning'] .fc-field__validation,
+.fc-field[data-validation='success'] .fc-field__validation {
+  display: flex;
+}
+
+.fc-field[data-validation='warning'] .fc-field__validation {
+  color: var(--colorStatusWarningForeground1);
+}
+
+.fc-field[data-validation='success'] .fc-field__validation {
+  color: var(--colorStatusSuccessForeground1);
+}
+
+.fc-field[data-validation='none'] .fc-field__validation,
+.fc-field[data-validation='error'] .fc-field__hint,
+.fc-field[data-validation='warning'] .fc-field__hint,
+.fc-field[data-validation='success'] .fc-field__hint {
+  display: none;
+}
+
+.fc-field[data-orientation='horizontal'] {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacingHorizontalL);
+}
