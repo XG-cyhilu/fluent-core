@@ -1,0 +1,37 @@
+/* 信息标签。一行灰字 + 可选图标，专门用来放「为什么」。 */
+
+.fc-info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  max-width: 100%;
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-info-label[data-size='small'] {
+  font-size: var(--fontSizeBase100);
+  line-height: var(--lineHeightBase100);
+}
+
+.fc-info-label__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: var(--colorNeutralForeground3);
+}
+
+.fc-info-label__icon:empty {
+  display: none;
+}
+
+.fc-info-label__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

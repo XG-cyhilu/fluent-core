@@ -97,5 +97,26 @@ export type { FSpinButtonOptions, FSpinButtonHandle } from './components/spin-bu
 export { FSearchBox } from './components/search-box/search-box';
 export type { FSearchBoxOptions, FSearchBoxHandle } from './components/search-box/search-box';
 
+export { FBreadcrumb } from './components/breadcrumb/breadcrumb';
+export type { FBreadcrumbOptions, FBreadcrumbHandle, FBreadcrumbItem } from './components/breadcrumb/breadcrumb';
+
+export { FMessageBar } from './components/message-bar/message-bar';
+export type { FMessageBarOptions, FMessageBarHandle, FMessageBarIntent } from './components/message-bar/message-bar';
+
+export { FTag } from './components/tag/tag';
+export type { FTagOptions, FTagHandle, FTagAppearance } from './components/tag/tag';
+
+export { FInfoLabel } from './components/info-label/info-label';
+export type { FInfoLabelOptions, FInfoLabelHandle } from './components/info-label/info-label';
+
+export { FToolbar } from './components/toolbar/toolbar';
+export type { FToolbarOptions, FToolbarHandle } from './components/toolbar/toolbar';
+
+export { FPopover } from './components/popover/popover';
+export type { FPopoverOptions, FPopoverHandle, FPopoverPlacement } from './components/popover/popover';
+
+export { FSkeleton } from './components/skeleton/skeleton';
+export type { FSkeletonOptions, FSkeletonHandle, FSkeletonVariant } from './components/skeleton/skeleton';
+
 export { token, fcVar, FC_PREFIX } from './tokens/tokens';
 export type { TokenName, FluentSize } from './tokens/tokens';

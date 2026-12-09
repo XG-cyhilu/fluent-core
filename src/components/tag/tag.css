@@ -1,0 +1,100 @@
+/* 标签。小药丸，可关、可选中。 */
+
+.fc-tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  max-width: 100%;
+  height: 24px;
+  padding: 0 var(--spacingHorizontalMNudge);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground3);
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: var(--borderRadiusSmall);
+  transition:
+    background-color var(--durationFast) var(--fc-curveEnter),
+    border-color var(--durationFast) var(--fc-curveEnter),
+    color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-tag[data-appearance='primary'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+}
+
+.fc-tag[data-appearance='outline'] {
+  background-color: transparent;
+  border-color: var(--colorNeutralStroke1);
+}
+
+.fc-tag[data-interactive='true'] {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fc-tag[data-interactive='true']:hover {
+  border-color: var(--colorNeutralStroke1);
+}
+
+.fc-tag[data-interactive='true'][data-selected='true'] {
+  color: var(--colorBrandForeground1);
+  background-color: var(--colorBrandBackground2);
+  border-color: var(--colorBrandStroke2);
+}
+
+.fc-tag[data-appearance='primary'][data-selected='true'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+  border-color: transparent;
+}
+
+.fc-tag__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: inherit;
+}
+
+.fc-tag__icon:empty {
+  display: none;
+}
+
+.fc-tag__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-tag__dismiss {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: calc(var(--spacingHorizontalXS) * -1);
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.fc-tag__dismiss:hover {
+  opacity: 1;
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-tag__dismiss[hidden] {
+  display: none;
+}

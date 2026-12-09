@@ -4,6 +4,7 @@ import {
   FAvatar,
   FAvatarGroup,
   FBadge,
+  FBreadcrumb,
   FButton,
   FCard,
   FCheckbox,
@@ -13,21 +14,27 @@ import {
   FDropdown,
   FField,
   FIconButton,
+  FInfoLabel,
   FList,
   FListItem,
   FMenu,
+  FMessageBar,
   FPanel,
+  FPopover,
   FProgress,
   FRadioGroup,
   FSearchBox,
+  FSkeleton,
   FSlider,
   FSpinButton,
   FSpinner,
   FSwitch,
   FTable,
   FTablist,
+  FTag,
   FTextField,
   FToast,
+  FToolbar,
   FTooltip,
   type FluentSize,
 } from '../src/index';
@@ -421,6 +428,103 @@ const toolCard = FCard({
   ],
 });
 
+// ---------- P1：路径 / 提示 / 标签 ----------
+const breadcrumb = FBreadcrumb({
+  items: [
+    { label: 'fluent-core', href: '#', icon: svg(ICONS.folder) },
+    { label: 'src', href: '#' },
+    { label: 'components' },
+    { label: 'button', current: true },
+  ],
+  ariaLabel: '当前位置',
+});
+
+const messageOk = FMessageBar({
+  intent: 'success',
+  title: '已保存',
+  body: '改动写进了本次提交',
+  icon: svg(ICONS.check),
+});
+
+const messageWarn = FMessageBar({
+  intent: 'warning',
+  title: '还有 3 个 TODO',
+  body: '不确定的地方先补 TODO，再合也不迟',
+});
+messageWarn.addEventListener('dismiss', () => messageWarn.element.remove());
+
+const tagPrimary = FTag({ text: 'P0', appearance: 'primary' });
+const tagDismiss = FTag({ text: '可关闭', dismissible: true });
+tagDismiss.addEventListener('dismiss', () => tagDismiss.element.remove());
+
+const tagSelectable = FTag({ text: '可选中 · 未选', selected: false });
+tagSelectable.addEventListener('change', (event) => {
+  const selected = (event as CustomEvent<{ selected: boolean }>).detail.selected;
+  tagSelectable.update({ selected, text: selected ? '可选中 · 已选' : '可选中 · 未选' });
+});
+
+const infoLabel = FInfoLabel({ text: '换肤只换 tokens.css，TS 一行不动', icon: svg(ICONS.info) });
+
+const pathCard = FCard({
+  content: [
+    breadcrumb.element,
+    messageOk.element,
+    messageWarn.element,
+    row(tagPrimary.element, tagDismiss.element, tagSelectable.element),
+    infoLabel.element,
+  ],
+});
+
+// ---------- P1：工具栏 / 浮层 / 骨架 ----------
+const editorToolbar = FToolbar({
+  ariaLabel: '编辑器工具栏',
+  items: [
+    FButton({ label: '新建', appearance: 'subtle', size: 'small', icon: svg(ICONS.add) }).element,
+    FButton({ label: '打开', appearance: 'subtle', size: 'small', icon: svg(ICONS.folder) }).element,
+    'divider',
+    FButton({ label: '设置', appearance: 'subtle', size: 'small', icon: svg(ICONS.settings) }).element,
+    'spacer',
+    FIconButton({ label: '帮助', icon: svg(ICONS.info) }).element,
+  ],
+});
+
+const popBtn = FButton({ label: '浮层说明', appearance: 'secondary' });
+const popText = document.createElement('div');
+popText.textContent = '浮层内容随便塞：文字、列表、按钮都行。点外面或按 Esc 只抛 dismiss。';
+Object.assign(popText.style, { fontSize: 'var(--fontSizeBase200)', color: 'var(--colorNeutralForeground2)' });
+const popBody = document.createElement('div');
+popBody.style.display = 'flex';
+popBody.style.flexDirection = 'column';
+popBody.style.gap = '8px';
+popBody.append(FInfoLabel({ text: 'placement = end', icon: svg(ICONS.info) }).element, popText);
+
+const popover = FPopover({ anchor: popBtn.element, content: popBody, placement: 'end', open: true });
+let popoverOpen = true;
+popBtn.addEventListener('click', () => {
+  popoverOpen = !popoverOpen;
+  popover.update({ open: popoverOpen });
+});
+popover.addEventListener('dismiss', () => {
+  popoverOpen = false;
+  popover.update({ open: false });
+});
+
+const skeletonText = FSkeleton({ variant: 'text', lines: 3 });
+skeletonText.element.style.maxWidth = '260px';
+const skeletonCircle = FSkeleton({ variant: 'circle', width: 40 });
+const skeletonRect = FSkeleton({ variant: 'rect', width: '100%', height: 56 });
+skeletonRect.element.style.width = '180px';
+
+const overlayCard = FCard({
+  content: [
+    editorToolbar.element,
+    divider(),
+    row(skeletonCircle.element, skeletonText.element),
+    skeletonRect.element,
+    row(popover.element),
+  ],
+});
+
 // ---------- 组装 ----------
 // 每块用 FCard 当壳，标题走 header 槽，避免卡片套卡片。
 const title = (text: string): HTMLElement => {
@@ -437,6 +541,8 @@ listCard.update({ header: title('列表与导航') });
 panelCard.update({ header: title('面板') });
 tableCard.update({ header: title('数据表格') });
 toolCard.update({ header: title('步进 / 搜索 / 菜单') });
+pathCard.update({ header: title('路径 / 提示 / 标签') });
+overlayCard.update({ header: title('工具栏 / 浮层 / 骨架') });
 
 gallery.replaceChildren(
   buttonCard.element,
@@ -447,6 +553,8 @@ gallery.replaceChildren(
   panelCard.element,
   tableCard.element,
   toolCard.element,
+  pathCard.element,
+  overlayCard.element,
 );
 
 tableCard.element.classList.add('demo-span-2');

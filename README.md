@@ -58,7 +58,9 @@ demo/            index.html + demo.ts（控件总览）
 
 P0 24 项已全部落地：button（含 icon / toggle 变体）、icon-button、switch、checkbox、radio-group、slider、progress、spinner、text-field（input / textarea / search）、field、label、card、divider、list + list-item、badge + counter-badge、avatar + avatar-group、tooltip、tablist、toast、dropdown、panel（dialog / drawer / sheet）、table、menu + context-menu、spin-button、search-box。
 
-P1 / P2 见 `AGENTS.md` 的控件表。
+P1 7 项也已落地：breadcrumb、message-bar、tag、popover、toolbar、info-label、skeleton。
+
+P2 还差 5 项（persona、color-picker + swatch-picker、date-picker + calendar、carousel、accordion），见 `AGENTS.md` 的控件表。
 
 ## 约定
 

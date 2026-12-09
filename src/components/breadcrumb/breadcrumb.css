@@ -1,0 +1,77 @@
+/* 面包屑。路径长了自己换行，不做「…」折叠——折叠是业务规则，交给外面。 */
+
+.fc-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  max-width: 220px;
+  min-height: 24px;
+  padding: 0 var(--spacingHorizontalXS);
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+  transition: color var(--durationFast) var(--fc-curveEnter);
+}
+
+.fc-breadcrumb__item:hover:not([data-current='true']):not(:disabled) {
+  color: var(--colorNeutralForeground1);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.fc-breadcrumb__item[data-current='true'] {
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+  cursor: default;
+}
+
+.fc-breadcrumb__item:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  cursor: not-allowed;
+}
+
+.fc-breadcrumb__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fc-breadcrumb__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconSmall);
+  height: var(--fc-iconSmall);
+  color: inherit;
+}
+
+.fc-breadcrumb__icon:empty {
+  display: none;
+}
+
+.fc-breadcrumb__divider {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  margin: 0 var(--spacingHorizontalXS);
+  color: var(--colorNeutralForeground4);
+}

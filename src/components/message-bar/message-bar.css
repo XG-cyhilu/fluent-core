@@ -1,0 +1,121 @@
+/* 消息条。整条一块，按语气换背景和描边，不抢占焦点、不自动消失。 */
+
+.fc-message-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacingHorizontalM);
+  width: 100%;
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground3);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-message-bar[data-intent='info'] {
+  background-color: var(--colorBrandBackground2);
+  border-color: var(--colorBrandStroke2);
+}
+
+.fc-message-bar[data-intent='success'] {
+  background-color: var(--colorStatusSuccessBackground1);
+  border-color: var(--colorStatusSuccessBackground3);
+}
+
+.fc-message-bar[data-intent='warning'] {
+  background-color: var(--colorStatusWarningBackground1);
+  border-color: var(--colorStatusWarningBackground3);
+}
+
+.fc-message-bar[data-intent='error'] {
+  background-color: var(--colorStatusDangerBackground1);
+  border-color: var(--colorStatusDangerBackground3);
+}
+
+.fc-message-bar__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  color: var(--colorNeutralForeground2);
+}
+
+.fc-message-bar__icon:empty {
+  display: none;
+}
+
+.fc-message-bar[data-intent='info'] .fc-message-bar__icon {
+  color: var(--colorBrandForeground1);
+}
+
+.fc-message-bar[data-intent='success'] .fc-message-bar__icon {
+  color: var(--colorStatusSuccessForeground1);
+}
+
+.fc-message-bar[data-intent='warning'] .fc-message-bar__icon {
+  color: var(--colorStatusWarningForeground1);
+}
+
+.fc-message-bar[data-intent='error'] .fc-message-bar__icon {
+  color: var(--colorStatusDangerForeground1);
+}
+
+.fc-message-bar__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  min-width: 0;
+}
+
+.fc-message-bar__title:empty {
+  display: none;
+}
+
+.fc-message-bar__title {
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fc-message-bar__body {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-message-bar__body:empty {
+  display: none;
+}
+
+.fc-message-bar__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.fc-message-bar__actions:empty {
+  display: none;
+}
+
+.fc-message-bar__dismiss {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--colorNeutralForeground3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+}
+
+.fc-message-bar__dismiss:hover {
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1Hover);
+}

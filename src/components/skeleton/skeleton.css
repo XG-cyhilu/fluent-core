@@ -1,0 +1,58 @@
+/* 骨架屏。占位块，不猜内容；行数、宽高、圆/方都靠参数。 */
+
+.fc-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  width: 100%;
+  font-family: var(--fontFamilyBase);
+}
+
+.fc-skeleton__bar {
+  position: relative;
+  overflow: hidden;
+  width: var(--fc-skeletonWidth, 100%);
+  height: var(--fc-skeletonHeight, 16px);
+  background-color: var(--colorNeutralBackground3);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.fc-skeleton[data-variant='rect'] .fc-skeleton__bar,
+.fc-skeleton[data-variant='circle'] .fc-skeleton__bar {
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-skeleton[data-variant='circle'] .fc-skeleton__bar {
+  border-radius: var(--borderRadiusCircular);
+}
+
+/* 光泽扫过，别把整块做成呼吸灯——呼吸灯太吵 */
+.fc-skeleton[data-animated='true'] .fc-skeleton__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--colorNeutralBackground2) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: fc-skeleton-sweep 1.6s var(--curveEasyEase) infinite;
+}
+
+@keyframes fc-skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.fc-skeleton__bar:last-child {
+  --fc-skeletonWidth: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-skeleton[data-animated='true'] .fc-skeleton__bar::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,38 @@
+/* 工具栏。横向一条，分组之间用细线隔开；溢出怎么处理交给使用方。 */
+
+.fc-toolbar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  min-height: 40px;
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalM);
+  font-family: var(--fontFamilyBase);
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground2);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-toolbar[data-appearance='transparent'] {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.fc-toolbar__divider {
+  flex: none;
+  width: var(--strokeWidthThin);
+  height: 20px;
+  margin: 0 var(--spacingHorizontalXS);
+  background-color: var(--colorNeutralStroke2);
+}
+
+.fc-toolbar__spacer {
+  flex: 1 1 auto;
+}
+
+.fc-toolbar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+}
