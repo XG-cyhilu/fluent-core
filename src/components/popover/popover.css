@@ -1,4 +1,5 @@
-/* 浮层。锚点里长出来，open 受控；不做箭头、不做自动翻转——要翻转交给自己。 */
+/* 浮层。照官方 PopoverSurface 抄：白底、1px 透明描边、drop-shadow、默认 16 内边距。
+   官方没有进出场动画，这里也只做显隐，不加 fade/位移。 */
 
 .fc-popover {
   position: relative;
@@ -12,71 +13,46 @@
   box-sizing: border-box;
   min-width: 200px;
   max-width: 320px;
-  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  padding: 16px;
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
   color: var(--colorNeutralForeground1);
   text-align: start;
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
   border-radius: var(--borderRadiusMedium);
-  box-shadow: var(--shadow16);
-  opacity: 0;
+  filter:
+    drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
+    drop-shadow(0 8px 16px var(--colorNeutralShadowKey));
   visibility: hidden;
-  transform: translateY(-2px);
-  transition:
-    opacity var(--fc-durationExit) var(--fc-curveExit),
-    transform var(--fc-durationExit) var(--fc-curveExit),
-    visibility 0s linear var(--fc-durationExit);
 }
 
 /* 默认向下贴 */
 .fc-popover[data-placement='bottom'] .fc-popover__surface {
   top: calc(100% + var(--spacingVerticalM));
   left: 50%;
-  transform: translateX(-50%) translateY(-2px);
+  transform: translateX(-50%);
 }
 
 .fc-popover[data-placement='top'] .fc-popover__surface {
   bottom: calc(100% + var(--spacingVerticalM));
   left: 50%;
-  transform: translateX(-50%) translateY(2px);
+  transform: translateX(-50%);
 }
 
 .fc-popover[data-placement='start'] .fc-popover__surface {
   right: calc(100% + var(--spacingHorizontalM));
   top: 50%;
-  transform: translateY(-50%) translateX(2px);
+  transform: translateY(-50%);
 }
 
 .fc-popover[data-placement='end'] .fc-popover__surface {
   left: calc(100% + var(--spacingHorizontalM));
   top: 50%;
-  transform: translateY(-50%) translateX(-2px);
+  transform: translateY(-50%);
 }
 
 .fc-popover[data-open='true'] .fc-popover__surface {
-  opacity: 1;
   visibility: visible;
-  transition:
-    opacity var(--fc-durationEnter) var(--fc-curveEnter),
-    transform var(--fc-durationEnter) var(--fc-curveEnter),
-    visibility 0s;
-}
-
-.fc-popover[data-open='true'][data-placement='bottom'] .fc-popover__surface {
-  transform: translateX(-50%) translateY(0);
-}
-
-.fc-popover[data-open='true'][data-placement='top'] .fc-popover__surface {
-  transform: translateX(-50%) translateY(0);
-}
-
-.fc-popover[data-open='true'][data-placement='start'] .fc-popover__surface {
-  transform: translateY(-50%) translateX(0);
-}
-
-.fc-popover[data-open='true'][data-placement='end'] .fc-popover__surface {
-  transform: translateY(-50%) translateX(0);
 }

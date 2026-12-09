@@ -1,41 +1,52 @@
-/* 卡片。只做容器：底色、描边、圆角、内边距，不猜内容。 */
+/* 卡片。照官方 Card 抄：内边距/间距 12，圆角 4；默认 filled 带 shadow4，
+   outline 是透明底 + 1px 描边，hover 才升 shadow8。 */
 
 .fc-card {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--spacingVerticalM);
-  padding: var(--spacingVerticalL) var(--spacingHorizontalL);
+  gap: 12px;
+  padding: 12px;
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
   border-radius: var(--borderRadiusMedium);
+  box-shadow: var(--shadow4);
+}
+
+.fc-card[data-appearance='outline'] {
+  background-color: transparent;
+  border-color: var(--colorNeutralStroke1);
+  box-shadow: none;
 }
 
 .fc-card[data-appearance='filled'] {
   background-color: var(--colorNeutralBackground2);
-  border-color: transparent;
+  border-color: var(--colorTransparentStroke);
+  box-shadow: var(--shadow4);
 }
 
 .fc-card[data-appearance='subtle'] {
-  background-color: var(--colorNeutralBackground3);
+  background-color: transparent;
   border-color: transparent;
+  box-shadow: none;
 }
 
 .fc-card[data-interactive='true'] {
   cursor: pointer;
   transition:
-    background-color var(--durationFast) var(--fc-curveEnter),
-    border-color var(--durationFast) var(--fc-curveEnter),
-    box-shadow var(--durationFast) var(--fc-curveEnter);
+    background-color var(--durationFaster) var(--curveEasyEase),
+    box-shadow var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-card[data-interactive='true']:hover {
-  border-color: var(--colorNeutralStroke1);
-  box-shadow: var(--shadow4);
+  color: var(--colorNeutralForeground1Hover);
+  background-color: var(--colorNeutralBackground1Hover);
+  box-shadow: var(--shadow8);
 }
 
 .fc-card[data-interactive='true']:active {
@@ -51,15 +62,15 @@
 }
 
 .fc-card__header {
-  font-size: var(--fontSizeBase400);
+  font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightSemibold);
-  line-height: var(--lineHeightBase400);
+  line-height: var(--lineHeightBase300);
 }
 
 .fc-card__body {
   display: flex;
   flex-direction: column;
-  gap: var(--spacingVerticalM);
+  gap: 12px;
   min-width: 0;
   color: var(--colorNeutralForeground2);
 }

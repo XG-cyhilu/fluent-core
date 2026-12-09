@@ -1,23 +1,33 @@
-/* 图标按钮：方形，只有图标，必须给 aria-label。 */
+/* 图标按钮：方形，只有图标，必须给 aria-label。
+   尺寸与状态色照官方 Button 的 icon-only 档：小 24/中 32/大 40，图标 20/20/24。 */
 
 .fc-icon-btn {
   width: var(--fc-sizeMedium);
+  height: var(--fc-sizeMedium);
   min-height: var(--fc-sizeMedium);
   padding: 0;
   border-radius: var(--borderRadiusMedium);
+  transition:
+    background-color var(--durationFaster) var(--curveEasyEase),
+    border-color var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase);
+}
+
+.fc-icon-btn::after {
+  display: none;
 }
 
 .fc-icon-btn[data-size='small'] {
   width: var(--fc-sizeSmall);
+  height: var(--fc-sizeSmall);
   min-height: var(--fc-sizeSmall);
-  padding: 0;
-  border-radius: var(--borderRadiusSmall);
+  border-radius: var(--borderRadiusMedium);
 }
 
 .fc-icon-btn[data-size='large'] {
   width: var(--fc-sizeLarge);
+  height: var(--fc-sizeLarge);
   min-height: var(--fc-sizeLarge);
-  padding: 0;
   border-radius: var(--borderRadiusMedium);
 }
 
@@ -25,26 +35,38 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--fc-iconMedium);
-  height: var(--fc-iconMedium);
+  width: 20px;
+  height: 20px;
   color: inherit;
   fill: currentColor;
 }
 
-.fc-icon-btn[data-size='small'] .fc-icon-btn__glyph {
-  width: var(--fc-iconSmall);
-  height: var(--fc-iconSmall);
+.fc-icon-btn__glyph > svg {
+  width: 20px;
+  height: 20px;
 }
 
-.fc-icon-btn[data-size='large'] .fc-icon-btn__glyph {
-  width: var(--fc-iconLarge);
-  height: var(--fc-iconLarge);
+.fc-icon-btn[data-size='large'] .fc-icon-btn__glyph,
+.fc-icon-btn[data-size='large'] .fc-icon-btn__glyph > svg {
+  width: 24px;
+  height: 24px;
 }
 
-/* 外观沿用按钮那套语义，只是底色更轻 */
-.fc-icon-btn[data-appearance='primary'] {
-  color: var(--colorNeutralForegroundOnBrand);
-  background-color: var(--colorBrandBackground);
+/* subtle：默认形态 */
+.fc-icon-btn[data-appearance='subtle'] {
+  color: var(--colorNeutralForeground2);
+  background-color: var(--colorSubtleBackground);
+  border-color: transparent;
+}
+
+.fc-icon-btn[data-appearance='subtle']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground2Hover);
+  background-color: var(--colorSubtleBackgroundHover);
+}
+
+.fc-icon-btn[data-appearance='subtle']:active:not(:disabled) {
+  color: var(--colorNeutralForeground2Pressed);
+  background-color: var(--colorSubtleBackgroundPressed);
 }
 
 .fc-icon-btn[data-appearance='secondary'] {
@@ -54,23 +76,55 @@
 }
 
 .fc-icon-btn[data-appearance='secondary']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1Hover);
+  background-color: var(--colorNeutralBackground1Hover);
   border-color: var(--colorNeutralStroke1Hover);
 }
 
-.fc-icon-btn[data-appearance='subtle'],
+.fc-icon-btn[data-appearance='secondary']:active:not(:disabled) {
+  color: var(--colorNeutralForeground1Pressed);
+  background-color: var(--colorNeutralBackground1Pressed);
+  border-color: var(--colorNeutralStroke1Pressed);
+}
+
+.fc-icon-btn[data-appearance='primary'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+  border-color: transparent;
+}
+
+.fc-icon-btn[data-appearance='primary']:hover:not(:disabled) {
+  background-color: var(--colorBrandBackgroundHover);
+}
+
+.fc-icon-btn[data-appearance='primary']:active:not(:disabled) {
+  background-color: var(--colorBrandBackgroundPressed);
+}
+
 .fc-icon-btn[data-appearance='transparent'] {
   color: var(--colorNeutralForeground2);
   background-color: transparent;
+  border-color: transparent;
 }
 
-.fc-icon-btn[data-appearance='subtle']:hover:not(:disabled),
 .fc-icon-btn[data-appearance='transparent']:hover:not(:disabled) {
-  color: var(--colorNeutralForeground1);
+  color: var(--colorNeutralForeground2BrandHover);
+  background-color: var(--colorTransparentBackgroundHover);
 }
 
-.fc-icon-btn[data-appearance='secondary']:disabled,
-.fc-icon-btn[data-appearance='primary']:disabled {
+.fc-icon-btn[data-appearance='transparent']:active:not(:disabled) {
+  color: var(--colorNeutralForeground2BrandPressed);
+  background-color: var(--colorTransparentBackgroundPressed);
+}
+
+.fc-icon-btn:disabled {
+  color: var(--colorNeutralForegroundDisabled);
   background-color: var(--colorNeutralBackgroundDisabled);
   border-color: var(--colorNeutralStrokeDisabled);
-  color: var(--colorNeutralForegroundDisabled);
+}
+
+.fc-icon-btn[data-appearance='subtle']:disabled,
+.fc-icon-btn[data-appearance='transparent']:disabled {
+  background-color: transparent;
+  border-color: transparent;
 }

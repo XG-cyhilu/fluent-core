@@ -13,8 +13,8 @@
   overflow: hidden;
   width: var(--fc-skeletonWidth, 100%);
   height: var(--fc-skeletonHeight, 16px);
-  background-color: var(--colorNeutralBackground3);
-  border-radius: var(--borderRadiusSmall);
+  background-color: var(--colorNeutralStencil1);
+  border-radius: var(--borderRadiusMedium);
 }
 
 .fc-skeleton[data-variant='rect'] .fc-skeleton__bar,
@@ -26,19 +26,19 @@
   border-radius: var(--borderRadiusCircular);
 }
 
-/* 光泽扫过，别把整块做成呼吸灯——呼吸灯太吵 */
+/* 官方 wave：3s ease-in-out，stencil1 → stencil2 → stencil1 */
 .fc-skeleton[data-animated='true'] .fc-skeleton__bar::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    var(--colorNeutralBackground2) 50%,
-    transparent 100%
+    var(--colorNeutralStencil1) 0%,
+    var(--colorNeutralStencil2) 50%,
+    var(--colorNeutralStencil1) 100%
   );
   transform: translateX(-100%);
-  animation: fc-skeleton-sweep 1.6s var(--curveEasyEase) infinite;
+  animation: fc-skeleton-sweep 3s ease-in-out infinite;
 }
 
 @keyframes fc-skeleton-sweep {

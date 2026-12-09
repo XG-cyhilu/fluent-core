@@ -1,12 +1,15 @@
 /* 数字步进器。输入框 + 右侧上下两个步进按钮，客户端自己算，不许调后端。 */
 
 .fc-spin-button {
+  position: relative;
   box-sizing: border-box;
   display: inline-flex;
   align-items: stretch;
+  gap: var(--spacingHorizontalXS);
   width: 100%;
   max-width: 180px;
   min-height: var(--fc-sizeMedium);
+  padding-left: var(--spacingHorizontalMNudge);
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
@@ -15,17 +18,15 @@
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-bottom-color: var(--colorNeutralStrokeAccessible);
   border-radius: var(--borderRadiusMedium);
-  overflow: hidden;
-  transition:
-    border-color var(--durationFast) var(--fc-curveEnter),
-    box-shadow var(--durationFast) var(--fc-curveEnter);
+  transition: border-color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-spin-button[data-size='small'] {
   min-height: var(--fc-sizeSmall);
+  padding-left: var(--spacingHorizontalS);
   font-size: var(--fontSizeBase200);
   line-height: var(--lineHeightBase200);
-  border-radius: var(--borderRadiusSmall);
+  border-radius: var(--borderRadiusMedium);
 }
 
 .fc-spin-button[data-size='large'] {
@@ -36,18 +37,40 @@
 
 .fc-spin-button:hover:not([data-disabled='true']) {
   border-color: var(--colorNeutralStroke1Hover);
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
+}
+
+/* 官方焦点底线：2px compoundBrand，从中间展开 */
+.fc-spin-button::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 2px;
+  box-sizing: border-box;
+  border-radius: 0 0 var(--borderRadiusMedium) var(--borderRadiusMedium);
+  background-color: var(--colorCompoundBrandStroke);
+  transform: scaleX(0);
+  transition: transform var(--durationFaster) var(--curveAccelerateMid);
+  pointer-events: none;
 }
 
 .fc-spin-button:focus-within {
-  border-bottom-color: transparent;
-  box-shadow: inset 0 -2px 0 0 var(--colorBrandStroke1);
+  border-color: var(--colorNeutralStroke1Pressed);
+  border-bottom-color: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+.fc-spin-button:focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
 }
 
 .fc-spin-button__control {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
-  padding: 0 var(--spacingHorizontalM);
+  padding: 0;
   font: inherit;
   color: inherit;
   background: transparent;
@@ -65,8 +88,7 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  width: 28px;
-  border-left: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  width: 24px;
 }
 
 .fc-spin-button__step {
@@ -74,29 +96,30 @@
   flex: 1 1 50%;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  color: var(--colorNeutralForeground2);
+  padding: 0 5px;
+  color: var(--colorNeutralForeground3);
   background: transparent;
   border: 0;
+  border-radius: 0;
   cursor: pointer;
-  transition: background-color var(--durationUltraFast) var(--fc-curveEnter);
+  transition:
+    background-color var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-spin-button__step:hover:not(:disabled) {
-  background-color: var(--colorNeutralBackground1Hover);
+  color: var(--colorNeutralForeground3Hover);
+  background-color: var(--colorSubtleBackgroundHover);
 }
 
 .fc-spin-button__step:active:not(:disabled) {
-  background-color: var(--colorNeutralBackground1Pressed);
+  color: var(--colorNeutralForeground3Pressed);
+  background-color: var(--colorSubtleBackgroundPressed);
 }
 
 .fc-spin-button__step:disabled {
   color: var(--colorNeutralForegroundDisabled);
   cursor: not-allowed;
-}
-
-.fc-spin-button__step + .fc-spin-button__step {
-  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
 }
 
 .fc-spin-button__step svg {
@@ -107,9 +130,13 @@
 
 .fc-spin-button[data-disabled='true'] {
   color: var(--colorNeutralForegroundDisabled);
-  background-color: var(--colorNeutralBackgroundDisabled);
+  background-color: transparent;
   border-color: var(--colorNeutralStrokeDisabled);
   border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fc-spin-button[data-disabled='true']::after {
+  content: none;
 }
 
 .fc-spin-button[data-disabled='true'] .fc-spin-button__control {

@@ -7,32 +7,35 @@
   gap: var(--spacingHorizontalXS);
   box-sizing: border-box;
   max-width: 100%;
+  min-width: 20px;
   height: 20px;
-  padding: 0 var(--spacingHorizontalS);
+  padding: 0 calc(var(--spacingHorizontalXS) + var(--spacingHorizontalXXS));
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase200);
   white-space: nowrap;
   border: var(--strokeWidthThin) solid transparent;
-  border-radius: var(--borderRadiusMedium);
+  border-radius: var(--borderRadiusCircular);
   background-color: var(--colorNeutralBackground1);
   color: var(--colorNeutralForeground1);
 }
 
 .fc-badge[data-size='small'] {
+  min-width: 16px;
   height: 16px;
-  padding: 0 var(--spacingHorizontalXS);
+  padding: 0 calc(var(--spacingHorizontalXXS) + var(--spacingHorizontalXXS));
   font-size: var(--fontSizeBase100);
   line-height: var(--lineHeightBase100);
-  border-radius: var(--borderRadiusSmall);
+  border-radius: var(--borderRadiusCircular);
 }
 
 .fc-badge[data-size='large'] {
+  min-width: 24px;
   height: 24px;
-  padding: 0 var(--spacingHorizontalM);
-  font-size: var(--fontSizeBase300);
-  line-height: var(--lineHeightBase300);
+  padding: 0 calc(var(--spacingHorizontalXS) + var(--spacingHorizontalXXS));
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
 }
 
 .fc-badge[data-appearance='brand'] {
@@ -41,18 +44,18 @@
 }
 
 .fc-badge[data-appearance='danger'] {
-  color: var(--colorNeutralForegroundInverted);
-  background-color: var(--colorStatusDangerBackground3);
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorPaletteRedBackground3);
 }
 
 .fc-badge[data-appearance='success'] {
-  color: var(--colorNeutralForegroundInverted);
-  background-color: var(--colorStatusSuccessBackground3);
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorPaletteGreenBackground3);
 }
 
 .fc-badge[data-appearance='warning'] {
-  color: var(--colorNeutralForegroundInverted);
-  background-color: var(--colorStatusWarningBackground3);
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorPaletteDarkOrangeBackground3);
 }
 
 .fc-badge[data-appearance='subtle'] {

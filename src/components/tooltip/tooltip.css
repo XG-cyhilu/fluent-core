@@ -1,4 +1,5 @@
-/* 工具提示。包一层，靠 hover / focus 出现，不做定时器。 */
+/* 工具提示。照官方 Tooltip 抄：白底黑字、4px 圆角、4/11/6/11 内边距，
+   阴影用 drop-shadow（不用 box-shadow），没有进出场动画，直接显隐。 */
 
 .fc-tooltip {
   position: relative;
@@ -11,41 +12,32 @@
   z-index: 900;
   left: 50%;
   bottom: calc(100% + var(--spacingVerticalM));
-  transform: translateX(-50%) translateY(2px);
+  transform: translateX(-50%);
   box-sizing: border-box;
   max-width: 240px;
-  padding: var(--spacingVerticalXS) var(--spacingHorizontalM);
+  padding: 4px 11px 6px 11px;
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase200);
   line-height: var(--lineHeightBase200);
-  color: var(--colorNeutralForegroundInverted);
+  color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
   border-radius: var(--borderRadiusMedium);
-  box-shadow: var(--shadow8);
-  opacity: 0;
+  filter:
+    drop-shadow(0 0 2px var(--colorNeutralShadowAmbient))
+    drop-shadow(0 4px 8px var(--colorNeutralShadowKey));
   visibility: hidden;
   pointer-events: none;
-  transition:
-    opacity var(--durationFast) var(--fc-curveExit),
-    transform var(--durationFast) var(--fc-curveExit),
-    visibility 0s linear var(--durationFast);
+  overflow-wrap: break-word;
   white-space: normal;
 }
 
 .fc-tooltip[data-placement='bottom'] .fc-tooltip__surface {
   top: calc(100% + var(--spacingVerticalM));
   bottom: auto;
-  transform: translateX(-50%) translateY(-2px);
 }
 
 .fc-tooltip:hover .fc-tooltip__surface,
 .fc-tooltip:focus-within .fc-tooltip__surface {
-  opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
-  transition:
-    opacity var(--durationFast) var(--fc-curveEnter),
-    transform var(--durationFast) var(--fc-curveEnter),
-    visibility 0s;
 }
