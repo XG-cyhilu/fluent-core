@@ -75,7 +75,9 @@ export function FColorPicker(initial: FColorPickerOptions = {}): FColorPickerHan
 export interface FSwatchPickerOptions {
   colors: string[];
   value?: string;
-  size?: 'small' | 'medium' | 'large';
+  size?: 'extra-small' | 'small' | 'medium' | 'large';
+  shape?: 'square' | 'rounded' | 'circular';
+  spacing?: 'small' | 'medium';
   disabled?: boolean;
   ariaLabel?: string;
 }
@@ -94,21 +96,33 @@ export function FSwatchPicker(initial: FSwatchPickerOptions): FSwatchPickerHandl
   const element = document.createElement('div');
   element.className = 'fc-swatch-picker';
 
-  let state: FSwatchPickerOptions & Required<Pick<FSwatchPickerOptions, 'colors' | 'size' | 'disabled'>> = {
+  let state: FSwatchPickerOptions &
+    Required<Pick<FSwatchPickerOptions, 'colors' | 'size' | 'shape' | 'spacing' | 'disabled'>> = {
     ...initial,
     colors: initial.colors,
     size: initial.size ?? 'medium',
+    shape: initial.shape ?? 'square',
+    spacing: initial.spacing ?? 'medium',
     disabled: initial.disabled ?? false,
   };
 
   const apply = (patch: Partial<FSwatchPickerOptions>) => {
     state = { ...state, ...patch };
     element.dataset.size = state.size;
+    element.dataset.shape = state.shape;
+    element.dataset.spacing = state.spacing;
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
     else element.setAttribute('aria-label', '选择颜色');
     element.setAttribute('role', 'listbox');
 
-    if ('colors' in patch || 'value' in patch || 'disabled' in patch || 'size' in patch) {
+    if (
+      'colors' in patch ||
+      'value' in patch ||
+      'disabled' in patch ||
+      'size' in patch ||
+      'shape' in patch ||
+      'spacing' in patch
+    ) {
       element.replaceChildren();
       for (const color of state.colors) {
         const swatch = document.createElement('button');

@@ -1,54 +1,64 @@
-/* 日历与日期选择器。日历自己画格子，日期选择器只负责「框 + 弹层」。 */
+/* 日历与日期选择器。尺寸对照官方 react-calendar-preview：
+ * 内容宽 196 + 左右 12 内边距，7 列×28，日按钮 24×24 12 号字；
+ * 今天 = 20px 品牌色圆；单选 = 浅品牌底 + 1px 品牌描边；相邻月日期淡色但可点。
+ */
 
 .fc-calendar {
-  box-sizing: border-box;
-  width: 280px;
-  padding: var(--spacingVerticalM);
+  box-sizing: content-box;
+  width: 196px;
+  padding: var(--spacingVerticalM) var(--spacingHorizontalM);
   font-family: var(--fontFamilyBase);
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
   border-radius: var(--borderRadiusMedium);
-  box-shadow: var(--shadow4);
 }
 
 .fc-calendar__header {
   display: flex;
   align-items: center;
-  gap: var(--spacingHorizontalS);
-  margin-bottom: var(--spacingVerticalM);
+  height: 28px;
 }
 
 .fc-calendar__title {
   flex: 1 1 auto;
-  text-align: center;
+  min-width: 0;
+  padding: 0 var(--spacingHorizontalXS) 0 var(--spacingHorizontalMNudge);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightSemibold);
+  line-height: 28px;
   font-variant-numeric: tabular-nums;
 }
 
+.fc-calendar__nav-group {
+  display: inline-flex;
+  align-self: flex-end;
+}
+
 .fc-calendar__nav {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  box-sizing: border-box;
   width: 28px;
   height: 28px;
   padding: 0;
-  color: var(--colorNeutralForeground2);
+  color: var(--colorNeutralForeground3);
   background: transparent;
   border: 0;
-  border-radius: var(--borderRadiusSmall);
+  border-radius: var(--borderRadiusMedium);
   cursor: pointer;
 }
 
 .fc-calendar__nav:hover {
-  background-color: var(--colorNeutralBackground1Hover);
+  color: var(--colorBrandForegroundOnLightHover);
+  background-color: var(--colorBrandBackgroundInvertedHover);
 }
 
 .fc-calendar__nav svg {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   fill: currentColor;
 }
 
@@ -59,56 +69,87 @@
 }
 
 .fc-calendar__weekdays {
-  margin-bottom: var(--spacingVerticalXS);
+  margin-top: var(--spacingVerticalXS);
 }
 
 .fc-calendar__weekday {
   padding: var(--spacingVerticalXS) 0;
   font-size: var(--fontSizeBase200);
   line-height: var(--lineHeightBase200);
-  color: var(--colorNeutralForeground3);
+  color: var(--colorNeutralForeground1);
   text-align: center;
+  user-select: none;
 }
 
 .fc-calendar__grid {
-  gap: 2px;
+  padding-bottom: var(--spacingVerticalMNudge);
+}
+
+.fc-calendar__day-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: var(--spacingHorizontalXXS);
+  box-sizing: border-box;
 }
 
 .fc-calendar__day {
   box-sizing: border-box;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   font-family: inherit;
   font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
   font-variant-numeric: tabular-nums;
   color: var(--colorNeutralForeground1);
   background: transparent;
   border: var(--strokeWidthThin) solid transparent;
-  border-radius: var(--borderRadiusSmall);
+  border-radius: var(--borderRadiusMedium);
   cursor: pointer;
 }
 
 .fc-calendar__day:hover {
-  background-color: var(--colorNeutralBackground1Hover);
+  background-color: var(--colorBrandBackgroundInvertedHover);
 }
 
-.fc-calendar__day[data-today='true'] {
-  border-color: var(--colorNeutralStroke1);
-  color: var(--colorBrandForeground1);
+.fc-calendar__day:active {
+  background-color: var(--colorBrandBackgroundInvertedPressed);
+}
+
+.fc-calendar__day[data-outside='true'] {
+  color: var(--colorNeutralForeground4);
 }
 
 .fc-calendar__day[data-selected='true'] {
-  color: var(--colorNeutralForegroundOnBrand);
-  background-color: var(--colorBrandBackground);
-  border-color: transparent;
+  color: var(--colorNeutralForeground1Static);
+  background-color: var(--colorBrandBackgroundInvertedSelected);
+  border-color: var(--colorBrandStroke1);
 }
 
 .fc-calendar__day[data-selected='true']:hover {
-  background-color: var(--colorBrandBackgroundHover);
+  background-color: var(--colorBrandBackgroundInvertedSelected);
 }
 
-.fc-calendar__empty {
-  height: 32px;
+/* 今天：品牌色 20px 圆，白字 semibold */
+.fc-calendar__day-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--borderRadiusCircular);
+}
+
+.fc-calendar__day[data-today='true'] .fc-calendar__day-label {
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+  font-weight: var(--fontWeightSemibold);
 }
 
 /* 日期选择器：一个框，点开把内容弹出来 */
@@ -194,6 +235,8 @@
   z-index: 600;
   top: calc(100% + var(--spacingVerticalXS));
   left: 0;
+  border-radius: var(--borderRadiusMedium);
+  box-shadow: var(--shadow16);
 }
 
 .fc-date-picker[data-open='false'] .fc-date-picker__popup {

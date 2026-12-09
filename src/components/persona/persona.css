@@ -1,17 +1,19 @@
-/* 人物卡。头像 + 名字 + 副标题 + 在线状态，不做弹窗、不做菜单。 */
+/* 人物卡。数值对照官方 react-persona：
+ * 头像 20/28/32/36/40/56，文字 body1 + caption1，第二行起 -2px 行距；
+ * 状态徽标尺寸按 PresenceBadge（tiny 6 / extra-small 10 / small 16 / medium 20 / large 24）。
+ */
 
 .fc-persona {
+  --fc-persona-gap: var(--spacingHorizontalS);
   display: inline-flex;
-  align-items: center;
-  gap: var(--spacingHorizontalL);
+  align-items: flex-start;
+  gap: var(--fc-persona-gap);
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
-  padding: var(--spacingVerticalXS);
+  padding: 0;
   font-family: var(--fontFamilyBase);
-  border-radius: var(--borderRadiusMedium);
   color: var(--colorNeutralForeground1);
-  transition: background-color var(--durationFast) var(--fc-curveEnter);
 }
 
 .fc-persona[data-interactive='true'] {
@@ -20,8 +22,18 @@
   -webkit-user-select: none;
 }
 
-.fc-persona[data-interactive='true']:hover {
-  background-color: var(--colorNeutralBackground1Hover);
+.fc-persona[data-text-alignment='center'] {
+  align-items: center;
+}
+
+.fc-persona[data-text-position='before'] {
+  flex-direction: row-reverse;
+}
+
+.fc-persona[data-text-position='below'] {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .fc-persona__avatar {
@@ -30,26 +42,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  box-sizing: border-box;
   border-radius: var(--borderRadiusCircular);
   background-color: var(--colorNeutralBackground5);
   color: var(--colorNeutralForeground1);
   font-size: var(--fontSizeBase300);
-  font-weight: var(--fontWeightSemibold);
-  overflow: visible;
 }
 
-.fc-persona[data-size='small'] .fc-persona__avatar {
-  width: 24px;
-  height: 24px;
-  font-size: var(--fontSizeBase100);
-}
-
-.fc-persona[data-size='large'] .fc-persona__avatar {
-  width: 56px;
-  height: 56px;
-  font-size: var(--fontSizeBase500);
+.fc-persona__initials {
+  line-height: 1;
 }
 
 .fc-persona__avatar-image {
@@ -59,84 +60,147 @@
   object-fit: cover;
 }
 
-/* 状态点：贴着头像右下，白圈隔开 */
+/* 头像上的状态徽标：官方是 PresenceBadge，这里用同尺寸的圆点 + 白色小图标 */
 .fc-persona__presence {
   position: absolute;
   right: -2px;
   bottom: -2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   box-sizing: border-box;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralBackground1);
   border-radius: var(--borderRadiusCircular);
-  background-color: var(--colorStatusSuccessBackground3);
+  background-color: var(--colorNeutralForeground3);
+  color: var(--colorNeutralForegroundOnBrand);
+  line-height: 0;
+  overflow: hidden;
 }
 
-.fc-persona[data-size='small'] .fc-persona__presence {
-  width: 12px;
-  height: 12px;
+.fc-persona__presence[data-compact='true'] {
+  border-color: transparent;
+  color: transparent;
 }
 
-.fc-persona[data-size='large'] .fc-persona__presence {
-  width: 16px;
-  height: 16px;
+.fc-persona__presence-standalone {
+  position: static;
+  flex: none;
+  border: 0;
+}
+
+.fc-persona__presence-glyph,
+.fc-persona__presence > svg {
+  display: flex;
+  width: 76%;
+  height: 76%;
 }
 
 .fc-persona[data-presence='available'] .fc-persona__presence {
-  background-color: var(--colorStatusSuccessBackground3);
+  background-color: var(--colorPaletteLightGreenForeground3);
 }
 
 .fc-persona[data-presence='busy'] .fc-persona__presence {
-  background-color: var(--colorStatusDangerBackground3);
+  background-color: var(--colorPaletteRedBackground3);
 }
 
 .fc-persona[data-presence='away'] .fc-persona__presence {
-  background-color: var(--colorStatusWarningBackground3);
+  background-color: var(--colorPaletteMarigoldBackground3);
 }
 
-.fc-persona[data-presence='offline'] .fc-persona__presence {
-  background-color: var(--colorNeutralStrokeAccessible);
+.fc-persona[data-presence='out-of-office'] .fc-persona__presence {
+  background-color: var(--colorPaletteBerryForeground3);
 }
 
-.fc-persona[data-presence='unknown'] .fc-persona__presence,
-.fc-persona[data-presence='none'] .fc-persona__presence {
-  display: none;
+.fc-persona[data-presence='offline'] .fc-persona__presence,
+.fc-persona[data-presence='unknown'] .fc-persona__presence {
+  background-color: var(--colorNeutralForeground3);
 }
 
 .fc-persona__text {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  color: var(--colorNeutralForeground1);
 }
 
-.fc-persona__name {
+.fc-persona[data-text-position='before'] .fc-persona__text {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.fc-persona__text-line {
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* body1 */
+.fc-persona__primaryText {
   font-size: var(--fontSizeBase300);
-  font-weight: var(--fontWeightSemibold);
+  font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase300);
+  color: var(--colorNeutralForeground1);
 }
 
-.fc-persona[data-size='small'] .fc-persona__name {
+/* caption1，官方颜色是 foreground2 */
+.fc-persona__secondaryText,
+.fc-persona__tertiaryText,
+.fc-persona__quaternaryText {
   font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase200);
+  color: var(--colorNeutralForeground2);
 }
 
-.fc-persona[data-size='large'] .fc-persona__name {
+/* 官方第二行起 marginTop: -2px */
+.fc-persona__secondaryText {
+  margin-top: -2px;
+}
+
+.fc-persona__text-line:empty {
+  display: none;
+}
+
+/* extra-large / huge 的 primary 用 subtitle2（16/22 semibold） */
+.fc-persona[data-size='extra-large'] .fc-persona__primaryText,
+.fc-persona[data-size='huge'] .fc-persona__primaryText {
   font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase400);
 }
 
-.fc-persona__secondary {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--fontSizeBase200);
-  line-height: var(--lineHeightBase200);
-  color: var(--colorNeutralForeground3);
+.fc-persona[data-size='extra-small'] {
+  --fc-persona-gap: var(--spacingHorizontalSNudge);
 }
 
-.fc-persona__secondary:empty {
-  display: none;
+.fc-persona[data-size='extra-small'] .fc-persona__initials {
+  font-size: var(--fontSizeBase100);
+}
+
+.fc-persona[data-size='small'] {
+  --fc-persona-gap: var(--spacingHorizontalS);
+}
+
+.fc-persona[data-size='small'] .fc-persona__initials {
+  font-size: var(--fontSizeBase100);
+}
+
+.fc-persona[data-size='medium'] {
+  --fc-persona-gap: var(--spacingHorizontalS);
+}
+
+.fc-persona[data-size='large'] {
+  --fc-persona-gap: var(--spacingHorizontalMNudge);
+  font-size: var(--fontSizeBase400);
+}
+
+.fc-persona[data-size='extra-large'] {
+  --fc-persona-gap: var(--spacingHorizontalMNudge);
+  font-size: var(--fontSizeBase400);
+}
+
+.fc-persona[data-size='huge'] {
+  --fc-persona-gap: var(--spacingHorizontalM);
+  font-size: var(--fontSizeBase400);
 }

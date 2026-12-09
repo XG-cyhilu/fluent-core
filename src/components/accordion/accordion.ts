@@ -1,5 +1,10 @@
-// 手风琴。展开态由 items[].expanded 决定，点标题只抛 toggle{id, expanded}。
-// 单开/多开是业务规则，这里不替你做。
+// 手风琴。对照官方 react-accordion 的规则：
+// - 默认单开（multiple=false），开着一项时再点它、且 collapsible=false 的，点不动；
+// - 点另一项就换开；
+// - 展开态仍由 items[].expanded 决定，点击时先本地亮起、再抛 toggle{id, expanded, openItems}。
+
+export type FAccordionSize = 'small' | 'medium' | 'large' | 'extra-large';
+export type FAccordionExpandIconPosition = 'start' | 'end';
 
 export interface FAccordionItem {
   id: string;
@@ -11,6 +16,12 @@ export interface FAccordionItem {
 
 export interface FAccordionOptions {
   items: FAccordionItem[];
+  size?: FAccordionSize;
+  /** 允许同时展开多项，默认 false */
+  multiple?: boolean;
+  /** 允许把最后一项也收起来，默认 false */
+  collapsible?: boolean;
+  expandIconPosition?: FAccordionExpandIconPosition;
   ariaLabel?: string;
 }
 
@@ -26,13 +37,17 @@ export interface FAccordionHandle {
 
 const chevron = (): SVGSVGElement => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
+  svg.setAttribute('viewBox', '0 0 20 20');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
   svg.setAttribute('aria-hidden', 'true');
   svg.setAttribute('fill', 'currentColor');
+  // 官方 ChevronRightRegular 20 的形状：闭合时朝右，展开时 rotate 90 朝下
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M3 1l5 5-5 5z');
+  path.setAttribute(
+    'd',
+    'M7.47 3.47a1 1 0 0 1 1.42 0l6.02 6.02a1 1 0 0 1 0 1.42l-6.02 6.02a1 1 0 0 1-1.42-1.42L12.72 10 7.47 4.9a1 1 0 0 1 0-1.43z',
+  );
   svg.append(path);
   return svg;
 };
@@ -41,21 +56,33 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
   const element = document.createElement('div');
   element.className = 'fc-accordion';
 
-  let state: FAccordionOptions = { ...initial, items: initial.items ?? [] };
+  let state: FAccordionOptions & Required<Pick<FAccordionOptions, 'size' | 'multiple' | 'collapsible' | 'expandIconPosition'>> = {
+    ...initial,
+    items: initial.items ?? [],
+    size: initial.size ?? 'medium',
+    multiple: initial.multiple ?? false,
+    collapsible: initial.collapsible ?? false,
+    expandIconPosition: initial.expandIconPosition ?? 'start',
+  };
+
+  let openIds = state.items.filter((item) => item.expanded && !item.disabled).map((item) => item.id);
 
   const render = () => {
     element.replaceChildren();
+    element.dataset.size = state.size;
+    element.dataset.expandIcon = state.expandIconPosition;
 
     for (const item of state.items) {
+      const open = openIds.includes(item.id);
       const row = document.createElement('div');
       row.className = 'fc-accordion__item';
-      row.dataset.expanded = item.expanded ? 'true' : 'false';
+      row.dataset.expanded = open ? 'true' : 'false';
       row.dataset.id = item.id;
 
       const header = document.createElement('button');
       header.type = 'button';
-      header.className = 'fc-accordion__header';
-      header.setAttribute('aria-expanded', item.expanded ? 'true' : 'false');
+      header.className = 'fc-accordion__header fc-focusable';
+      header.setAttribute('aria-expanded', open ? 'true' : 'false');
       header.disabled = !!item.disabled;
 
       const chevronWrap = document.createElement('span');
@@ -70,6 +97,7 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
 
       const panel = document.createElement('div');
       panel.className = 'fc-accordion__panel';
+      panel.setAttribute('role', 'region');
       const inner = document.createElement('div');
       inner.className = 'fc-accordion__panel-inner';
       if (Array.isArray(item.content)) inner.append(...item.content);
@@ -78,9 +106,23 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
 
       header.addEventListener('click', () => {
         if (item.disabled) return;
+
+        const wasOpen = openIds.includes(item.id);
+        // 官方：不可收起时，唯一展开项不能再关
+        if (wasOpen && !state.collapsible && openIds.length <= 1) return;
+
+        if (wasOpen) {
+          openIds = openIds.filter((id) => id !== item.id);
+        } else if (state.multiple) {
+          openIds = [...openIds, item.id];
+        } else {
+          openIds = [item.id];
+        }
+
+        render();
         element.dispatchEvent(
           new CustomEvent('toggle', {
-            detail: { id: item.id, expanded: !item.expanded },
+            detail: { id: item.id, expanded: !wasOpen, openItems: openIds.slice() },
             bubbles: true,
           }),
         );
@@ -95,14 +137,9 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
   };
 
   const apply = (patch: Partial<FAccordionOptions>) => {
-    const needsRender = 'items' in patch || 'ariaLabel' in patch;
     state = { ...state, ...patch };
-    if (!needsRender) return;
-
-    if ('ariaLabel' in patch && !('items' in patch)) {
-      if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-      else element.removeAttribute('aria-label');
-      return;
+    if ('items' in patch) {
+      openIds = state.items.filter((item) => item.expanded && !item.disabled).map((item) => item.id);
     }
     render();
   };

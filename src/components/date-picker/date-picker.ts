@@ -1,5 +1,6 @@
-// 日历 + 日期选择器。日历自己管视图月（纯 UI），选中值受控；
-// 日期选择器只提供框和弹层，日历节点由外面塞进 content。
+// 日历 + 日期选择器。日历按官方 react-calendar-preview 的格子：7 列×6 行、周日开头、
+// 相邻月日期淡色可点；视图月由组件自己管（纯 UI），选中值受控，只抛事件。
+// 日期选择器只提供「框 + 弹层 + 点外面收起」，日历节点由外面塞进 content。
 
 export interface FCalendarOptions {
   /** 'YYYY-MM-DD' */
@@ -33,12 +34,12 @@ const parseMonth = (text: string | undefined): { year: number; month: number } |
 
 const arrow = (direction: 'prev' | 'next'): SVGSVGElement => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 10 10');
-  svg.setAttribute('width', '10');
-  svg.setAttribute('height', '10');
+  svg.setAttribute('viewBox', '0 0 12 12');
+  svg.setAttribute('width', '12');
+  svg.setAttribute('height', '12');
   svg.setAttribute('aria-hidden', 'true');
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', direction === 'prev' ? 'M7 1l-4 4 4 4z' : 'M3 1l4 4-4 4z');
+  path.setAttribute('d', direction === 'prev' ? 'M8 1l-5 5 5 5z' : 'M4 1l5 5-5 5z');
   svg.append(path);
   return svg;
 };
@@ -51,22 +52,26 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
   const header = document.createElement('div');
   header.className = 'fc-calendar__header';
 
-  const prevBtn = document.createElement('button');
-  prevBtn.type = 'button';
-  prevBtn.className = 'fc-calendar__nav';
-  prevBtn.setAttribute('aria-label', '上个月');
-  prevBtn.append(arrow('prev'));
-
   const title = document.createElement('div');
   title.className = 'fc-calendar__title';
 
+  const navGroup = document.createElement('div');
+  navGroup.className = 'fc-calendar__nav-group';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'fc-calendar__nav fc-focusable';
+  prevBtn.setAttribute('aria-label', '上个月');
+  prevBtn.append(arrow('prev'));
+
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
-  nextBtn.className = 'fc-calendar__nav';
+  nextBtn.className = 'fc-calendar__nav fc-focusable';
   nextBtn.setAttribute('aria-label', '下个月');
   nextBtn.append(arrow('next'));
 
-  header.append(prevBtn, title, nextBtn);
+  navGroup.append(prevBtn, nextBtn);
+  header.append(title, navGroup);
 
   const weekdays = document.createElement('div');
   weekdays.className = 'fc-calendar__weekdays';
@@ -79,6 +84,7 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
 
   const grid = document.createElement('div');
   grid.className = 'fc-calendar__grid';
+  grid.setAttribute('role', 'grid');
 
   element.append(header, weekdays, grid);
 
@@ -92,39 +98,61 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
 
   const todayStr = dateString(now.getFullYear(), now.getMonth() + 1, now.getDate());
 
+  const select = (date: string, year: number, month: number) => {
+    const changedMonth = year !== view.year || month !== view.month;
+    if (changedMonth) {
+      view = { year, month };
+      element.dispatchEvent(
+        new CustomEvent('month-change', {
+          detail: { month: `${year}-${pad2(month)}` },
+          bubbles: true,
+        }),
+      );
+    }
+    state = { ...state, value: date };
+    render();
+    element.dispatchEvent(new CustomEvent('select', { detail: { date }, bubbles: true }));
+  };
+
   const render = () => {
     title.textContent = `${view.year}年${view.month}月`;
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
 
     grid.replaceChildren();
 
+    // 官方固定 6 行（42 格），周日开头，含前后月补位
     const firstWeekday = new Date(view.year, view.month - 1, 1).getDay();
-    const daysInMonth = new Date(view.year, view.month, 0).getDate();
+    const startDate = new Date(view.year, view.month - 1, 1 - firstWeekday);
 
-    for (let i = 0; i < firstWeekday; i += 1) {
-      const blank = document.createElement('span');
-      blank.className = 'fc-calendar__empty';
-      grid.append(blank);
-    }
+    for (let i = 0; i < 42; i += 1) {
+      const current = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + i);
+      const year = current.getFullYear();
+      const month = current.getMonth() + 1;
+      const date = dateString(year, month, current.getDate());
+      const inMonth = year === view.year && month === view.month;
 
-    for (let day = 1; day <= daysInMonth; day += 1) {
-      const date = dateString(view.year, view.month, day);
-      const cell = document.createElement('button');
-      cell.type = 'button';
-      cell.className = 'fc-calendar__day';
-      cell.textContent = String(day);
-      cell.dataset.date = date;
-      cell.dataset.today = date === todayStr ? 'true' : 'false';
-      cell.dataset.selected = date === state.value ? 'true' : 'false';
-      cell.setAttribute('aria-label', `${view.year}年${view.month}月${day}日`);
-      cell.setAttribute('aria-selected', date === state.value ? 'true' : 'false');
+      const cell = document.createElement('div');
+      cell.className = 'fc-calendar__day-cell';
+      cell.setAttribute('role', 'gridcell');
 
-      cell.addEventListener('click', () => {
-        state = { ...state, value: date };
-        render();
-        element.dispatchEvent(new CustomEvent('select', { detail: { date }, bubbles: true }));
-      });
+      const day = document.createElement('button');
+      day.type = 'button';
+      day.className = 'fc-calendar__day fc-focusable';
+      day.dataset.date = date;
+      day.dataset.today = date === todayStr ? 'true' : 'false';
+      day.dataset.selected = date === state.value ? 'true' : 'false';
+      day.dataset.outside = inMonth ? 'false' : 'true';
+      day.setAttribute('aria-label', `${year}年${month}月${current.getDate()}日`);
+      day.setAttribute('aria-selected', date === state.value ? 'true' : 'false');
 
+      const label = document.createElement('span');
+      label.className = 'fc-calendar__day-label';
+      label.textContent = String(current.getDate());
+      day.append(label);
+
+      day.addEventListener('click', () => select(date, year, month));
+
+      cell.append(day);
       grid.append(cell);
     }
   };

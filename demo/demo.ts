@@ -535,12 +535,34 @@ const overlayCard = FCard({
 // ---------- P2：人物 / 取色 ----------
 const personaOnline = FPersona({
   name: '大肥鱼',
-  secondary: 'owner · 正在写控件',
+  secondaryText: 'owner · 正在写控件',
   presence: 'available',
-  interactive: true,
 });
-const personaBusy = FPersona({ name: '李雷', secondary: '协作者 · 忙', presence: 'busy' });
-const personaOffline = FPersona({ name: 'XG', secondary: '离线', presence: 'offline', size: 'small' });
+const personaBusy = FPersona({
+  name: '李雷',
+  secondaryText: '协作者 · 忙',
+  presence: 'busy',
+  size: 'small',
+});
+const personaDetail = FPersona({
+  name: 'XG',
+  secondaryText: '离线 · 三周未登录',
+});
+const personaHuge = FPersona({
+  name: '李四',
+  primaryText: '李四',
+  secondaryText: 'Visual Desktop',
+  tertiaryText: 'owner · 上海',
+  quaternaryText: '最后活跃 2 小时前',
+  presence: 'away',
+  size: 'extra-large',
+});
+const personaPresenceOnly = FPersona({
+  name: '会议中',
+  presence: 'busy',
+  presenceOnly: true,
+  size: 'medium',
+});
 
 const colorPicker = FColorPicker({ value: '#0f6cbd', ariaLabel: '主题色' });
 const colorNote = note('主题色 #0f6cbd');
@@ -563,11 +585,13 @@ swatchPicker.addEventListener('change', (event) => {
 
 const personaCard = FCard({
   content: [
-    row(personaOnline.element, personaBusy.element, personaOffline.element),
+    row(personaOnline.element, personaBusy.element, personaDetail.element),
+    divider(),
+    row(personaHuge.element, personaPresenceOnly.element),
     divider(),
     row(colorPicker.element, swatchPicker.element),
     colorNote,
-    note('头像不给就画名字首字；状态点只认 available / busy / away / offline。'),
+    note('六档尺寸、四行文字都照官方 Persona；不给头像画名字首字。'),
   ],
 });
 
@@ -620,7 +644,7 @@ const slide = (eyebrow: string, text: string): HTMLElement => {
     justifyContent: 'center',
     gap: '6px',
     height: '150px',
-    padding: '28px 36px',
+    padding: '24px 64px',
     color: 'var(--colorNeutralForeground1)',
   });
   const small = document.createElement('span');
@@ -680,11 +704,11 @@ const accordionItems = [
 const accordion = FAccordion({ ariaLabel: 'P2 说明', items: accordionItems });
 
 accordion.addEventListener('toggle', (event) => {
-  const detail = (event as CustomEvent<{ id: string; expanded: boolean }>).detail;
+  const detail = (event as CustomEvent<{ id: string; expanded: boolean; openItems: string[] }>).detail;
   accordion.update({
     items: accordionItems.map((item) => ({
       ...item,
-      expanded: item.id === detail.id ? detail.expanded : false,
+      expanded: detail.openItems.includes(item.id),
     })),
   });
 });

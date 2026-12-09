@@ -1,35 +1,36 @@
-/* 手风琴。标题行 + 可折面板，展开高度靠 grid 0fr/1fr 过渡，不量高度。 */
+/* 手风琴。对照官方 react-accordion：
+ * header 默认 44 高、body1 常规字重、左起 chevron 20px（开合旋转 90°）；
+ * small 32 高 12 号字，large 16 号字，extra-large 20 号字；
+ * panel 左右各 12 的外边距，展开高度用 grid 0fr → 1fr，不量高度。
+ */
 
 .fc-accordion {
-  box-sizing: border-box;
-  overflow: hidden;
-  background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
-  border-radius: var(--borderRadiusMedium);
+  display: flex;
+  flex-direction: column;
   font-family: var(--fontFamilyBase);
   color: var(--colorNeutralForeground1);
 }
 
-.fc-accordion__item + .fc-accordion__item {
-  border-top: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+.fc-accordion__item {
+  position: relative;
 }
 
 .fc-accordion__header {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: var(--spacingHorizontalM);
   width: 100%;
-  min-height: 40px;
-  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  min-height: 44px;
+  padding: 0 var(--spacingHorizontalM) 0 var(--spacingHorizontalMNudge);
   font: inherit;
   font-size: var(--fontSizeBase300);
-  font-weight: var(--fontWeightSemibold);
+  font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase300);
   color: inherit;
   text-align: start;
-  background: none;
+  background: transparent;
   border: 0;
+  border-radius: var(--borderRadiusMedium);
   cursor: pointer;
   transition: background-color var(--durationFast) var(--fc-curveEnter);
 }
@@ -43,15 +44,45 @@
   cursor: not-allowed;
 }
 
+.fc-accordion[data-size='small'] .fc-accordion__header {
+  min-height: 32px;
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-accordion[data-size='large'] .fc-accordion__header {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-accordion[data-size='extra-large'] .fc-accordion__header {
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+}
+
+/* expandIcon 在尾部时（官方 expandIconPosition=end）左右内边距对调 */
+.fc-accordion[data-expand-icon='end'] .fc-accordion__header {
+  padding-right: var(--spacingHorizontalMNudge);
+  padding-left: var(--spacingHorizontalM);
+}
+
 .fc-accordion__chevron {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 12px;
-  height: 12px;
-  color: var(--colorNeutralForeground2);
-  transition: transform var(--durationFast) var(--fc-curveEnter);
+  order: -1;
+  width: var(--fc-iconMedium);
+  height: var(--fc-iconMedium);
+  margin-right: var(--spacingHorizontalS);
+  color: inherit;
+  transition: transform var(--durationNormal) var(--fc-curveEnter);
+}
+
+.fc-accordion[data-expand-icon='end'] .fc-accordion__chevron {
+  order: 1;
+  margin-right: 0;
+  margin-left: var(--spacingHorizontalS);
 }
 
 .fc-accordion__item[data-expanded='true'] .fc-accordion__chevron {
@@ -66,10 +97,10 @@
   white-space: nowrap;
 }
 
-/* 0fr → 1fr：不用 JS 量高度，也不写死 max-height */
 .fc-accordion__panel {
   display: grid;
   grid-template-rows: 0fr;
+  margin: 0 var(--spacingHorizontalM);
   transition: grid-template-rows var(--durationNormal) var(--fc-curveEnter);
 }
 
@@ -80,18 +111,33 @@
 .fc-accordion__panel-inner {
   min-height: 0;
   overflow: hidden;
-  padding: 0 var(--spacingHorizontalL);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
   color: var(--colorNeutralForeground2);
 }
 
 .fc-accordion__item[data-expanded='true'] .fc-accordion__panel-inner {
-  padding-bottom: var(--spacingVerticalL);
+  padding-bottom: var(--spacingVerticalM);
+}
+
+.fc-accordion[data-size='small'] .fc-accordion__panel-inner {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-accordion[data-size='large'] .fc-accordion__panel-inner {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+.fc-accordion[data-size='extra-large'] .fc-accordion__panel-inner {
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fc-accordion__panel {
+  .fc-accordion__panel,
+  .fc-accordion__chevron {
     transition-duration: 0.01ms;
   }
 }

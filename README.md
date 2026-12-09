@@ -60,11 +60,25 @@ P0 24 项已全部落地：button（含 icon / toggle 变体）、icon-button、
 
 P1 7 项也已落地：breadcrumb、message-bar、tag、popover、toolbar、info-label、skeleton。
 
-P2 五项已落地：persona、color-picker + swatch-picker、date-picker + calendar、carousel、accordion。
+P2 五项已落地，并按官方仓库对齐：persona（6 档尺寸、4 行文字、PresenceBadge 同尺寸）、color-picker + swatch-picker、date-picker + calendar（196 宽网格、6 行、相邻月补位）、carousel（官方 NavButton 圆点与半透明箭头）、accordion（44 高 header、左 chevron、单开/可收起规则）。
 
 > `AGENTS.md` 的「不许做」里还留着一条「不做日期选择器」，跟 P2 表里的 date-picker 冲突。这里按 P2 表执行：date-picker 只做「框 + 弹层」，日历本体是独立 `FCalendar`，两者都不做时区换算、不做日期区间、不做业务格式化。
 >
 > `AGENTS.md` 的目录清单只列了四份 core css，实际多一份 `base.css` 放公共骨架（尺寸三档、状态层、禁用、圆角过渡）。四份规则层没动，骨架单独成文件。
+
+## token 快照
+
+`src/tokens/tokens.css` 与 `tokens.ts` 都由 `scripts/gen-tokens.mjs` 生成，数值来自官方仓库快照 `scripts/tokens.official.json`（459 个变量，315 个随主题变化）。快照由 `packages/tokens` 的 `webLightTheme` / `webDarkTheme` 导出，记录在 `meta.commit`。
+
+刷新快照（需要本地有 fluentui 克隆，例如 `D:\dev\GitHubClone\fluentui`）：
+
+```bash
+# 1. 用 esbuild 把 packages/tokens/src/themes/web/index.ts 打成临时 ESM
+# 2. import { webLightTheme, webDarkTheme }，逐项 String() 后写入 { meta, light, dark, differing }
+# 3. node scripts/gen-tokens.mjs
+```
+
+不要手改 `tokens.css` / `tokens.ts`；要补变量，先补快照。
 
 ## 约定
 
