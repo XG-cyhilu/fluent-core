@@ -57,6 +57,7 @@ function renderItems(
   onSelect: (item: FMenuItem) => void,
 ): void {
   container.replaceChildren();
+  let group = container;
 
   for (const item of items) {
     const kind = item.kind ?? 'item';
@@ -65,16 +66,24 @@ function renderItems(
       const line = document.createElement('div');
       line.className = 'fc-menu__divider';
       line.setAttribute('role', 'separator');
-      container.append(line);
+      group.append(line);
       continue;
     }
 
     if (kind === 'header') {
+      const groupEl = document.createElement('div');
+      groupEl.className = 'fc-menu__group';
+      groupEl.setAttribute('role', 'group');
+      groupEl.setAttribute('aria-label', item.label);
+      container.append(groupEl);
+      group = groupEl;
+
       const header = document.createElement('div');
       header.className = 'fc-menu__header';
       header.setAttribute('role', 'presentation');
+      header.setAttribute('aria-hidden', 'true');
       header.textContent = item.label;
-      container.append(header);
+      group.append(header);
       continue;
     }
 
@@ -110,7 +119,7 @@ function renderItems(
       if (item.disabled) return;
       onSelect(item);
     });
-    container.append(button);
+    group.append(button);
   }
 }
 

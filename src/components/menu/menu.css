@@ -105,6 +105,11 @@
   visibility: visible;
 }
 
+/* 分组只承载语义，不参与布局 */
+.fc-menu__group {
+  display: contents;
+}
+
 .fc-menu__header {
   padding: var(--spacingVerticalXS) var(--spacingHorizontalS);
   font-size: var(--fontSizeBase200);
