@@ -6,7 +6,8 @@ export type FluentSize = 'small' | 'medium' | 'large';
 export interface FSwitchOptions {
   checked?: boolean;
   label?: string;
-  size?: FluentSize;
+  /** 官方只有 small / medium 两档 */
+  size?: Extract<FluentSize, 'small' | 'medium'>;
   disabled?: boolean;
   /** 无障碍名称，label 为空时用 */
   ariaLabel?: string;

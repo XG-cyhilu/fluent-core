@@ -1,10 +1,13 @@
-/* 滑块。原生 range 打底，轨道/滑块自绘。 */
+/* 滑块。照官方 Slider 抄：轨道 4px / 2px，滑块 20 / 16，内嵌 20% 的反色圈 + 1px 描边。
+   轨道填充用 compoundBrand，底轨用 strokeAccessible；hover/active 换 compoundBrand 对应档。 */
 
 .fc-slider {
   display: inline-flex;
   align-items: center;
   gap: var(--spacingHorizontalM);
   width: 100%;
+  min-width: 120px;
+  min-height: var(--fc-sizeMedium);
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   color: var(--colorNeutralForeground1);
@@ -20,69 +23,115 @@
   cursor: pointer;
 }
 
+.fc-slider__input:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: 2px;
+}
+
 .fc-slider__input:disabled {
-  cursor: not-allowed;
+  cursor: default;
 }
 
 /* 轨道：品牌色填充 + 中性色剩余 */
 .fc-slider__input::-webkit-slider-runnable-track {
   height: 4px;
-  border-radius: var(--borderRadiusCircular);
+  border-radius: var(--borderRadiusXLarge);
   background: linear-gradient(
     to right,
-    var(--colorBrandBackground) 0 var(--fc-sliderFill, 0%),
-    var(--colorNeutralStroke1) var(--fc-sliderFill, 0%) 100%
+    var(--colorCompoundBrandBackground) 0 var(--fc-sliderFill, 0%),
+    var(--colorNeutralStrokeAccessible) var(--fc-sliderFill, 0%) 100%
   );
 }
 
-/* 滑块 */
+/* 滑块：1px 描边 + 内嵌 4px 反色圈 */
 .fc-slider__input::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
+  box-sizing: border-box;
   width: 20px;
   height: 20px;
   margin-top: -8px;
-  border: 2px solid var(--colorNeutralBackground1);
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-radius: var(--borderRadiusCircular);
-  background-color: var(--colorBrandBackground);
-  transition: background-color var(--durationFast) var(--fc-curveEnter);
+  background-color: var(--colorCompoundBrandBackground);
+  box-shadow: inset 0 0 0 4px var(--colorNeutralBackground1);
 }
 
-.fc-slider__input:hover:not(:disabled)::-webkit-slider-thumb {
-  background-color: var(--colorBrandBackgroundHover);
+.fc-slider__input:not(:disabled):hover::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--colorCompoundBrandBackgroundHover) 0 var(--fc-sliderFill, 0%),
+    var(--colorNeutralStrokeAccessible) var(--fc-sliderFill, 0%) 100%
+  );
 }
 
-.fc-slider__input:active:not(:disabled)::-webkit-slider-thumb {
-  background-color: var(--colorBrandBackgroundPressed);
+.fc-slider__input:not(:disabled):hover::-webkit-slider-thumb {
+  background-color: var(--colorCompoundBrandBackgroundHover);
+}
+
+.fc-slider__input:not(:disabled):active::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--colorCompoundBrandBackgroundPressed) 0 var(--fc-sliderFill, 0%),
+    var(--colorNeutralStrokeAccessible) var(--fc-sliderFill, 0%) 100%
+  );
+}
+
+.fc-slider__input:not(:disabled):active::-webkit-slider-thumb {
+  background-color: var(--colorCompoundBrandBackgroundPressed);
 }
 
 .fc-slider__input:disabled::-webkit-slider-runnable-track {
-  background: var(--colorNeutralStrokeDisabled);
+  background: linear-gradient(
+    to right,
+    var(--colorNeutralForegroundDisabled) 0 var(--fc-sliderFill, 0%),
+    var(--colorNeutralBackgroundDisabled) var(--fc-sliderFill, 0%) 100%
+  );
 }
 
 .fc-slider__input:disabled::-webkit-slider-thumb {
+  border-color: var(--colorNeutralForegroundDisabled);
   background-color: var(--colorNeutralForegroundDisabled);
 }
 
 /* Firefox 兜底 */
 .fc-slider__input::-moz-range-track {
   height: 4px;
-  border-radius: var(--borderRadiusCircular);
-  background: var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusXLarge);
+  background: var(--colorNeutralStrokeAccessible);
 }
 
 .fc-slider__input::-moz-range-progress {
   height: 4px;
-  border-radius: var(--borderRadiusCircular);
-  background: var(--colorBrandBackground);
+  border-radius: var(--borderRadiusXLarge);
+  background: var(--colorCompoundBrandBackground);
 }
 
 .fc-slider__input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border: 2px solid var(--colorNeutralBackground1);
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-radius: var(--borderRadiusCircular);
-  background-color: var(--colorBrandBackground);
+  background-color: var(--colorCompoundBrandBackground);
+  box-shadow: inset 0 0 0 4px var(--colorNeutralBackground1);
+}
+
+.fc-slider__input:not(:disabled):hover::-moz-range-thumb {
+  background-color: var(--colorCompoundBrandBackgroundHover);
+}
+
+.fc-slider__input:disabled::-moz-range-track {
+  background: var(--colorNeutralBackgroundDisabled);
+}
+
+.fc-slider__input:disabled::-moz-range-progress {
+  background: var(--colorNeutralForegroundDisabled);
+}
+
+.fc-slider__input:disabled::-moz-range-thumb {
+  border-color: var(--colorNeutralForegroundDisabled);
+  background-color: var(--colorNeutralForegroundDisabled);
 }
 
 .fc-slider__value {
@@ -96,6 +145,33 @@
   display: none;
 }
 
+/* 小号：轨道 2px，滑块 16px */
+.fc-slider[data-size='small'] {
+  min-height: var(--fc-sizeSmall);
+}
+
 .fc-slider[data-size='small'] .fc-slider__input {
   height: var(--fc-sizeSmall);
+}
+
+.fc-slider[data-size='small'] .fc-slider__input::-webkit-slider-runnable-track {
+  height: 2px;
+}
+
+.fc-slider[data-size='small'] .fc-slider__input::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  box-shadow: inset 0 0 0 3px var(--colorNeutralBackground1);
+}
+
+.fc-slider[data-size='small'] .fc-slider__input::-moz-range-track,
+.fc-slider[data-size='small'] .fc-slider__input::-moz-range-progress {
+  height: 2px;
+}
+
+.fc-slider[data-size='small'] .fc-slider__input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  box-shadow: inset 0 0 0 3px var(--colorNeutralBackground1);
 }

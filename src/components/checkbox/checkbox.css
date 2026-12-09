@@ -1,16 +1,27 @@
-/* 复选框。原生 input 打底，盒子自己画。 */
+/* 复选框。照官方 Checkbox 抄：盒子 16 / 20，圆角 2，无动画；状态颜色靠 CSS 变量切。
+   官方默认标签是 foreground3（偏灰），选中/半选才转 foreground1。 */
 
 .fc-checkbox {
+  --fc-checkBorder: var(--colorNeutralStrokeAccessible);
+  --fc-checkBackground: transparent;
+  --fc-checkColor: transparent;
+
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacingHorizontalM);
   cursor: pointer;
-  color: var(--colorNeutralForeground1);
+  max-width: fit-content;
+  color: var(--colorNeutralForeground3);
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
   user-select: none;
   -webkit-user-select: none;
+}
+
+.fc-checkbox:has(.fc-checkbox__input:focus-visible) {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: 2px;
 }
 
 .fc-checkbox__input {
@@ -28,26 +39,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
-  border-radius: var(--borderRadiusMedium);
-  background-color: var(--colorNeutralBackground1);
-  transition:
-    background-color var(--durationFast) var(--fc-curveEnter),
-    border-color var(--durationFast) var(--fc-curveEnter);
-}
-
-.fc-checkbox[data-size='small'] .fc-checkbox__box {
+  box-sizing: border-box;
   width: 16px;
   height: 16px;
+  margin: var(--spacingVerticalS) var(--spacingHorizontalS);
+  border: var(--strokeWidthThin) solid var(--fc-checkBorder);
   border-radius: var(--borderRadiusSmall);
+  background-color: var(--fc-checkBackground);
+  pointer-events: none;
 }
 
 .fc-checkbox[data-size='large'] .fc-checkbox__box {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--borderRadiusMedium);
+  width: 20px;
+  height: 20px;
 }
 
 /* 勾 */
@@ -55,72 +59,103 @@
   content: '';
   width: 0;
   height: 0;
-  opacity: 0;
-  transform: rotate(45deg) scale(0.6);
-  transition:
-    opacity var(--durationFaster) var(--fc-curveEnter),
-    transform var(--durationFaster) var(--fc-curveEnter);
-}
-
-.fc-checkbox[data-checked='true'] .fc-checkbox__box {
-  border-color: var(--colorBrandBackground);
-  background-color: var(--colorBrandBackground);
+  border: 0 solid var(--fc-checkColor);
 }
 
 .fc-checkbox[data-checked='true'] .fc-checkbox__box::after {
   width: 5px;
   height: 9px;
-  margin-top: -3px;
-  border-right: 2px solid var(--colorNeutralForegroundOnBrand);
-  border-bottom: 2px solid var(--colorNeutralForegroundOnBrand);
-  opacity: 1;
-  transform: rotate(45deg) scale(1);
+  margin-top: -2px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+  transform: rotate(45deg);
+}
+
+.fc-checkbox[data-size='large'][data-checked='true'] .fc-checkbox__box::after {
+  width: 6px;
+  height: 11px;
 }
 
 /* 半选：一根横杠 */
-.fc-checkbox[data-indeterminate='true'] .fc-checkbox__box {
-  border-color: var(--colorBrandBackground);
-  background-color: var(--colorBrandBackground);
-}
-
 .fc-checkbox[data-indeterminate='true'] .fc-checkbox__box::after {
-  width: 9px;
+  width: 8px;
   height: 2px;
   margin: 0;
   border: 0;
-  background-color: var(--colorNeutralForegroundOnBrand);
-  opacity: 1;
-  transform: none;
+  background-color: var(--fc-checkColor);
 }
 
-.fc-checkbox:hover:not([data-disabled='true']) .fc-checkbox__box {
-  border-color: var(--colorNeutralStrokeAccessible);
+.fc-checkbox[data-size='large'][data-indeterminate='true'] .fc-checkbox__box::after {
+  width: 10px;
 }
 
-.fc-checkbox:hover:not([data-disabled='true'])[data-checked='true'] .fc-checkbox__box,
-.fc-checkbox:hover:not([data-disabled='true'])[data-indeterminate='true'] .fc-checkbox__box {
-  border-color: var(--colorBrandStroke1);
+/* 未选中：hover / active 只改描边和标签色 */
+.fc-checkbox:not([data-disabled='true'])[data-checked='false'][data-indeterminate='false']:hover {
+  color: var(--colorNeutralForeground2);
+  --fc-checkBorder: var(--colorNeutralStrokeAccessibleHover);
 }
 
+.fc-checkbox:not([data-disabled='true'])[data-checked='false'][data-indeterminate='false']:active {
+  color: var(--colorNeutralForeground1);
+  --fc-checkBorder: var(--colorNeutralStrokeAccessiblePressed);
+}
+
+/* 选中：compoundBrand 底 + 反白勾 */
+.fc-checkbox[data-checked='true'] {
+  color: var(--colorNeutralForeground1);
+  --fc-checkBorder: var(--colorCompoundBrandBackground);
+  --fc-checkBackground: var(--colorCompoundBrandBackground);
+  --fc-checkColor: var(--colorNeutralForegroundInverted);
+}
+
+.fc-checkbox[data-checked='true']:not([data-disabled='true']):hover {
+  --fc-checkBorder: var(--colorCompoundBrandBackgroundHover);
+  --fc-checkBackground: var(--colorCompoundBrandBackgroundHover);
+}
+
+.fc-checkbox[data-checked='true']:not([data-disabled='true']):active {
+  --fc-checkBorder: var(--colorCompoundBrandBackgroundPressed);
+  --fc-checkBackground: var(--colorCompoundBrandBackgroundPressed);
+}
+
+/* 半选：品牌描边 + 品牌横杠，底色透明 */
+.fc-checkbox[data-indeterminate='true'] {
+  color: var(--colorNeutralForeground1);
+  --fc-checkBorder: var(--colorCompoundBrandStroke);
+  --fc-checkBackground: transparent;
+  --fc-checkColor: var(--colorCompoundBrandForeground1);
+}
+
+.fc-checkbox[data-indeterminate='true']:not([data-disabled='true']):hover {
+  --fc-checkBorder: var(--colorCompoundBrandStrokeHover);
+  --fc-checkColor: var(--colorCompoundBrandForeground1Hover);
+}
+
+.fc-checkbox[data-indeterminate='true']:not([data-disabled='true']):active {
+  --fc-checkBorder: var(--colorCompoundBrandStrokePressed);
+  --fc-checkColor: var(--colorCompoundBrandForeground1Pressed);
+}
+
+/* 禁用：描边、勾、标签一起降级 */
 .fc-checkbox[data-disabled='true'] {
-  cursor: not-allowed;
+  cursor: default;
   color: var(--colorNeutralForegroundDisabled);
+  --fc-checkBorder: var(--colorNeutralStrokeDisabled);
+  --fc-checkBackground: transparent;
+  --fc-checkColor: var(--colorNeutralForegroundDisabled);
   pointer-events: none;
-}
-
-.fc-checkbox[data-disabled='true'] .fc-checkbox__box {
-  border-color: var(--colorNeutralStrokeDisabled);
-  background-color: var(--colorNeutralBackgroundDisabled);
-}
-
-.fc-checkbox[data-disabled='true'][data-checked='true'] .fc-checkbox__box::after,
-.fc-checkbox[data-disabled='true'][data-indeterminate='true'] .fc-checkbox__box::after {
-  border-color: var(--colorNeutralForegroundDisabled);
-  background-color: var(--colorNeutralForegroundDisabled);
 }
 
 .fc-checkbox__label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+  margin-top: calc((16px - var(--lineHeightBase300)) / 2);
+  margin-bottom: calc((16px - var(--lineHeightBase300)) / 2);
+}
+
+.fc-checkbox[data-size='large'] .fc-checkbox__label {
+  margin-top: calc((20px - var(--lineHeightBase300)) / 2);
+  margin-bottom: calc((20px - var(--lineHeightBase300)) / 2);
 }

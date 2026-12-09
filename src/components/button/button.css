@@ -1,13 +1,60 @@
-/* 按钮。皮只负责外观，尺寸/状态层/禁用全部来自 core/base.css。 */
+/* 按钮。尺寸、过渡、状态色全部照官方 Button（react-button）抄。
+   官方不用叠 tint，hover 直接换 token，所以这里关掉 base 的状态层。 */
 
 .fc-btn {
-  min-width: 0;
+  min-width: 96px;
   max-width: 100%;
+  min-height: var(--fc-sizeMedium);
+  padding: 5px 12px;
+  gap: var(--spacingHorizontalSNudge);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+  border-radius: var(--borderRadiusMedium);
+  transition:
+    background-color var(--durationFaster) var(--curveEasyEase),
+    border-color var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase);
 }
 
-.fc-btn__label,
-.fc-btn__icon {
-  flex: none;
+@media (prefers-reduced-motion: reduce) {
+  .fc-btn {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* 官方按钮是直接换底色，不叠状态层 */
+.fc-btn::after {
+  display: none;
+}
+
+.fc-btn[data-size='small'] {
+  min-width: 64px;
+  min-height: var(--fc-sizeSmall);
+  padding: 3px 8px;
+  gap: var(--spacingHorizontalXS);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase200);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-btn[data-size='large'] {
+  min-width: 96px;
+  min-height: var(--fc-sizeLarge);
+  padding: 8px 16px;
+  gap: var(--spacingHorizontalSNudge);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.fc-btn__label {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .fc-btn__label:empty {
@@ -15,6 +62,7 @@
 }
 
 .fc-btn__icon {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -24,21 +72,18 @@
   display: none;
 }
 
-/* primary：品牌底 + 反白字。hover 只叠 tint，不换底色 */
-.fc-btn[data-appearance='primary'] {
-  color: var(--colorNeutralForegroundOnBrand);
-  background-color: var(--colorBrandBackground);
+/* 官方图标：中/小 20px，大 24px */
+.fc-btn__icon > svg {
+  width: 20px;
+  height: 20px;
 }
 
-.fc-btn[data-appearance='primary']:hover:not(:disabled) {
-  background-color: var(--colorBrandBackground);
+.fc-btn[data-size='large'] .fc-btn__icon > svg {
+  width: 24px;
+  height: 24px;
 }
 
-.fc-btn[data-appearance='primary']:active:not(:disabled) {
-  background-color: var(--colorBrandBackgroundPressed);
-}
-
-/* secondary：默认形态，白底 + 1px 描边 */
+/* secondary：默认形态 */
 .fc-btn[data-appearance='secondary'] {
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
@@ -46,14 +91,37 @@
 }
 
 .fc-btn[data-appearance='secondary']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1Hover);
+  background-color: var(--colorNeutralBackground1Hover);
   border-color: var(--colorNeutralStroke1Hover);
 }
 
 .fc-btn[data-appearance='secondary']:active:not(:disabled) {
+  color: var(--colorNeutralForeground1Pressed);
+  background-color: var(--colorNeutralBackground1Pressed);
   border-color: var(--colorNeutralStroke1Pressed);
 }
 
-/* subtle：无边框，只有 hover 的状态层 */
+/* primary：品牌底 + 反白字 */
+.fc-btn[data-appearance='primary'] {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackground);
+  border-color: transparent;
+}
+
+.fc-btn[data-appearance='primary']:hover:not(:disabled) {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackgroundHover);
+  border-color: transparent;
+}
+
+.fc-btn[data-appearance='primary']:active:not(:disabled) {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackgroundPressed);
+  border-color: transparent;
+}
+
+/* subtle：无边框，hover 时文字转品牌色 */
 .fc-btn[data-appearance='subtle'] {
   color: var(--colorNeutralForeground2);
   background-color: var(--colorSubtleBackground);
@@ -61,10 +129,18 @@
 }
 
 .fc-btn[data-appearance='subtle']:hover:not(:disabled) {
-  color: var(--colorNeutralForeground1);
+  color: var(--colorNeutralForeground2Hover);
+  background-color: var(--colorSubtleBackgroundHover);
+  border-color: transparent;
 }
 
-/* outline：透明底 + 描边 */
+.fc-btn[data-appearance='subtle']:active:not(:disabled) {
+  color: var(--colorNeutralForeground2Pressed);
+  background-color: var(--colorSubtleBackgroundPressed);
+  border-color: transparent;
+}
+
+/* outline：透明底 + 1px 描边，hover 只加底色 */
 .fc-btn[data-appearance='outline'] {
   color: var(--colorNeutralForeground1);
   background-color: transparent;
@@ -72,21 +148,51 @@
 }
 
 .fc-btn[data-appearance='outline']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1Hover);
+  background-color: var(--colorTransparentBackgroundHover);
   border-color: var(--colorNeutralStroke1Hover);
 }
 
-/* transparent：什么都不画 */
+.fc-btn[data-appearance='outline']:active:not(:disabled) {
+  color: var(--colorNeutralForeground1Pressed);
+  background-color: var(--colorTransparentBackgroundPressed);
+  border-color: var(--colorNeutralStroke1Pressed);
+}
+
+/* transparent：什么都不画，hover 文字转品牌色 */
 .fc-btn[data-appearance='transparent'] {
   color: var(--colorNeutralForeground2);
-  background-color: var(--colorTransparentBackground);
+  background-color: transparent;
   border-color: transparent;
 }
 
-/* toggle：选中即品牌底 */
+.fc-btn[data-appearance='transparent']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground2BrandHover);
+  background-color: var(--colorTransparentBackgroundHover);
+  border-color: transparent;
+}
+
+.fc-btn[data-appearance='transparent']:active:not(:disabled) {
+  color: var(--colorNeutralForeground2BrandPressed);
+  background-color: var(--colorTransparentBackgroundPressed);
+  border-color: transparent;
+}
+
+/* toggle：未选中走 subtle，选中走品牌底 */
 .fc-btn[data-appearance='toggle'] {
   color: var(--colorNeutralForeground2);
   background-color: var(--colorSubtleBackground);
   border-color: transparent;
+}
+
+.fc-btn[data-appearance='toggle']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground2Hover);
+  background-color: var(--colorSubtleBackgroundHover);
+}
+
+.fc-btn[data-appearance='toggle']:active:not(:disabled) {
+  color: var(--colorNeutralForeground2Pressed);
+  background-color: var(--colorSubtleBackgroundPressed);
 }
 
 .fc-btn[data-appearance='toggle'][data-selected='true'] {
@@ -94,16 +200,31 @@
   background-color: var(--colorBrandBackground);
 }
 
+.fc-btn[data-appearance='toggle'][data-selected='true']:hover:not(:disabled) {
+  color: var(--colorNeutralForegroundOnBrand);
+  background-color: var(--colorBrandBackgroundHover);
+}
+
 .fc-btn[data-appearance='toggle'][data-selected='true']:active:not(:disabled) {
+  color: var(--colorNeutralForegroundOnBrand);
   background-color: var(--colorBrandBackgroundPressed);
 }
 
-/* 禁用时描边和底色一起降级，不许留品牌色 */
-.fc-btn[data-appearance='secondary']:disabled,
-.fc-btn[data-appearance='outline']:disabled,
-.fc-btn[data-appearance='primary']:disabled,
+/* 禁用：底色、描边、文字一起降级 */
+.fc-btn:disabled,
 .fc-btn[data-appearance='toggle'][data-selected='true']:disabled {
+  color: var(--colorNeutralForegroundDisabled);
   background-color: var(--colorNeutralBackgroundDisabled);
   border-color: var(--colorNeutralStrokeDisabled);
-  color: var(--colorNeutralForegroundDisabled);
+}
+
+.fc-btn[data-appearance='subtle']:disabled,
+.fc-btn[data-appearance='transparent']:disabled {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.fc-btn[data-appearance='outline']:disabled {
+  background-color: transparent;
+  border-color: var(--colorNeutralStrokeDisabled);
 }

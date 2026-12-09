@@ -7,7 +7,8 @@ export interface FCheckboxOptions {
   checked?: boolean;
   indeterminate?: boolean;
   label?: string;
-  size?: FluentSize;
+  /** 官方只有 medium / large 两档 */
+  size?: Extract<FluentSize, 'medium' | 'large'>;
   disabled?: boolean;
   value?: string;
   name?: string;
