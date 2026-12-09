@@ -76,7 +76,7 @@
   height: var(--fc-iconMedium);
   margin-right: var(--spacingHorizontalS);
   color: inherit;
-  transition: transform var(--durationNormal) var(--fc-curveEnter);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
 }
 
 .fc-accordion[data-expand-icon='end'] .fc-accordion__chevron {
@@ -101,7 +101,7 @@
   display: grid;
   grid-template-rows: 0fr;
   margin: 0 var(--spacingHorizontalM);
-  transition: grid-template-rows var(--durationNormal) var(--fc-curveEnter);
+  transition: grid-template-rows var(--durationNormal) var(--curveDecelerateMid);
 }
 
 .fc-accordion__item[data-expanded='true'] .fc-accordion__panel {

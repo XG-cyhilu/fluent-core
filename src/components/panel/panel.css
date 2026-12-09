@@ -14,7 +14,7 @@
 .fc-panel__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.44);
+  background-color: var(--colorBackgroundOverlay);
   opacity: 0;
   transition: opacity var(--fc-durationExit) var(--fc-curveExit);
 }
@@ -30,9 +30,9 @@
   flex-direction: column;
   box-sizing: border-box;
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
-  border-radius: var(--borderRadiusLarge);
-  box-shadow: var(--shadow28);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+  border-radius: var(--borderRadiusXLarge);
+  box-shadow: var(--shadow64);
   overflow: hidden;
   font-family: var(--fontFamilyBase);
   color: var(--colorNeutralForeground1);
@@ -41,7 +41,7 @@
 .fc-panel[data-variant='dialog'] .fc-panel__surface {
   top: 50%;
   left: 50%;
-  width: min(560px, calc(100% - 48px));
+  width: min(600px, calc(100% - 48px));
   max-height: 80vh;
   transform: translate(-50%, -50%) scale(0.96);
   opacity: 0;

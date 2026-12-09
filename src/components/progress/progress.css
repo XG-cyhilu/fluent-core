@@ -1,4 +1,5 @@
-/* 进度条。确定态给百分比，不确定态自己滑。 */
+/* 进度条。照官方 ProgressBar 抄：轨道 2px / 4px，中性 6 号底，compoundBrand 填充。
+   确定态宽度 300ms ease；不确定态 33% 宽的滑块 3s 匀速滑过。 */
 
 .fc-progress {
   display: flex;
@@ -14,45 +15,53 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  height: 4px;
-  border-radius: var(--borderRadiusCircular);
-  background-color: var(--colorNeutralStroke2);
+  height: 2px;
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground6);
 }
 
 .fc-progress[data-thickness='medium'] .fc-progress__track {
-  height: 8px;
+  height: 4px;
 }
 
 .fc-progress__fill {
   height: 100%;
   width: var(--fc-progressValue, 0%);
   border-radius: inherit;
-  background-color: var(--colorBrandBackground);
-  transition: width var(--durationNormal) var(--fc-curveEnter);
+  background-color: var(--colorCompoundBrandBackground);
+  transition: width 0.3s ease;
 }
 
+/* 不确定态：33% 宽，两端渐隐，-100% → 300% 匀速滑 */
 .fc-progress[data-indeterminate='true'] .fc-progress__fill {
-  width: 32%;
+  width: 33%;
+  max-width: 33%;
+  position: relative;
   transition: none;
-  /* 负延迟：截图/首帧也能看到一段在跑，不是空轨道 */
-  animation: fc-progress-slide 1.5s var(--curveEasyEase) -0.4s infinite;
+  background-image: linear-gradient(
+    to right,
+    var(--colorNeutralBackground6) 0%,
+    var(--colorTransparentBackground) 50%,
+    var(--colorNeutralBackground6) 100%
+  );
+  animation: fc-progress-slide 3s linear infinite;
 }
 
 @keyframes fc-progress-slide {
   from {
-    transform: translateX(-120%);
+    transform: translateX(-100%);
   }
   to {
-    transform: translateX(420%);
+    transform: translateX(300%);
   }
 }
 
 .fc-progress[data-validation='error'] .fc-progress__fill {
-  background-color: var(--colorStatusDangerBackground3);
+  background-color: var(--colorPaletteRedBackground3);
 }
 
 .fc-progress[data-validation='success'] .fc-progress__fill {
-  background-color: var(--colorStatusSuccessBackground3);
+  background-color: var(--colorPaletteGreenBackground3);
 }
 
 .fc-progress__text {
@@ -66,7 +75,20 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fc-progress[data-indeterminate='true'] .fc-progress__fill {
-    animation: none;
     width: 100%;
+    max-width: 100%;
+    animation: fc-progress-pulse 3s linear infinite;
+  }
+
+  @keyframes fc-progress-pulse {
+    0% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0.2;
+    }
   }
 }

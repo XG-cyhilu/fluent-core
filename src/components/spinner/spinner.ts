@@ -22,6 +22,11 @@ export function FSpinner(initial: FSpinnerOptions = {}): FSpinnerHandle {
   ring.className = 'fc-spinner__ring';
   ring.setAttribute('aria-hidden', 'true');
 
+  // 官方 Spinner 的尾巴：两层 135deg 弧 + 105deg 遮罩，转起来时弧长会伸缩
+  const tail = document.createElement('span');
+  tail.className = 'fc-spinner__tail';
+  ring.append(tail);
+
   const label = document.createElement('span');
   label.className = 'fc-spinner__label';
 

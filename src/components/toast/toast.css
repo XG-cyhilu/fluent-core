@@ -8,30 +8,24 @@
   width: 100%;
   min-width: 240px;
   max-width: 420px;
-  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  padding: 12px;
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
+  font-weight: var(--fontWeightSemibold);
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
   border-radius: var(--borderRadiusMedium);
   box-shadow: var(--shadow8);
 }
 
-.fc-toast[data-intent='success'] {
-  background-color: var(--colorStatusSuccessBackground1);
-  border-color: var(--colorStatusSuccessBackground3);
-}
-
-.fc-toast[data-intent='error'] {
-  background-color: var(--colorStatusDangerBackground1);
-  border-color: var(--colorStatusDangerBackground3);
-}
-
+/* 官方 Toast 不按语义改底色，只靠图标和文字表达状态 */
+.fc-toast[data-intent='success'],
+.fc-toast[data-intent='error'],
 .fc-toast[data-intent='warning'] {
-  background-color: var(--colorStatusWarningBackground1);
-  border-color: var(--colorStatusWarningBackground3);
+  background-color: var(--colorNeutralBackground1);
+  border-color: var(--colorTransparentStroke);
 }
 
 .fc-toast__icon {
@@ -74,8 +68,9 @@
 
 .fc-toast__text {
   color: var(--colorNeutralForeground2);
-  font-size: var(--fontSizeBase200);
-  line-height: var(--lineHeightBase200);
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  font-weight: var(--fontWeightRegular);
 }
 
 .fc-toast__text:empty {

@@ -3,4 +3,5 @@ dist/
 demo/app.js
 demo/shot-*.png
 demo/crop-*.png
+.tmp-*
 *.log

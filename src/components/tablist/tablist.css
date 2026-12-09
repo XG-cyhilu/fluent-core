@@ -1,55 +1,110 @@
-/* 标签页。只给 tablist 和 tab，面板切换由使用方自己管。 */
+/* 标签页。照官方 Tab/TabList 抄：无容器底线，每个 tab 自己带 3px 指示条。
+   选中切换时指示条按上一页的位置做 400ms 滑动（translateX + scaleX）。 */
 
 .fc-tablist {
   display: flex;
   align-items: center;
-  gap: var(--spacingHorizontalXS);
+  gap: var(--spacingHorizontalSNudge);
   box-sizing: border-box;
-  border-bottom: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
+}
+
+.fc-tablist[data-size='small'] {
+  gap: var(--spacingHorizontalS);
 }
 
 .fc-tab {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacingHorizontalS);
-  min-height: 36px;
-  padding: 0 var(--spacingHorizontalL);
-  margin-bottom: -1px;
+  justify-content: center;
+  gap: var(--spacingHorizontalSNudge);
+  flex: none;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 10px;
   color: var(--colorNeutralForeground2);
   background-color: transparent;
   border: 0;
-  border-bottom: var(--strokeWidthMedium) solid transparent;
-  border-radius: var(--borderRadiusMedium) var(--borderRadiusMedium) 0 0;
+  border-radius: var(--borderRadiusMedium);
+  font: inherit;
   cursor: pointer;
+  outline: none;
   transition:
-    color var(--durationFast) var(--fc-curveEnter),
-    background-color var(--durationFast) var(--fc-curveEnter),
-    border-color var(--durationFast) var(--fc-curveEnter);
+    color var(--durationFaster) var(--curveEasyEase),
+    background-color var(--durationFaster) var(--curveEasyEase);
+}
+
+/* 指示条：默认透明占位，选中才上色 */
+.fc-tab::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: var(--strokeWidthThicker);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorTransparentStroke);
+  transform-origin: left;
+  transform: translateX(var(--fc-tabOffset, 0px)) scaleX(var(--fc-tabScale, 1));
+}
+
+.fc-tab[aria-selected='true']::after {
+  background-color: var(--colorCompoundBrandStroke);
+}
+
+.fc-tab[aria-selected='true'][data-animating='true']::after {
+  transition: transform var(--durationSlow) var(--curveDecelerateMax);
+}
+
+.fc-tab[aria-selected='true']:hover:not(:disabled)::after {
+  background-color: var(--colorCompoundBrandStrokeHover);
+}
+
+.fc-tab[aria-selected='true']:active:not(:disabled)::after {
+  background-color: var(--colorCompoundBrandStrokePressed);
 }
 
 .fc-tab:hover:not(:disabled) {
-  color: var(--colorNeutralForeground1);
-  background-color: var(--colorSubtleBackgroundHover);
+  color: var(--colorNeutralForeground2Hover);
+  background-color: var(--colorTransparentBackgroundHover);
 }
 
 .fc-tab:active:not(:disabled) {
-  background-color: var(--colorSubtleBackgroundPressed);
+  color: var(--colorNeutralForeground2Pressed);
+  background-color: var(--colorTransparentBackgroundPressed);
 }
 
 .fc-tab[aria-selected='true'] {
   color: var(--colorNeutralForeground1);
-  font-weight: var(--fontWeightSemibold);
-  border-bottom-color: var(--colorBrandBackground);
+}
+
+.fc-tab[aria-selected='true']:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1Hover);
+}
+
+.fc-tab[aria-selected='true']:active:not(:disabled) {
+  color: var(--colorNeutralForeground1Pressed);
 }
 
 .fc-tab:disabled {
   color: var(--colorNeutralForegroundDisabled);
   cursor: not-allowed;
-  pointer-events: none;
+}
+
+.fc-tab:disabled[aria-selected='true']::after {
+  background-color: var(--colorNeutralForegroundDisabled);
+}
+
+/* 焦点：官方 Tab 用 box-shadow 画（因为 ::after 被指示条占了） */
+.fc-tab:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow:
+    var(--shadow4),
+    0 0 0 var(--strokeWidthThick) var(--colorStrokeFocus2);
+  z-index: 1;
 }
 
 .fc-tab__icon {
@@ -57,8 +112,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--fc-iconSmall);
-  height: var(--fc-iconSmall);
+  width: 20px;
+  height: 20px;
   color: inherit;
 }
 
@@ -67,7 +122,25 @@
 }
 
 .fc-tablist[data-size='small'] .fc-tab {
-  min-height: 32px;
-  padding: 0 var(--spacingHorizontalM);
+  min-height: 28px;
+  padding: 6px;
   font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fc-tablist[data-size='small'] .fc-tab::after {
+  left: 6px;
+  right: 6px;
+  height: var(--strokeWidthThick);
+}
+
+.fc-tablist[data-size='small'] .fc-tab__icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-tab[aria-selected='true'][data-animating='true']::after {
+    transition: none;
+  }
 }

@@ -71,7 +71,33 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
     else element.removeAttribute('aria-label');
   };
 
+  const animateIndicator = (previousValue: string) => {
+    const previousTab = element.querySelector<HTMLElement>(
+      `.fc-tab[data-value="${previousValue}"]`,
+    );
+    const currentTab = element.querySelector<HTMLElement>(
+      `.fc-tab[data-value="${state.selected ?? ''}"]`,
+    );
+    if (!previousTab || !currentTab) return;
+
+    const previousRect = previousTab.getBoundingClientRect();
+    const currentRect = currentTab.getBoundingClientRect();
+    if (previousRect.width === 0 || currentRect.width === 0) return;
+
+    // 先无动画地摆到上一页的位置，下一帧再归零，触发官方 400ms 滑动
+    currentTab.dataset.animating = 'false';
+    currentTab.style.setProperty('--fc-tabOffset', `${previousRect.left - currentRect.left}px`);
+    currentTab.style.setProperty('--fc-tabScale', `${previousRect.width / currentRect.width}`);
+
+    requestAnimationFrame(() => {
+      currentTab.dataset.animating = 'true';
+      currentTab.style.setProperty('--fc-tabOffset', '0px');
+      currentTab.style.setProperty('--fc-tabScale', '1');
+    });
+  };
+
   const apply = (patch: Partial<FTablistOptions>) => {
+    const previousSelected = state.selected;
     const needsRender = 'tabs' in patch;
     state = { ...state, ...patch };
     if (needsRender) {
@@ -84,6 +110,10 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
       tab.setAttribute('aria-selected', selected ? 'true' : 'false');
       tab.tabIndex = selected ? 0 : -1;
     });
+
+    if (previousSelected && previousSelected !== state.selected) {
+      animateIndicator(previousSelected);
+    }
   };
 
   // 左右箭头切换选中（只抛事件，不自己改 selected）

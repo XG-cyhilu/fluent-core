@@ -1,10 +1,11 @@
 /* 输入框：input / textarea / search 共用一套皮。 */
 
 .fc-textfield {
+  position: relative;
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: var(--spacingHorizontalS);
+  gap: var(--spacingHorizontalXXS);
   width: 100%;
   min-height: var(--fc-sizeMedium);
   padding: 0 var(--spacingHorizontalM);
@@ -18,8 +19,35 @@
   border-radius: var(--borderRadiusMedium);
   transition:
     border-color var(--durationFast) var(--fc-curveEnter),
-    background-color var(--durationFast) var(--fc-curveEnter),
-    box-shadow var(--durationFast) var(--fc-curveEnter);
+    background-color var(--durationFast) var(--fc-curveEnter);
+}
+
+/* 官方焦点底线：2px compoundBrand，从中间 scaleX(0) 展开 */
+.fc-textfield::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 2px;
+  box-sizing: border-box;
+  border-radius: 0 0 var(--borderRadiusMedium) var(--borderRadiusMedium);
+  background-color: var(--colorCompoundBrandStroke);
+  transform: scaleX(0);
+  transition: transform var(--durationFaster) var(--curveAccelerateMid);
+  pointer-events: none;
+}
+
+.fc-textfield:focus-within::after {
+  transform: scaleX(1);
+  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-textfield::after,
+  .fc-textfield:focus-within::after {
+    transition-duration: 0.01ms;
+  }
 }
 
 .fc-textfield[data-size='small'] {
@@ -27,12 +55,12 @@
   padding: 0 var(--spacingHorizontalS);
   font-size: var(--fontSizeBase200);
   line-height: var(--lineHeightBase200);
-  border-radius: var(--borderRadiusSmall);
+  border-radius: var(--borderRadiusMedium);
 }
 
 .fc-textfield[data-size='large'] {
   min-height: var(--fc-sizeLarge);
-  padding: 0 var(--spacingHorizontalL);
+  padding: 0 calc(var(--spacingHorizontalM) + var(--spacingHorizontalSNudge));
   font-size: var(--fontSizeBase400);
   line-height: var(--lineHeightBase400);
   border-radius: var(--borderRadiusMedium);
@@ -40,12 +68,12 @@
 
 .fc-textfield:hover:not([data-disabled='true']) {
   border-color: var(--colorNeutralStroke1Hover);
-  border-bottom-color: var(--colorNeutralStrokeAccessible);
+  border-bottom-color: var(--colorNeutralStrokeAccessibleHover);
 }
 
 .fc-textfield:focus-within {
-  border-bottom-color: transparent;
-  box-shadow: inset 0 -2px 0 0 var(--colorBrandStroke1);
+  border-color: var(--colorNeutralStroke1Pressed);
+  border-bottom-color: var(--colorNeutralStrokeAccessiblePressed);
 }
 
 .fc-textfield[data-variant='textarea'] {
@@ -102,21 +130,20 @@
   height: var(--fc-iconSmall);
 }
 
-/* 校验：错误态把底线和底边换掉 */
-.fc-textfield[data-validation='error'] {
-  border-color: var(--colorStatusDangerForeground1);
-  border-bottom-color: transparent;
-}
-
-.fc-textfield[data-validation='error']:focus-within {
-  box-shadow: inset 0 -2px 0 0 var(--colorStatusDangerForeground1);
+/* 校验：错误态四边都换红，聚焦后回到常规边框 + 品牌底线 */
+.fc-textfield[data-validation='error']:not(:focus-within) {
+  border-color: var(--colorPaletteRedBorder2);
 }
 
 .fc-textfield[data-disabled='true'] {
   color: var(--colorNeutralForegroundDisabled);
-  background-color: var(--colorNeutralBackgroundDisabled);
+  background-color: transparent;
   border-color: var(--colorNeutralStrokeDisabled);
   border-bottom-color: var(--colorNeutralStrokeDisabled);
+}
+
+.fc-textfield[data-disabled='true']::after {
+  content: none;
 }
 
 .fc-textfield[data-disabled='true'] .fc-textfield__control {
