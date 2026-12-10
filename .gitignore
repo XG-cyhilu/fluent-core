@@ -5,3 +5,6 @@ demo/shot-*.png
 demo/crop-*.png
 .tmp-*
 *.log
+
+AGENTS.md
+PLAN.md
