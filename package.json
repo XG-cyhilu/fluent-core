@@ -4,6 +4,28 @@
   "private": true,
   "type": "module",
   "description": "Fluent 2 的原生 TS 控件层。零依赖，不绑框架。",
+  "license": "MIT",
+  "author": "XG-cyhilu",
+  "homepage": "https://github.com/XG-cyhilu/fluent-core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XG-cyhilu/fluent-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/XG-cyhilu/fluent-core/issues"
+  },
+  "keywords": [
+    "fluent",
+    "fluent2",
+    "fluent-ui",
+    "design-system",
+    "components",
+    "vanilla-ts",
+    "zero-dependency"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -41,7 +63,9 @@
     "tokens": "node scripts/gen-tokens.mjs",
     "typecheck": "tsc --noEmit",
     "build": "node build.mjs && tsc -p tsconfig.build.json",
-    "demo": "node build.mjs --demo"
+    "demo": "node build.mjs --demo",
+    "check:dep": "node scripts/check-zero-dep.mjs",
+    "check": "npm run typecheck && npm run build && npm run check:dep"
   },
   "devDependencies": {
     "esbuild": "^0.25.10",

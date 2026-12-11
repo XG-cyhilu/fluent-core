@@ -1,5 +1,8 @@
 # fluent-core
 
+[![CI](https://github.com/XG-cyhilu/fluent-core/actions/workflows/ci.yml/badge.svg)](https://github.com/XG-cyhilu/fluent-core/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Fluent 2 的原生 TS 控件层。零依赖，不绑框架，给 WebView2 壳 / Tauri 项目 / 裸页面轮着用。
 
 不是 UI 框架，是样式层：不做布局、不做路由、不管业务状态。
@@ -177,3 +180,7 @@ P2 五项已落地，并按官方仓库对齐：persona（6 档尺寸、4 行文
 - 焦点环 2px 内圈 + 2px 外圈，只走 `:focus-visible`。
 - elevation 只用 `shadow2 / 4 / 8 / 16`；动效只走 `motion.css` 的变量。
 - 组件里不许 `import` 别的东西，也不许自己读全局状态、发请求、写 localStorage、起定时器。
+
+## License
+
+MIT © XG-cyhilu
