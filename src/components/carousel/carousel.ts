@@ -1,5 +1,7 @@
 // 轮播。一次一页，index 受控，上一页/下一页/圆点都只抛 change。
 
+import { icon } from '../../core/icon';
+
 export interface FCarouselOptions {
   items: Node[];
   index?: number;
@@ -18,17 +20,8 @@ export interface FCarouselHandle {
   ): void;
 }
 
-const arrow = (direction: 'prev' | 'next'): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', direction === 'prev' ? 'M8 1l-5 5 5 5z' : 'M4 1l5 5-5 5z');
-  svg.append(path);
-  return svg;
-};
+const arrow = (direction: 'prev' | 'next'): SVGSVGElement =>
+  icon(direction === 'prev' ? 'M8 1l-5 5 5 5z' : 'M4 1l5 5-5 5z', 12);
 
 export function FCarousel(initial: FCarouselOptions): FCarouselHandle {
   const element = document.createElement('div');

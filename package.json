@@ -64,8 +64,7 @@
     "typecheck": "tsc --noEmit",
     "build": "node build.mjs && tsc -p tsconfig.build.json",
     "demo": "node build.mjs --demo",
-    "check:dep": "node scripts/check-zero-dep.mjs",
-    "check": "npm run typecheck && npm run build && npm run check:dep"
+    "check:dep": "node scripts/check-zero-dep.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.10",

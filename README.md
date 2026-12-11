@@ -1,6 +1,5 @@
 # fluent-core
 
-[![CI](https://github.com/XG-cyhilu/fluent-core/actions/workflows/ci.yml/badge.svg)](https://github.com/XG-cyhilu/fluent-core/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Fluent 2 的原生 TS 控件层。零依赖，不绑框架，给 WebView2 壳 / Tauri 项目 / 裸页面轮着用。

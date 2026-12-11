@@ -2,6 +2,8 @@
 // 相邻月日期淡色可点；视图月由组件自己管（纯 UI），选中值受控，只抛事件。
 // 日期选择器只提供「框 + 弹层 + 点外面收起」，日历节点由外面塞进 content。
 
+import { icon } from '../../core/icon';
+
 export interface FCalendarOptions {
   /** 'YYYY-MM-DD' */
   value?: string;
@@ -32,17 +34,8 @@ const parseMonth = (text: string | undefined): { year: number; month: number } |
   return { year: Number(match[1]), month: Number(match[2]) };
 };
 
-const arrow = (direction: 'prev' | 'next'): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', direction === 'prev' ? 'M8 1l-5 5 5 5z' : 'M4 1l5 5-5 5z');
-  svg.append(path);
-  return svg;
-};
+const arrow = (direction: 'prev' | 'next'): SVGSVGElement =>
+  icon(direction === 'prev' ? 'M8 1l-5 5 5 5z' : 'M4 1l5 5-5 5z', 12);
 
 export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
   const element = document.createElement('div');
@@ -214,21 +207,10 @@ export interface FDatePickerHandle {
   close(): void;
 }
 
-const calendarGlyph = (): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 16 16');
-  svg.setAttribute('width', '16');
-  svg.setAttribute('height', '16');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute(
-    'd',
+const calendarGlyph = (): SVGSVGElement =>
+  icon(
     'M5 1a1 1 0 0 1 1 1v1h4V2a1 1 0 0 1 2 0v1h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h1V2a1 1 0 0 1 1-1zm8 5H3v7h10V6z',
   );
-  svg.append(path);
-  return svg;
-};
 
 export function FDatePicker(initial: FDatePickerOptions = {}): FDatePickerHandle {
   const element = document.createElement('div');

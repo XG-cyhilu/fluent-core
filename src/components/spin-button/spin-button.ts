@@ -1,6 +1,8 @@
 // 数字步进器。值受控，步进/手输最后都落到 update({ value })，同时抛 change。
 // 精度只跟 step 的小数位数有关，不猜业务单位。
 
+import { icon } from '../../core/icon';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSpinButtonOptions {
@@ -32,17 +34,8 @@ const decimalsOf = (step: number): number => {
   return dot === -1 ? 0 : text.length - dot - 1;
 };
 
-const chevron = (up: boolean): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
-  svg.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', up ? 'M6 3l3.5 4h-7z' : 'M6 9l3.5-4h-7z');
-  svg.append(path);
-  return svg;
-};
+const chevron = (up: boolean): SVGSVGElement =>
+  icon(up ? 'M6 3l3.5 4h-7z' : 'M6 9l3.5-4h-7z', 12);
 
 export function FSpinButton(initial: FSpinButtonOptions = {}): FSpinButtonHandle {
   const element = document.createElement('div');

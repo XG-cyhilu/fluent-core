@@ -3,6 +3,8 @@
 // - 点另一项就换开；
 // - 展开态仍由 items[].expanded 决定，点击时先本地亮起、再抛 toggle{id, expanded, openItems}。
 
+import { icon } from '../../core/icon';
+
 export type FAccordionSize = 'small' | 'medium' | 'large' | 'extra-large';
 export type FAccordionExpandIconPosition = 'start' | 'end';
 
@@ -35,22 +37,12 @@ export interface FAccordionHandle {
   ): void;
 }
 
-const chevron = (): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 20 20');
-  svg.setAttribute('width', '20');
-  svg.setAttribute('height', '20');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
+const chevron = (): SVGSVGElement =>
   // 官方 ChevronRightRegular 20 的形状：闭合时朝右，展开时 rotate 90 朝下
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute(
-    'd',
+  icon(
     'M7.47 3.47a1 1 0 0 1 1.42 0l6.02 6.02a1 1 0 0 1 0 1.42l-6.02 6.02a1 1 0 0 1-1.42-1.42L12.72 10 7.47 4.9a1 1 0 0 1 0-1.43z',
+    20,
   );
-  svg.append(path);
-  return svg;
-};
 
 export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
   const element = document.createElement('div');

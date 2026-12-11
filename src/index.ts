@@ -160,3 +160,5 @@ export type { TokenName, FluentSize } from './tokens/tokens';
 
 export { setFluentLabels } from './core/labels';
 export type { FFluentLabels } from './core/labels';
+
+export { icon } from './core/icon';

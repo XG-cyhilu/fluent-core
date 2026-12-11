@@ -1,6 +1,8 @@
 // 表格。真实 <table>，排序只抛 sort-change，排好的数据由外面喂回来。
 // 故意不做：虚拟滚动、分页、多选、列宽拖拽。要用就自己叠。
 
+import { icon } from '../../core/icon';
+
 export type FTableCellValue = string | number | Node | null | undefined;
 
 export interface FTableColumn {
@@ -46,20 +48,15 @@ export interface FTableHandle {
   ): void;
 }
 
-const sortIcon = (direction: 'asc' | 'desc' | null): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  if (direction === 'asc') path.setAttribute('d', 'M6 2l4 5H2z');
-  else if (direction === 'desc') path.setAttribute('d', 'M6 10l4-5H2z');
-  else path.setAttribute('d', 'M6 1.5l3.5 4h-7zM6 10.5l3.5-4h-7z');
-  svg.append(path);
-  return svg;
-};
+const sortIcon = (direction: 'asc' | 'desc' | null): SVGSVGElement =>
+  icon(
+    direction === 'asc'
+      ? 'M6 2l4 5H2z'
+      : direction === 'desc'
+        ? 'M6 10l4-5H2z'
+        : 'M6 1.5l3.5 4h-7zM6 10.5l3.5-4h-7z',
+    12,
+  );
 
 const cellContent = (value: FTableCellValue): string | Node => {
   if (value instanceof Node) return value;

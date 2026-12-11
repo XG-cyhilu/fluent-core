@@ -1,6 +1,7 @@
 // 面板：dialog / drawer / sheet。开合由 open 控制，点关闭/遮罩只抛 dismiss，
 // 真正关不关由使用方决定——这样才守得住「受控」。
 
+import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 
 export type FPanelVariant = 'dialog' | 'drawer' | 'sheet';
@@ -27,18 +28,8 @@ export interface FPanelHandle {
   ): void;
 }
 
-function dismissIcon(): SVGSVGElement {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 16 16');
-  svg.setAttribute('width', '16');
-  svg.setAttribute('height', '16');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M3.1 3.1a1 1 0 0 1 1.4 0L8 6.6l3.5-3.5a1 1 0 0 1 1.4 1.4L9.4 8l3.5 3.5a1 1 0 1 1-1.4 1.4L8 9.4l-3.5 3.5a1 1 0 1 1-1.4-1.4L6.6 8L3.1 4.5a1 1 0 0 1 0-1.4z');
-  svg.append(path);
-  return svg;
-}
+const dismissIcon = (): SVGSVGElement =>
+  icon('M3.1 3.1a1 1 0 0 1 1.4 0L8 6.6l3.5-3.5a1 1 0 0 1 1.4 1.4L9.4 8l3.5 3.5a1 1 0 1 1-1.4 1.4L8 9.4l-3.5 3.5a1 1 0 1 1-1.4-1.4L6.6 8L3.1 4.5a1 1 0 0 1 0-1.4z');
 
 let panelSeq = 0;
 

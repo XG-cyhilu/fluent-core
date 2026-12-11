@@ -1,5 +1,7 @@
 // 标签。可关、可选中；选中态只抛 change，真实过滤条件在外面。
 
+import { icon } from '../../core/icon';
+
 export type FTagAppearance = 'secondary' | 'primary' | 'outline';
 
 export interface FTagOptions {
@@ -21,21 +23,12 @@ export interface FTagHandle {
   ): void;
 }
 
-const closeGlyph = (): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '10');
-  svg.setAttribute('height', '10');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute(
-    'd',
+const closeGlyph = (): SVGSVGElement =>
+  icon(
     'M2.4 2.4a.9.9 0 0 1 1.3 0L6 4.7l2.3-2.3a.9.9 0 1 1 1.3 1.3L7.3 6l2.3 2.3a.9.9 0 1 1-1.3 1.3L6 7.3l-2.3 2.3a.9.9 0 1 1-1.3-1.3L4.7 6 2.4 3.7a.9.9 0 0 1 0-1.3z',
+    10,
+    12,
   );
-  svg.append(path);
-  return svg;
-};
 
 export function FTag(initial: FTagOptions): FTagHandle {
   const element = document.createElement('span');

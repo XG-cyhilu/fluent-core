@@ -1,5 +1,6 @@
 // 面包屑。href 给了就是链接，没给就是按钮，current 那个不响应点击。
 
+import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 
 export interface FBreadcrumbItem {
@@ -25,18 +26,7 @@ export interface FBreadcrumbHandle {
   ): void;
 }
 
-const chevron = (): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 8 8');
-  svg.setAttribute('width', '8');
-  svg.setAttribute('height', '8');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M2 1l3 3-3 3z');
-  svg.append(path);
-  return svg;
-};
+const chevron = (): SVGSVGElement => icon('M2 1l3 3-3 3z', 8);
 
 export function FBreadcrumb(initial: FBreadcrumbOptions): FBreadcrumbHandle {
   const element = document.createElement('nav');

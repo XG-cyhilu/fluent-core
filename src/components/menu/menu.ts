@@ -1,6 +1,7 @@
 // 菜单 + 右键菜单。选中/勾选只抛事件，真实动作在外面接。
 // 右键菜单自己管定位（纯 UI 状态），不做子菜单、不做动画排队。
 
+import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 import { createTypeahead } from '../../core/typeahead';
 
@@ -40,18 +41,11 @@ export interface FMenuHandle {
   focus(): void;
 }
 
-const checkGlyph = (): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M10.3 3.3a.9.9 0 0 0-1.3 0L5.3 7.1 3 4.7a.9.9 0 1 0-1.3 1.3l3 3a.9.9 0 0 0 1.3 0l4.4-4.4a.9.9 0 0 0 0-1.3z');
-  svg.append(path);
-  return svg;
-};
+const checkGlyph = (): SVGSVGElement =>
+  icon(
+    'M10.3 3.3a.9.9 0 0 0-1.3 0L5.3 7.1 3 4.7a.9.9 0 1 0-1.3 1.3l3 3a.9.9 0 0 0 1.3 0l4.4-4.4a.9.9 0 0 0 0-1.3z',
+    12,
+  );
 
 /** 把一组 items 渲染进现有容器，菜单和右键菜单共用这套 DOM 结构。 */
 function renderItems(

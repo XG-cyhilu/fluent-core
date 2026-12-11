@@ -1,5 +1,6 @@
 // 消息条。静态一条，出现/消失由外面管；主动关只抛 dismiss。
 
+import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 
 export type FMessageBarIntent = 'info' | 'success' | 'warning' | 'error';
@@ -24,21 +25,11 @@ export interface FMessageBarHandle {
   ): void;
 }
 
-const dismissGlyph = (): SVGSVGElement => {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 12 12');
-  svg.setAttribute('width', '12');
-  svg.setAttribute('height', '12');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute(
-    'd',
+const dismissGlyph = (): SVGSVGElement =>
+  icon(
     'M2.4 2.4a.9.9 0 0 1 1.3 0L6 4.7l2.3-2.3a.9.9 0 1 1 1.3 1.3L7.3 6l2.3 2.3a.9.9 0 1 1-1.3 1.3L6 7.3l-2.3 2.3a.9.9 0 1 1-1.3-1.3L4.7 6 2.4 3.7a.9.9 0 0 1 0-1.3z',
+    12,
   );
-  svg.append(path);
-  return svg;
-};
 
 export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle {
   const element = document.createElement('div');

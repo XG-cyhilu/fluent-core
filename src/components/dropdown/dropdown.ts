@@ -2,6 +2,7 @@
 // 事件：change { value }、open-change { open }。
 // 键盘：ArrowDown 打开，Up/Down/Home/End 移动，Enter/Space 选中，Esc 关闭回 trigger。
 
+import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 import { createTypeahead } from '../../core/typeahead';
 
@@ -34,31 +35,11 @@ export interface FDropdownHandle {
 
 let dropdownSeq = 0;
 
-function chevronIcon(): SVGSVGElement {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 16 16');
-  svg.setAttribute('width', '16');
-  svg.setAttribute('height', '16');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M3.3 5.7a1 1 0 0 1 1.4 0L8 8.9l3.3-3.2a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z');
-  svg.append(path);
-  return svg;
-}
+const chevronIcon = () =>
+  icon('M3.3 5.7a1 1 0 0 1 1.4 0L8 8.9l3.3-3.2a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z');
 
-function checkIcon(): SVGSVGElement {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 16 16');
-  svg.setAttribute('width', '16');
-  svg.setAttribute('height', '16');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('fill', 'currentColor');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M13.4 4.3a1 1 0 0 1 .3 1.4l-6 7a1 1 0 0 1-1.5 0l-3-3.4a1 1 0 0 1 1.5-1.4l2.2 2.6l5.3-6.2a1 1 0 0 1 1.4-.1z');
-  svg.append(path);
-  return svg;
-}
+const checkIcon = () =>
+  icon('M13.4 4.3a1 1 0 0 1 .3 1.4l-6 7a1 1 0 0 1-1.5 0l-3-3.4a1 1 0 0 1 1.5-1.4l2.2 2.6l5.3-6.2a1 1 0 0 1 1.4-.1z');
 
 export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   const seq = ++dropdownSeq;
