@@ -1,5 +1,6 @@
 // 加载圈。
 
+import { h } from '../../core/dom';
 import { fLabel } from '../../core/labels';
 
 export type FluentSize = 'small' | 'medium' | 'large';
@@ -16,21 +17,17 @@ export interface FSpinnerHandle {
 }
 
 export function FSpinner(initial: FSpinnerOptions = {}): FSpinnerHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-spinner';
+  const element = h('div', 'fc-spinner');
   element.setAttribute('role', 'progressbar');
 
-  const ring = document.createElement('span');
-  ring.className = 'fc-spinner__ring';
+  const ring = h('span', 'fc-spinner__ring');
   ring.setAttribute('aria-hidden', 'true');
 
   // 官方 Spinner 的尾巴：两层 135deg 弧 + 105deg 遮罩，转起来时弧长会伸缩
-  const tail = document.createElement('span');
-  tail.className = 'fc-spinner__tail';
+  const tail = h('span', 'fc-spinner__tail');
   ring.append(tail);
 
-  const label = document.createElement('span');
-  label.className = 'fc-spinner__label';
+  const label = h('span', 'fc-spinner__label');
 
   element.append(ring, label);
 

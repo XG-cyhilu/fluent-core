@@ -1,5 +1,6 @@
 // 面包屑。href 给了就是链接，没给就是按钮，current 那个不响应点击。
 
+import { h } from '../../core/dom';
 import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 
@@ -29,8 +30,7 @@ export interface FBreadcrumbHandle {
 const chevron = (): SVGSVGElement => icon('M2 1l3 3-3 3z', 8);
 
 export function FBreadcrumb(initial: FBreadcrumbOptions): FBreadcrumbHandle {
-  const element = document.createElement('nav');
-  element.className = 'fc-breadcrumb';
+  const element = h('nav', 'fc-breadcrumb');
 
   let state: FBreadcrumbOptions = { ...initial };
 
@@ -65,20 +65,17 @@ export function FBreadcrumb(initial: FBreadcrumbOptions): FBreadcrumbHandle {
       }
 
       if (item.icon) {
-        const icon = document.createElement('span');
-        icon.className = 'fc-breadcrumb__icon';
+        const icon = h('span', 'fc-breadcrumb__icon');
         icon.append(item.icon);
         node.append(icon);
       }
 
-      const label = document.createElement('span');
-      label.className = 'fc-breadcrumb__label';
+      const label = h('span', 'fc-breadcrumb__label');
       label.textContent = item.label;
       node.append(label);
 
       if (index > 0) {
-        const divider = document.createElement('span');
-        divider.className = 'fc-breadcrumb__divider';
+        const divider = h('span', 'fc-breadcrumb__divider');
         divider.setAttribute('aria-hidden', 'true');
         divider.append(chevron());
         element.append(divider);

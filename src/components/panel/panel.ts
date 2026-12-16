@@ -1,6 +1,7 @@
 // 面板：dialog / drawer / sheet。开合由 open 控制，点关闭/遮罩只抛 dismiss，
 // 真正关不关由使用方决定——这样才守得住「受控」。
 
+import { h } from '../../core/dom';
 import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 
@@ -35,28 +36,23 @@ let panelSeq = 0;
 
 export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
   const seq = ++panelSeq;
-  const element = document.createElement('div');
-  element.className = 'fc-panel';
+  const element = h('div', 'fc-panel');
   element.dataset.open = initial.open ? 'true' : 'false';
   element.dataset.variant = initial.variant ?? 'dialog';
   element.dataset.side = initial.side ?? 'end';
 
-  const backdrop = document.createElement('div');
-  backdrop.className = 'fc-panel__backdrop';
+  const backdrop = h('div', 'fc-panel__backdrop');
   backdrop.setAttribute('role', 'presentation');
   backdrop.setAttribute('aria-hidden', 'true');
 
-  const surface = document.createElement('div');
-  surface.className = 'fc-panel__surface';
+  const surface = h('div', 'fc-panel__surface');
   surface.setAttribute('role', 'dialog');
   surface.setAttribute('aria-modal', 'true');
   surface.id = `fc-panel-${seq}`;
   surface.tabIndex = -1;
 
-  const header = document.createElement('div');
-  header.className = 'fc-panel__header';
-  const titleEl = document.createElement('div');
-  titleEl.className = 'fc-panel__title';
+  const header = h('div', 'fc-panel__header');
+  const titleEl = h('div', 'fc-panel__title');
   titleEl.id = `fc-panel-${seq}-title`;
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
@@ -64,17 +60,14 @@ export function FPanel(initial: FPanelOptions = {}): FPanelHandle {
   closeBtn.dataset.appearance = 'subtle';
   closeBtn.dataset.size = 'medium';
   closeBtn.setAttribute('aria-label', fLabel('close'));
-  const glyph = document.createElement('span');
-  glyph.className = 'fc-icon-btn__glyph';
+  const glyph = h('span', 'fc-icon-btn__glyph');
   glyph.append(dismissIcon());
   closeBtn.append(glyph);
   header.append(titleEl, closeBtn);
 
-  const body = document.createElement('div');
-  body.className = 'fc-panel__body';
+  const body = h('div', 'fc-panel__body');
 
-  const footer = document.createElement('div');
-  footer.className = 'fc-panel__footer';
+  const footer = h('div', 'fc-panel__footer');
 
   surface.append(header, body, footer);
   element.append(backdrop, surface);

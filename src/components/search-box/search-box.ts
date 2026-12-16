@@ -1,7 +1,8 @@
 // 搜索框。回车抛 search，点清空抛 clear；输入过程走原生 input，不节流不防抖。
 // 比 text-field 的 search 变体多两件事：清空按钮、显式的 search 事件。
 
-import { icon } from '../../core/icon';
+import { h } from '../../core/dom';
+import { glyph, icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 
 export type FluentSize = 'small' | 'medium' | 'large';
@@ -30,18 +31,12 @@ export interface FSearchBoxHandle {
 const searchGlyph = (): SVGSVGElement =>
   icon('M7 1.5a5.5 5.5 0 0 1 4.4 8.8l3 3a1 1 0 1 1-1.5 1.4l-3-3A5.5 5.5 0 1 1 7 1.5zm0 2a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z');
 
-const clearGlyph = (): SVGSVGElement =>
-  icon(
-    'M2.4 2.4a.9.9 0 0 1 1.3 0L6 4.7l2.3-2.3a.9.9 0 1 1 1.3 1.3L7.3 6l2.3 2.3a.9.9 0 1 1-1.3 1.3L6 7.3l-2.3 2.3a.9.9 0 1 1-1.3-1.3L4.7 6 2.4 3.7a.9.9 0 0 1 0-1.3z',
-    12,
-  );
+const clearGlyph = (): SVGSVGElement => icon(glyph.close, 12);
 
 export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-search-box';
+  const element = h('div', 'fc-search-box');
 
-  const icon = document.createElement('span');
-  icon.className = 'fc-search-box__icon';
+  const icon = h('span', 'fc-search-box__icon');
   icon.append(searchGlyph());
 
   const control = document.createElement('input');

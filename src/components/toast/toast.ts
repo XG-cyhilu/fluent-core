@@ -1,5 +1,6 @@
 // 提示条。只管长相，生命周期（几秒消失、堆在哪个角落）交给外面。
 
+import { h } from '../../core/dom';
 import { fLabel } from '../../core/labels';
 
 export type FToastIntent = 'info' | 'success' | 'warning' | 'error';
@@ -19,23 +20,17 @@ export interface FToastHandle {
 }
 
 export function FToast(initial: FToastOptions): FToastHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-toast';
+  const element = h('div', 'fc-toast');
   element.setAttribute('role', 'status');
 
-  const iconSlot = document.createElement('span');
-  iconSlot.className = 'fc-toast__icon';
+  const iconSlot = h('span', 'fc-toast__icon');
 
-  const body = document.createElement('div');
-  body.className = 'fc-toast__body';
-  const titleEl = document.createElement('div');
-  titleEl.className = 'fc-toast__title';
-  const textEl = document.createElement('div');
-  textEl.className = 'fc-toast__text';
+  const body = h('div', 'fc-toast__body');
+  const titleEl = h('div', 'fc-toast__title');
+  const textEl = h('div', 'fc-toast__text');
   body.append(titleEl, textEl);
 
-  const actionSlot = document.createElement('div');
-  actionSlot.className = 'fc-toast__action';
+  const actionSlot = h('div', 'fc-toast__action');
   actionSlot.setAttribute('role', 'group');
   actionSlot.setAttribute('aria-label', fLabel('actions'));
 

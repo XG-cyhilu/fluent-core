@@ -1,6 +1,7 @@
 // 轮播。一次一页，index 受控，上一页/下一页/圆点都只抛 change。
 
-import { icon } from '../../core/icon';
+import { h } from '../../core/dom';
+import { glyph, icon } from '../../core/icon';
 
 export interface FCarouselOptions {
   items: Node[];
@@ -21,17 +22,14 @@ export interface FCarouselHandle {
 }
 
 const arrow = (direction: 'prev' | 'next'): SVGSVGElement =>
-  icon(direction === 'prev' ? 'M8 1l-5 5 5 5z' : 'M4 1l5 5-5 5z', 12);
+  icon(direction === 'prev' ? glyph.prev : glyph.next, 12);
 
 export function FCarousel(initial: FCarouselOptions): FCarouselHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-carousel';
+  const element = h('div', 'fc-carousel');
   element.setAttribute('role', 'region');
 
-  const viewport = document.createElement('div');
-  viewport.className = 'fc-carousel__viewport';
-  const track = document.createElement('div');
-  track.className = 'fc-carousel__track';
+  const viewport = h('div', 'fc-carousel__viewport');
+  const track = h('div', 'fc-carousel__track');
   viewport.append(track);
 
   const prevBtn = document.createElement('button');
@@ -48,8 +46,7 @@ export function FCarousel(initial: FCarouselOptions): FCarouselHandle {
   nextBtn.setAttribute('aria-label', '下一页');
   nextBtn.append(arrow('next'));
 
-  const dots = document.createElement('div');
-  dots.className = 'fc-carousel__dots';
+  const dots = h('div', 'fc-carousel__dots');
 
   element.append(viewport, dots, prevBtn, nextBtn);
 
@@ -95,8 +92,7 @@ export function FCarousel(initial: FCarouselOptions): FCarouselHandle {
   const render = () => {
     track.replaceChildren();
     for (const item of state.items) {
-      const slide = document.createElement('div');
-      slide.className = 'fc-carousel__slide';
+      const slide = h('div', 'fc-carousel__slide');
       slide.append(item);
       track.append(slide);
     }

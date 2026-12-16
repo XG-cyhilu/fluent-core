@@ -1,6 +1,7 @@
 // 表格。真实 <table>，排序只抛 sort-change，排好的数据由外面喂回来。
 // 故意不做：虚拟滚动、分页、多选、列宽拖拽。要用就自己叠。
 
+import { h } from '../../core/dom';
 import { icon } from '../../core/icon';
 
 export type FTableCellValue = string | number | Node | null | undefined;
@@ -65,11 +66,9 @@ const cellContent = (value: FTableCellValue): string | Node => {
 };
 
 export function FTable(initial: FTableOptions): FTableHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-table-wrap';
+  const element = h('div', 'fc-table-wrap');
 
-  const table = document.createElement('table');
-  table.className = 'fc-table';
+  const table = h('table', 'fc-table');
   table.setAttribute('role', 'table');
 
   const thead = document.createElement('thead');
@@ -101,12 +100,10 @@ export function FTable(initial: FTableOptions): FTableHandle {
         button.className = 'fc-table__sort';
         button.dataset.key = column.key;
 
-        const label = document.createElement('span');
-        label.className = 'fc-table__sort-label';
+        const label = h('span', 'fc-table__sort-label');
         label.textContent = column.label;
 
-        const iconWrap = document.createElement('span');
-        iconWrap.className = 'fc-table__sort-icon';
+        const iconWrap = h('span', 'fc-table__sort-icon');
         iconWrap.dataset.active = active ? 'true' : 'false';
         iconWrap.append(sortIcon(active));
 
@@ -141,8 +138,7 @@ export function FTable(initial: FTableOptions): FTableHandle {
         const content = cellContent(value);
         if (typeof content === 'string') td.textContent = content;
         else {
-          const wrap = document.createElement('span');
-          wrap.className = 'fc-table__cell-node';
+          const wrap = h('span', 'fc-table__cell-node');
           wrap.append(content);
           td.append(wrap);
         }

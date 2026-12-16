@@ -1,5 +1,7 @@
 // 分隔线。
 
+import { h } from '../../core/dom';
+
 export interface FDividerOptions {
   orientation?: 'horizontal' | 'vertical';
   /** 视觉轻重：default 走 stroke2，large 走 stroke1 */
@@ -13,8 +15,7 @@ export interface FDividerHandle {
 }
 
 export function FDivider(initial: FDividerOptions = {}): FDividerHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-divider';
+  const element = h('div', 'fc-divider');
   element.setAttribute('role', 'separator');
 
   let state: Required<FDividerOptions> = {

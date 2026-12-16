@@ -1,6 +1,8 @@
 // 单选组。原生 radio 保留（方向键、读屏都靠它），选中值由 value 决定。
 // 不自己发请求、不存业务状态：点了就抛 change，外面按 value 回灌。
 
+import { h } from '../../core/dom';
+
 export interface FRadioOption {
   value: string;
   label: string;
@@ -30,8 +32,7 @@ export interface FRadioGroupHandle {
 let radioSeq = 0;
 
 export function FRadioGroup(initial: FRadioGroupOptions): FRadioGroupHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-radio-group';
+  const element = h('div', 'fc-radio-group');
   element.setAttribute('role', 'radiogroup');
 
   const groupName = initial.name ?? `fc-radio-group-${++radioSeq}`;
@@ -46,8 +47,7 @@ export function FRadioGroup(initial: FRadioGroupOptions): FRadioGroupHandle {
     element.replaceChildren();
 
     for (const option of state.options) {
-      const label = document.createElement('label');
-      label.className = 'fc-radio';
+      const label = h('label', 'fc-radio');
       label.dataset.checked = option.value === state.value ? 'true' : 'false';
       const disabled = state.disabled || option.disabled;
       label.dataset.disabled = disabled ? 'true' : 'false';
@@ -60,12 +60,10 @@ export function FRadioGroup(initial: FRadioGroupOptions): FRadioGroupHandle {
       input.checked = option.value === state.value;
       input.disabled = !!disabled;
 
-      const dot = document.createElement('span');
-      dot.className = 'fc-radio__dot';
+      const dot = h('span', 'fc-radio__dot');
       dot.setAttribute('aria-hidden', 'true');
 
-      const text = document.createElement('span');
-      text.className = 'fc-radio__label';
+      const text = h('span', 'fc-radio__label');
       text.textContent = option.label;
 
       label.append(input, dot, text);

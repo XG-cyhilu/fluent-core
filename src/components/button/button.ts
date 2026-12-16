@@ -1,5 +1,7 @@
 // 按钮。工厂返回 element + update，自身不存业务状态。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 export type FButtonAppearance = 'primary' | 'secondary' | 'subtle' | 'outline' | 'transparent' | 'toggle';
 
@@ -44,12 +46,9 @@ export function FButton(initial: FButtonOptions = {}): FButtonHandle {
   element.type = initial.type ?? 'button';
   element.className = 'fc-btn fc-control';
 
-  const iconSlot = document.createElement('span');
-  iconSlot.className = 'fc-btn__icon';
-  const labelEl = document.createElement('span');
-  labelEl.className = 'fc-btn__label';
-  const iconAfterSlot = document.createElement('span');
-  iconAfterSlot.className = 'fc-btn__icon';
+  const iconSlot = h('span', 'fc-btn__icon');
+  const labelEl = h('span', 'fc-btn__label');
+  const iconAfterSlot = h('span', 'fc-btn__icon');
   element.append(iconSlot, labelEl, iconAfterSlot);
 
   let state: Required<Pick<FButtonOptions, 'appearance' | 'size' | 'disabled' | 'block' | 'selected'>> &

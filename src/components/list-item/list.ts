@@ -1,6 +1,8 @@
 // 列表 + 列表项。容器不含逻辑，条目只管自己的外观与选中态。
 // 虚拟滚动、拖拽、多选一律不在这里做。
 
+import { h } from '../../core/dom';
+
 export interface FListItemOptions {
   primary: string;
   secondary?: string;
@@ -37,8 +39,7 @@ export interface FListHandle {
 }
 
 export function FList(initial: FListOptions = {}): FListHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-list';
+  const element = h('div', 'fc-list');
   element.setAttribute('role', 'list');
 
   let state: Required<Pick<FListOptions, 'size' | 'gap' | 'role'>> & FListOptions = {
@@ -63,23 +64,17 @@ export function FList(initial: FListOptions = {}): FListHandle {
 }
 
 export function FListItem(initial: FListItemOptions): FListItemHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-list-item';
+  const element = h('div', 'fc-list-item');
   element.tabIndex = -1;
 
-  const iconSlot = document.createElement('span');
-  iconSlot.className = 'fc-list-item__icon';
+  const iconSlot = h('span', 'fc-list-item__icon');
 
-  const text = document.createElement('span');
-  text.className = 'fc-list-item__text';
-  const primary = document.createElement('span');
-  primary.className = 'fc-list-item__primary';
-  const secondary = document.createElement('span');
-  secondary.className = 'fc-list-item__secondary';
+  const text = h('span', 'fc-list-item__text');
+  const primary = h('span', 'fc-list-item__primary');
+  const secondary = h('span', 'fc-list-item__secondary');
   text.append(primary, secondary);
 
-  const endSlot = document.createElement('span');
-  endSlot.className = 'fc-list-item__end';
+  const endSlot = h('span', 'fc-list-item__end');
 
   element.append(iconSlot, text, endSlot);
 

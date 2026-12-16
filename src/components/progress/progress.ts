@@ -1,5 +1,7 @@
 // 进度条。值只有 value/max，百分比和 aria 都在内部算完。
 
+import { h } from '../../core/dom';
+
 export interface FProgressOptions {
   /** 0 ~ max */
   value?: number;
@@ -18,20 +20,16 @@ export interface FProgressHandle {
 }
 
 export function FProgress(initial: FProgressOptions = {}): FProgressHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-progress';
+  const element = h('div', 'fc-progress');
   element.setAttribute('role', 'progressbar');
 
-  const track = document.createElement('div');
-  track.className = 'fc-progress__track';
+  const track = h('div', 'fc-progress__track');
   track.setAttribute('role', 'presentation');
   track.setAttribute('aria-hidden', 'true');
-  const fill = document.createElement('div');
-  fill.className = 'fc-progress__fill';
+  const fill = h('div', 'fc-progress__fill');
   track.append(fill);
 
-  const text = document.createElement('span');
-  text.className = 'fc-progress__text';
+  const text = h('span', 'fc-progress__text');
 
   element.append(track, text);
 

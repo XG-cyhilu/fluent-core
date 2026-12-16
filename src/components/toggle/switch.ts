@@ -1,6 +1,8 @@
 // 开关（toggle）。受控：点击只抛 change，值靠 update({ checked }) 灌进来。
 // 受控件就算父组件暂时没接也会亮，视觉状态永远等于 checked。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FSwitchOptions {
@@ -36,14 +38,11 @@ export function FSwitch(initial: FSwitchOptions = {}): FSwitchHandle {
   element.className = 'fc-switch';
   element.setAttribute('role', 'switch');
 
-  const track = document.createElement('span');
-  track.className = 'fc-switch__track';
-  const thumb = document.createElement('span');
-  thumb.className = 'fc-switch__thumb';
+  const track = h('span', 'fc-switch__track');
+  const thumb = h('span', 'fc-switch__thumb');
   track.append(thumb);
 
-  const labelEl = document.createElement('span');
-  labelEl.className = 'fc-switch__label';
+  const labelEl = h('span', 'fc-switch__label');
 
   element.append(track, labelEl);
 

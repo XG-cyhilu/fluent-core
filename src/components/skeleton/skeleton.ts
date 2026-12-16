@@ -1,5 +1,7 @@
 // 骨架屏。variant=text 时按 lines 出多行，最后一行自动短一截；circle / rect 单块。
 
+import { h } from '../../core/dom';
+
 export type FSkeletonVariant = 'text' | 'rect' | 'circle';
 
 export interface FSkeletonOptions {
@@ -23,8 +25,7 @@ const toLength = (value: number | string | undefined): string | null => {
 };
 
 export function FSkeleton(initial: FSkeletonOptions = {}): FSkeletonHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-skeleton';
+  const element = h('div', 'fc-skeleton');
   element.setAttribute('aria-hidden', 'true');
 
   let state: Required<Pick<FSkeletonOptions, 'variant' | 'lines' | 'animated'>> & FSkeletonOptions = {
@@ -43,8 +44,7 @@ export function FSkeleton(initial: FSkeletonOptions = {}): FSkeletonHandle {
 
     const count = state.variant === 'text' ? Math.max(1, state.lines) : 1;
     for (let i = 0; i < count; i += 1) {
-      const bar = document.createElement('div');
-      bar.className = 'fc-skeleton__bar';
+      const bar = h('div', 'fc-skeleton__bar');
 
       if (state.variant === 'circle') {
         const size = toLength(state.width) ?? toLength(state.height) ?? '40px';

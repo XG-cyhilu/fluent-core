@@ -1,6 +1,8 @@
 // 取色器：色块 + hex，点开系统取色框，change 里给值。
 // 色板：一排圆点，选中哪个只往外说，不自己记。
 
+import { h } from '../../core/dom';
+
 export interface FColorPickerOptions {
   value?: string;
   disabled?: boolean;
@@ -20,19 +22,16 @@ export interface FColorPickerHandle {
 }
 
 export function FColorPicker(initial: FColorPickerOptions = {}): FColorPickerHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-color-picker';
+  const element = h('div', 'fc-color-picker');
 
-  const swatch = document.createElement('span');
-  swatch.className = 'fc-color-picker__swatch';
+  const swatch = h('span', 'fc-color-picker__swatch');
 
   const control = document.createElement('input');
   control.type = 'color';
   control.className = 'fc-color-picker__native';
   swatch.append(control);
 
-  const hex = document.createElement('span');
-  hex.className = 'fc-color-picker__hex';
+  const hex = h('span', 'fc-color-picker__hex');
 
   element.append(swatch, hex);
 
@@ -93,8 +92,7 @@ export interface FSwatchPickerHandle {
 }
 
 export function FSwatchPicker(initial: FSwatchPickerOptions): FSwatchPickerHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-swatch-picker';
+  const element = h('div', 'fc-swatch-picker');
 
   let state: FSwatchPickerOptions &
     Required<Pick<FSwatchPickerOptions, 'colors' | 'size' | 'shape' | 'spacing' | 'disabled'>> = {

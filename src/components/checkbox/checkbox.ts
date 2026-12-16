@@ -1,6 +1,8 @@
 // 复选框。原生 input 藏在里面（键盘、读屏都正常），视觉是自绘盒子。
 // 受控：勾/不勾由 checked 决定，点击只抛 change。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FCheckboxOptions {
@@ -27,19 +29,16 @@ export interface FCheckboxHandle {
 }
 
 export function FCheckbox(initial: FCheckboxOptions = {}): FCheckboxHandle {
-  const element = document.createElement('label');
-  element.className = 'fc-checkbox';
+  const element = h('label', 'fc-checkbox');
 
   const input = document.createElement('input');
   input.type = 'checkbox';
   input.className = 'fc-checkbox__input';
 
-  const box = document.createElement('span');
-  box.className = 'fc-checkbox__box';
+  const box = h('span', 'fc-checkbox__box');
   box.setAttribute('aria-hidden', 'true');
 
-  const labelEl = document.createElement('span');
-  labelEl.className = 'fc-checkbox__label';
+  const labelEl = h('span', 'fc-checkbox__label');
 
   element.append(input, box, labelEl);
 

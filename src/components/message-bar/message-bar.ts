@@ -1,6 +1,7 @@
 // 消息条。静态一条，出现/消失由外面管；主动关只抛 dismiss。
 
-import { icon } from '../../core/icon';
+import { h } from '../../core/dom';
+import { glyph, icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 
 export type FMessageBarIntent = 'info' | 'success' | 'warning' | 'error';
@@ -25,30 +26,20 @@ export interface FMessageBarHandle {
   ): void;
 }
 
-const dismissGlyph = (): SVGSVGElement =>
-  icon(
-    'M2.4 2.4a.9.9 0 0 1 1.3 0L6 4.7l2.3-2.3a.9.9 0 1 1 1.3 1.3L7.3 6l2.3 2.3a.9.9 0 1 1-1.3 1.3L6 7.3l-2.3 2.3a.9.9 0 1 1-1.3-1.3L4.7 6 2.4 3.7a.9.9 0 0 1 0-1.3z',
-    12,
-  );
+const dismissGlyph = (): SVGSVGElement => icon(glyph.close, 12);
 
 export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-message-bar';
+  const element = h('div', 'fc-message-bar');
   element.setAttribute('role', 'status');
 
-  const iconSlot = document.createElement('span');
-  iconSlot.className = 'fc-message-bar__icon';
+  const iconSlot = h('span', 'fc-message-bar__icon');
 
-  const content = document.createElement('div');
-  content.className = 'fc-message-bar__content';
-  const titleEl = document.createElement('div');
-  titleEl.className = 'fc-message-bar__title';
-  const bodyEl = document.createElement('div');
-  bodyEl.className = 'fc-message-bar__body';
+  const content = h('div', 'fc-message-bar__content');
+  const titleEl = h('div', 'fc-message-bar__title');
+  const bodyEl = h('div', 'fc-message-bar__body');
   content.append(titleEl, bodyEl);
 
-  const actions = document.createElement('div');
-  actions.className = 'fc-message-bar__actions';
+  const actions = h('div', 'fc-message-bar__actions');
   actions.setAttribute('role', 'group');
   actions.setAttribute('aria-label', fLabel('actions'));
 

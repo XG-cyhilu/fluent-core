@@ -1,6 +1,8 @@
 // 菜单 + 右键菜单。选中/勾选只抛事件，真实动作在外面接。
 // 右键菜单自己管定位（纯 UI 状态），不做子菜单、不做动画排队。
 
+import { h } from '../../core/dom';
+import { createDismiss } from '../../core/dismiss';
 import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 import { createTypeahead } from '../../core/typeahead';
@@ -60,23 +62,20 @@ function renderItems(
     const kind = item.kind ?? 'item';
 
     if (kind === 'divider') {
-      const line = document.createElement('div');
-      line.className = 'fc-menu__divider';
+      const line = h('div', 'fc-menu__divider');
       line.setAttribute('role', 'separator');
       group.append(line);
       continue;
     }
 
     if (kind === 'header') {
-      const groupEl = document.createElement('div');
-      groupEl.className = 'fc-menu__group';
+      const groupEl = h('div', 'fc-menu__group');
       groupEl.setAttribute('role', 'group');
       groupEl.setAttribute('aria-label', item.label);
       container.append(groupEl);
       group = groupEl;
 
-      const header = document.createElement('div');
-      header.className = 'fc-menu__header';
+      const header = h('div', 'fc-menu__header');
       header.setAttribute('role', 'presentation');
       header.setAttribute('aria-hidden', 'true');
       header.textContent = item.label;
@@ -93,25 +92,21 @@ function renderItems(
     button.disabled = !!item.disabled;
     button.dataset.id = item.id;
 
-    const icon = document.createElement('span');
-    icon.className = 'fc-menu__icon';
-    if (item.icon) icon.append(item.icon);
+    const iconWrap = h('span', 'fc-menu__icon');
+    if (item.icon) iconWrap.append(item.icon);
 
-    const label = document.createElement('span');
-    label.className = 'fc-menu__label';
+    const label = h('span', 'fc-menu__label');
     label.textContent = item.label;
 
-    const shortcut = document.createElement('span');
-    shortcut.className = 'fc-menu__shortcut';
+    const shortcut = h('span', 'fc-menu__shortcut');
     shortcut.textContent = item.shortcut ?? '';
     shortcut.hidden = !item.shortcut;
 
-    const check = document.createElement('span');
-    check.className = 'fc-menu__check';
+    const check = h('span', 'fc-menu__check');
     check.dataset.checked = item.checked ? 'true' : 'false';
     check.append(checkGlyph());
 
-    button.append(icon, label, shortcut, check);
+    button.append(iconWrap, label, shortcut, check);
     button.addEventListener('click', () => {
       if (item.disabled) return;
       onSelect(item);
@@ -162,8 +157,7 @@ function createMenuTypeahead(container: HTMLElement) {
 }
 
 export function FMenu(initial: FMenuOptions): FMenuHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-menu';
+  const element = h('div', 'fc-menu');
   element.setAttribute('role', 'menu');
 
   let state: FMenuOptions & Required<Pick<FMenuOptions, 'size' | 'toggleChecked'>> = {
@@ -233,14 +227,12 @@ export interface FContextMenuHandle {
 }
 
 export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
-  const element = document.createElement('span');
-  element.className = 'fc-context-menu__host';
+  const element = h('span', 'fc-context-menu__host');
 
   const host = document.createElement('span');
   element.append(host);
 
-  const menu = document.createElement('div');
-  menu.className = 'fc-menu fc-context-menu';
+  const menu = h('div', 'fc-menu fc-context-menu');
   menu.setAttribute('role', 'menu');
   menu.hidden = true;
   document.body.append(menu);
@@ -256,20 +248,16 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
     if (menu.hidden) return;
     const hadFocus = menu.contains(document.activeElement);
     menu.hidden = true;
-    document.removeEventListener('pointerdown', onOutside, true);
-    document.removeEventListener('keydown', onKey, true);
-    window.removeEventListener('scroll', close, true);
-    window.removeEventListener('resize', close);
+    dismiss.stop();
     if (hadFocus && restoreTarget) restoreTarget.focus();
   };
 
-  function onOutside(event: PointerEvent) {
-    if (!menu.contains(event.target as Node)) close();
-  }
-
-  function onKey(event: KeyboardEvent) {
-    if (event.key === 'Escape') close();
-  }
+  const dismiss = createDismiss({
+    element: menu,
+    onOutside: close,
+    onEscape: close,
+    onViewportChange: close,
+  });
 
   const render = () => {
     menu.dataset.size = state.size;
@@ -301,11 +289,7 @@ export function FContextMenu(initial: FContextMenuOptions): FContextMenuHandle {
     }
 
     menu.querySelector<HTMLButtonElement>('.fc-menu__item:not(:disabled)')?.focus();
-
-    document.addEventListener('pointerdown', onOutside, true);
-    document.addEventListener('keydown', onKey, true);
-    window.addEventListener('scroll', close, true);
-    window.addEventListener('resize', close);
+    dismiss.start();
   };
 
   const typeahead = createMenuTypeahead(menu);

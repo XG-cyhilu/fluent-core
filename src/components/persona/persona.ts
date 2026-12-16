@@ -2,6 +2,8 @@
 // 头像尺寸 20/28/32/36/40/56，状态徽标尺寸跟官方 PresenceBadge 对齐。
 // 官方 Persona 不自己管交互（外层套 click 即可），这里保留一个可选的 interactive 只管键盘与光标。
 
+import { h } from '../../core/dom';
+
 export type FPersonaSize = 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | 'huge';
 export type FPersonaPresence =
   | 'available'
@@ -131,25 +133,18 @@ const presenceGlyph = (presence: FPersonaPresence): SVGElement | null => {
 };
 
 export function FPersona(initial: FPersonaOptions): FPersonaHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-persona';
+  const element = h('div', 'fc-persona');
 
-  const avatarWrap = document.createElement('span');
-  avatarWrap.className = 'fc-persona__avatar';
-  const media = document.createElement('span');
-  media.className = 'fc-persona__media';
+  const avatarWrap = h('span', 'fc-persona__avatar');
+  const media = h('span', 'fc-persona__media');
 
-  const presenceBadge = document.createElement('span');
-  presenceBadge.className = 'fc-persona__presence';
-  const presenceGlyphWrap = document.createElement('span');
-  presenceGlyphWrap.className = 'fc-persona__presence-glyph';
+  const presenceBadge = h('span', 'fc-persona__presence');
+  const presenceGlyphWrap = h('span', 'fc-persona__presence-glyph');
 
-  const presenceOnlyBadge = document.createElement('span');
-  presenceOnlyBadge.className = 'fc-persona__presence fc-persona__presence-standalone';
+  const presenceOnlyBadge = h('span', 'fc-persona__presence fc-persona__presence-standalone');
   avatarWrap.append(presenceBadge);
 
-  const text = document.createElement('span');
-  text.className = 'fc-persona__text';
+  const text = h('span', 'fc-persona__text');
 
   const lines: Array<{ el: HTMLSpanElement; key: 'primaryText' | 'secondaryText' | 'tertiaryText' | 'quaternaryText' }> = [
     { el: document.createElement('span'), key: 'primaryText' },
@@ -231,8 +226,7 @@ export function FPersona(initial: FPersonaOptions): FPersonaHandle {
         avatarWrap.insertBefore(patch.avatar, presenceBadge);
         avatar = patch.avatar;
       } else {
-        const initials = document.createElement('span');
-        initials.className = 'fc-persona__initials';
+        const initials = h('span', 'fc-persona__initials');
         initials.textContent = initialsOf(state.name);
         avatarWrap.insertBefore(initials, presenceBadge);
         avatar = null;

@@ -1,6 +1,7 @@
 // 标签。可关、可选中；选中态只抛 change，真实过滤条件在外面。
 
-import { icon } from '../../core/icon';
+import { h } from '../../core/dom';
+import { glyph, icon } from '../../core/icon';
 
 export type FTagAppearance = 'secondary' | 'primary' | 'outline';
 
@@ -23,21 +24,13 @@ export interface FTagHandle {
   ): void;
 }
 
-const closeGlyph = (): SVGSVGElement =>
-  icon(
-    'M2.4 2.4a.9.9 0 0 1 1.3 0L6 4.7l2.3-2.3a.9.9 0 1 1 1.3 1.3L7.3 6l2.3 2.3a.9.9 0 1 1-1.3 1.3L6 7.3l-2.3 2.3a.9.9 0 1 1-1.3-1.3L4.7 6 2.4 3.7a.9.9 0 0 1 0-1.3z',
-    10,
-    12,
-  );
+const closeGlyph = (): SVGSVGElement => icon(glyph.close, 10, 12);
 
 export function FTag(initial: FTagOptions): FTagHandle {
-  const element = document.createElement('span');
-  element.className = 'fc-tag';
+  const element = h('span', 'fc-tag');
 
-  const iconSlot = document.createElement('span');
-  iconSlot.className = 'fc-tag__icon';
-  const label = document.createElement('span');
-  label.className = 'fc-tag__label';
+  const iconSlot = h('span', 'fc-tag__icon');
+  const label = h('span', 'fc-tag__label');
   const dismissBtn = document.createElement('button');
   dismissBtn.type = 'button';
   dismissBtn.className = 'fc-tag__dismiss';

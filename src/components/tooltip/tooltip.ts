@@ -1,5 +1,7 @@
 // 工具提示。包一层，不弹窗、不排队、不自己掐时间。
 
+import { h } from '../../core/dom';
+
 export interface FTooltipOptions {
   /** 提示文字 */
   text: string;
@@ -17,16 +19,13 @@ let tooltipSeq = 0;
 
 export function FTooltip(initial: FTooltipOptions): FTooltipHandle {
   const seq = ++tooltipSeq;
-  const element = document.createElement('span');
-  element.className = 'fc-tooltip';
+  const element = h('span', 'fc-tooltip');
 
-  const surface = document.createElement('span');
-  surface.className = 'fc-tooltip__surface';
+  const surface = h('span', 'fc-tooltip__surface');
   surface.id = `fc-tooltip-${seq}`;
   surface.setAttribute('role', 'tooltip');
 
-  const host = document.createElement('span');
-  host.className = 'fc-tooltip__host';
+  const host = h('span', 'fc-tooltip__host');
   host.setAttribute('role', 'none');
 
   element.append(surface, host);

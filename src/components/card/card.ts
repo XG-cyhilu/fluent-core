@@ -1,5 +1,7 @@
 // 卡片。容器，三种外观，三块插槽。内容是什么它不管。
 
+import { h } from '../../core/dom';
+
 export type FCardAppearance = 'outline' | 'filled' | 'subtle';
 
 export interface FCardOptions {
@@ -23,15 +25,11 @@ const fill = (slot: HTMLElement, value: Node | Node[] | null | undefined) => {
 };
 
 export function FCard(initial: FCardOptions = {}): FCardHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-card';
+  const element = h('div', 'fc-card');
 
-  const header = document.createElement('div');
-  header.className = 'fc-card__header';
-  const body = document.createElement('div');
-  body.className = 'fc-card__body';
-  const footer = document.createElement('div');
-  footer.className = 'fc-card__footer';
+  const header = h('div', 'fc-card__header');
+  const body = h('div', 'fc-card__body');
+  const footer = h('div', 'fc-card__footer');
   element.append(header, body, footer);
 
   let state: Required<Pick<FCardOptions, 'appearance' | 'interactive'>> & FCardOptions = {

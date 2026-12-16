@@ -1,5 +1,7 @@
 // 信息标签。一行说明文字，可选前置图标。
 
+import { h } from '../../core/dom';
+
 export interface FInfoLabelOptions {
   text: string;
   icon?: Node | null;
@@ -12,13 +14,10 @@ export interface FInfoLabelHandle {
 }
 
 export function FInfoLabel(initial: FInfoLabelOptions): FInfoLabelHandle {
-  const element = document.createElement('span');
-  element.className = 'fc-info-label';
+  const element = h('span', 'fc-info-label');
 
-  const iconSlot = document.createElement('span');
-  iconSlot.className = 'fc-info-label__icon';
-  const textEl = document.createElement('span');
-  textEl.className = 'fc-info-label__text';
+  const iconSlot = h('span', 'fc-info-label__icon');
+  const textEl = h('span', 'fc-info-label__text');
 
   element.append(iconSlot, textEl);
 

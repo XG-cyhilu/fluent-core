@@ -1,5 +1,7 @@
 // 徽标 + 计数徽标。
 
+import { h } from '../../core/dom';
+
 export type FBadgeAppearance = 'brand' | 'danger' | 'success' | 'warning' | 'subtle' | 'outline';
 
 export interface FBadgeOptions {
@@ -15,8 +17,7 @@ export interface FBadgeHandle {
 }
 
 export function FBadge(initial: FBadgeOptions = {}): FBadgeHandle {
-  const element = document.createElement('span');
-  element.className = 'fc-badge';
+  const element = h('span', 'fc-badge');
 
   let state: Required<Pick<FBadgeOptions, 'appearance' | 'size' | 'shape'>> & FBadgeOptions = {
     appearance: 'brand',
@@ -52,8 +53,7 @@ export interface FCounterBadgeHandle {
 }
 
 export function FCounterBadge(initial: FCounterBadgeOptions = {}): FCounterBadgeHandle {
-  const element = document.createElement('span');
-  element.className = 'fc-badge fc-counter-badge';
+  const element = h('span', 'fc-badge fc-counter-badge');
 
   let state: Required<Pick<FCounterBadgeOptions, 'count' | 'max' | 'showZero' | 'appearance'>> &
     FCounterBadgeOptions = {

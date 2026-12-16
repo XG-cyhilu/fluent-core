@@ -1,5 +1,7 @@
 // 标签。htmlFor 一给就绑上，必填星号自绘。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FLabelOptions {
@@ -16,13 +18,10 @@ export interface FLabelHandle {
 }
 
 export function FLabel(initial: FLabelOptions = {}): FLabelHandle {
-  const element = document.createElement('label');
-  element.className = 'fc-label';
+  const element = h('label', 'fc-label');
 
-  const textEl = document.createElement('span');
-  textEl.className = 'fc-label__text';
-  const requiredEl = document.createElement('span');
-  requiredEl.className = 'fc-label__required';
+  const textEl = h('span', 'fc-label__text');
+  const requiredEl = h('span', 'fc-label__required');
   requiredEl.textContent = '*';
   requiredEl.setAttribute('aria-hidden', 'true');
 

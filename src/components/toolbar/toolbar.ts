@@ -1,5 +1,7 @@
 // 工具栏。items 里可以直接写 'divider' / 'spacer' 两个字面量，省得外面自己捏 div。
 
+import { h } from '../../core/dom';
+
 export interface FToolbarOptions {
   items: (Node | 'divider' | 'spacer')[];
   appearance?: 'subtle' | 'transparent';
@@ -12,8 +14,7 @@ export interface FToolbarHandle {
 }
 
 export function FToolbar(initial: FToolbarOptions): FToolbarHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-toolbar';
+  const element = h('div', 'fc-toolbar');
   element.setAttribute('role', 'toolbar');
 
   let state: FToolbarOptions & Required<Pick<FToolbarOptions, 'appearance'>> = {
@@ -31,13 +32,11 @@ export function FToolbar(initial: FToolbarOptions): FToolbarHandle {
       element.replaceChildren();
       for (const item of state.items) {
         if (item === 'divider') {
-          const line = document.createElement('span');
-          line.className = 'fc-toolbar__divider';
+          const line = h('span', 'fc-toolbar__divider');
           line.setAttribute('aria-hidden', 'true');
           element.append(line);
         } else if (item === 'spacer') {
-          const spacer = document.createElement('span');
-          spacer.className = 'fc-toolbar__spacer';
+          const spacer = h('span', 'fc-toolbar__spacer');
           element.append(spacer);
         } else {
           element.append(item);

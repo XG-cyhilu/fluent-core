@@ -1,5 +1,7 @@
 // 图标按钮。图标是 Node，不猜 svg 字符串。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 export type FIconButtonAppearance = 'primary' | 'secondary' | 'subtle' | 'transparent';
 
@@ -29,8 +31,7 @@ export function FIconButton(initial: FIconButtonOptions): FIconButtonHandle {
   element.type = initial.type ?? 'button';
   element.className = 'fc-icon-btn fc-control';
 
-  const glyph = document.createElement('span');
-  glyph.className = 'fc-icon-btn__glyph';
+  const glyph = h('span', 'fc-icon-btn__glyph');
   element.append(glyph);
 
   let state: FIconButtonOptions = {

@@ -44,6 +44,11 @@
   min-height: 28px;
 }
 
+.fc-menu__item:focus-visible {
+  outline: 2px solid var(--colorStrokeFocus2);
+  outline-offset: -2px;
+}
+
 .fc-menu__item:hover:not(:disabled) {
   color: var(--colorNeutralForeground2Hover);
   background-color: var(--colorNeutralBackground1Hover);

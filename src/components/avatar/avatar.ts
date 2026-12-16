@@ -1,5 +1,7 @@
 // 头像 + 头像组。名字转首字是纯显示逻辑，不碰业务。
 
+import { h } from '../../core/dom';
+
 export type FAvatarSize = 'small' | 'medium' | 'large' | 'xlarge';
 
 export interface FAvatarOptions {
@@ -27,11 +29,9 @@ function initialsOf(name: string): string {
 }
 
 export function FAvatar(initial: FAvatarOptions = {}): FAvatarHandle {
-  const element = document.createElement('span');
-  element.className = 'fc-avatar';
+  const element = h('span', 'fc-avatar');
 
-  const initials = document.createElement('span');
-  initials.className = 'fc-avatar__initials';
+  const initials = h('span', 'fc-avatar__initials');
   element.append(initials);
 
   let state: Required<Pick<FAvatarOptions, 'size' | 'shape'>> & FAvatarOptions = {
@@ -56,8 +56,7 @@ export function FAvatar(initial: FAvatarOptions = {}): FAvatarHandle {
 
     if ('image' in patch) {
       if (patch.image) {
-        const img = document.createElement('img');
-        img.className = 'fc-avatar__image';
+        const img = h('img', 'fc-avatar__image');
         img.alt = state.name ?? '';
         img.src = patch.image;
         img.addEventListener('error', showInitials, { once: true });
@@ -84,8 +83,7 @@ export interface FAvatarGroupHandle {
 }
 
 export function FAvatarGroup(initial: { ariaLabel?: string } = {}): FAvatarGroupHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-avatar-group';
+  const element = h('div', 'fc-avatar-group');
   element.setAttribute('role', 'group');
 
   const apply = (patch: { ariaLabel?: string }) => {

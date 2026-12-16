@@ -3,6 +3,7 @@
 // - 点另一项就换开；
 // - 展开态仍由 items[].expanded 决定，点击时先本地亮起、再抛 toggle{id, expanded, openItems}。
 
+import { h } from '../../core/dom';
 import { icon } from '../../core/icon';
 
 export type FAccordionSize = 'small' | 'medium' | 'large' | 'extra-large';
@@ -45,8 +46,7 @@ const chevron = (): SVGSVGElement =>
   );
 
 export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-accordion';
+  const element = h('div', 'fc-accordion');
 
   let state: FAccordionOptions & Required<Pick<FAccordionOptions, 'size' | 'multiple' | 'collapsible' | 'expandIconPosition'>> = {
     ...initial,
@@ -66,8 +66,7 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
 
     for (const item of state.items) {
       const open = openIds.includes(item.id);
-      const row = document.createElement('div');
-      row.className = 'fc-accordion__item';
+      const row = h('div', 'fc-accordion__item');
       row.dataset.expanded = open ? 'true' : 'false';
       row.dataset.id = item.id;
 
@@ -77,21 +76,17 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
       header.setAttribute('aria-expanded', open ? 'true' : 'false');
       header.disabled = !!item.disabled;
 
-      const chevronWrap = document.createElement('span');
-      chevronWrap.className = 'fc-accordion__chevron';
+      const chevronWrap = h('span', 'fc-accordion__chevron');
       chevronWrap.append(chevron());
 
-      const title = document.createElement('span');
-      title.className = 'fc-accordion__title';
+      const title = h('span', 'fc-accordion__title');
       title.textContent = item.title;
 
       header.append(chevronWrap, title);
 
-      const panel = document.createElement('div');
-      panel.className = 'fc-accordion__panel';
+      const panel = h('div', 'fc-accordion__panel');
       panel.setAttribute('role', 'region');
-      const inner = document.createElement('div');
-      inner.className = 'fc-accordion__panel-inner';
+      const inner = h('div', 'fc-accordion__panel-inner');
       if (Array.isArray(item.content)) inner.append(...item.content);
       else inner.append(item.content);
       panel.append(inner);

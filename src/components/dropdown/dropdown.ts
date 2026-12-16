@@ -2,6 +2,8 @@
 // 事件：change { value }、open-change { open }。
 // 键盘：ArrowDown 打开，Up/Down/Home/End 移动，Enter/Space 选中，Esc 关闭回 trigger。
 
+import { h } from '../../core/dom';
+import { createDismiss } from '../../core/dismiss';
 import { icon } from '../../core/icon';
 import { fLabel } from '../../core/labels';
 import { createTypeahead } from '../../core/typeahead';
@@ -43,8 +45,7 @@ const checkIcon = () =>
 
 export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   const seq = ++dropdownSeq;
-  const element = document.createElement('div');
-  element.className = 'fc-dropdown';
+  const element = h('div', 'fc-dropdown');
   element.dataset.open = 'false';
 
   const trigger = document.createElement('button');
@@ -54,10 +55,8 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   trigger.setAttribute('aria-haspopup', 'listbox');
   trigger.setAttribute('aria-expanded', 'false');
 
-  const valueEl = document.createElement('span');
-  valueEl.className = 'fc-dropdown__value';
-  const chevron = document.createElement('span');
-  chevron.className = 'fc-dropdown__chevron';
+  const valueEl = h('span', 'fc-dropdown__value');
+  const chevron = h('span', 'fc-dropdown__chevron');
   chevron.append(chevronIcon());
   trigger.append(valueEl, chevron);
 
@@ -113,8 +112,7 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   const renderList = () => {
     list.replaceChildren();
     state.options.forEach((option, index) => {
-      const item = document.createElement('li');
-      item.className = 'fc-dropdown__option';
+      const item = h('li', 'fc-dropdown__option');
       item.id = `fc-dropdown-${seq}-option-${index}`;
       item.setAttribute('role', 'option');
       item.dataset.value = option.value;
@@ -127,8 +125,7 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
       check.classList.add('fc-dropdown__check');
       if (option.value !== state.value) check.dataset.empty = 'true';
 
-      const label = document.createElement('span');
-      label.className = 'fc-dropdown__label';
+      const label = h('span', 'fc-dropdown__label');
       label.textContent = option.label;
 
       item.append(check, label);
@@ -267,27 +264,20 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   });
 
   // 点外面 / Esc 关掉。监听只在打开时挂，关了立刻摘。
-  const onDocPointerDown = (event: PointerEvent) => {
-    if (!element.contains(event.target as Node)) setOpen(false);
-  };
-  const onDocKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape' && open) {
+  const dismiss = createDismiss({
+    element,
+    capture: false,
+    onOutside: () => setOpen(false),
+    onEscape: () => {
+      if (!open) return;
       setOpen(false);
       trigger.focus();
-    }
-  };
-  const watchOutside = () => {
-    document.addEventListener('pointerdown', onDocPointerDown);
-    document.addEventListener('keydown', onDocKeyDown);
-  };
-  const unwatchOutside = () => {
-    document.removeEventListener('pointerdown', onDocPointerDown);
-    document.removeEventListener('keydown', onDocKeyDown);
-  };
+    },
+  });
   element.addEventListener('open-change', (event) => {
     const detail = (event as CustomEvent<{ open: boolean }>).detail;
-    if (detail.open) watchOutside();
-    else unwatchOutside();
+    if (detail.open) dismiss.start();
+    else dismiss.stop();
   });
 
   apply(initial);

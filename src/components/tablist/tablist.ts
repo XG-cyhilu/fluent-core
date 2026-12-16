@@ -1,6 +1,7 @@
 // 标签页。受控：选中值来自 selected，点击只抛 change（detail.value）。
 // 键盘左右箭头在容器上自己走。
 
+import { h } from '../../core/dom';
 import { fLabel } from '../../core/labels';
 
 export interface FTabOption {
@@ -34,8 +35,7 @@ let tablistSeq = 0;
 
 export function FTablist(initial: FTablistOptions): FTablistHandle {
   const seq = ++tablistSeq;
-  const element = document.createElement('div');
-  element.className = 'fc-tablist';
+  const element = h('div', 'fc-tablist');
   element.setAttribute('role', 'tablist');
 
   let state: FTablistOptions & Required<Pick<FTablistOptions, 'size'>> = {
@@ -58,8 +58,7 @@ export function FTablist(initial: FTablistOptions): FTablistHandle {
       button.disabled = !!tab.disabled;
       if (state.panelId) button.setAttribute('aria-controls', state.panelId);
 
-      const icon = document.createElement('span');
-      icon.className = 'fc-tab__icon';
+      const icon = h('span', 'fc-tab__icon');
       if (tab.icon) icon.append(tab.icon);
       const label = document.createElement('span');
       label.textContent = tab.label;

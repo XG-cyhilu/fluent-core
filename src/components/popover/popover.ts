@@ -1,5 +1,8 @@
 // 浮层。内容任意 Node，开合由 open 决定；点外面 / Esc 只抛 dismiss。
 
+import { h } from '../../core/dom';
+import { createDismiss } from '../../core/dismiss';
+
 export type FPopoverPlacement = 'top' | 'bottom' | 'start' | 'end';
 
 export interface FPopoverOptions {
@@ -22,16 +25,13 @@ export interface FPopoverHandle {
 }
 
 export function FPopover(initial: FPopoverOptions): FPopoverHandle {
-  const element = document.createElement('span');
-  element.className = 'fc-popover';
+  const element = h('span', 'fc-popover');
   element.dataset.open = initial.open ? 'true' : 'false';
   element.dataset.placement = initial.placement ?? 'bottom';
 
-  const anchorSlot = document.createElement('span');
-  anchorSlot.className = 'fc-popover__anchor';
+  const anchorSlot = h('span', 'fc-popover__anchor');
 
-  const surface = document.createElement('div');
-  surface.className = 'fc-popover__surface';
+  const surface = h('div', 'fc-popover__surface');
   surface.setAttribute('role', 'dialog');
 
   element.append(anchorSlot, surface);
@@ -43,22 +43,8 @@ export function FPopover(initial: FPopoverOptions): FPopoverHandle {
     anchor: initial.anchor,
   };
 
-  const onOutside = (event: PointerEvent) => {
-    if (element.contains(event.target as Node)) return;
-    element.dispatchEvent(new CustomEvent('dismiss', { bubbles: true }));
-  };
-  const onKey = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') element.dispatchEvent(new CustomEvent('dismiss', { bubbles: true }));
-  };
-
-  const watch = () => {
-    document.addEventListener('pointerdown', onOutside, true);
-    document.addEventListener('keydown', onKey, true);
-  };
-  const unwatch = () => {
-    document.removeEventListener('pointerdown', onOutside, true);
-    document.removeEventListener('keydown', onKey, true);
-  };
+  const dispatchDismiss = () => element.dispatchEvent(new CustomEvent('dismiss', { bubbles: true }));
+  const dismiss = createDismiss({ element, onOutside: dispatchDismiss, onEscape: dispatchDismiss });
 
   const apply = (patch: Partial<FPopoverOptions>) => {
     state = { ...state, ...patch };
@@ -80,8 +66,8 @@ export function FPopover(initial: FPopoverOptions): FPopoverHandle {
       else if (patch.content) surface.append(patch.content);
     }
 
-    if (state.open) watch();
-    else unwatch();
+    if (state.open) dismiss.start();
+    else dismiss.stop();
   };
 
   apply({ anchor: initial.anchor, content: initial.content });

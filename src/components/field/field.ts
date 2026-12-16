@@ -1,6 +1,8 @@
 // 字段：label + 控件 + hint/validation。控件的值、事件一律留在控件自己身上，
 // field 只做排版和状态文案，不去偷看控件内部。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 
 export interface FFieldOptions {
@@ -26,31 +28,23 @@ let fieldSeq = 0;
 
 export function FField(initial: FFieldOptions = {}): FFieldHandle {
   const seq = ++fieldSeq;
-  const element = document.createElement('div');
-  element.className = 'fc-field';
+  const element = h('div', 'fc-field');
 
-  const labelRow = document.createElement('div');
-  labelRow.className = 'fc-field__label-row';
+  const labelRow = h('div', 'fc-field__label-row');
 
-  const labelElement = document.createElement('label');
-  labelElement.className = 'fc-label';
-  const labelText = document.createElement('span');
-  labelText.className = 'fc-label__text';
-  const requiredEl = document.createElement('span');
-  requiredEl.className = 'fc-label__required';
+  const labelElement = h('label', 'fc-label');
+  const labelText = h('span', 'fc-label__text');
+  const requiredEl = h('span', 'fc-label__required');
   labelElement.append(labelText, requiredEl);
 
   labelRow.append(labelElement);
 
-  const body = document.createElement('div');
-  body.className = 'fc-field__body';
+  const body = h('div', 'fc-field__body');
 
-  const hint = document.createElement('span');
-  hint.className = 'fc-field__hint';
+  const hint = h('span', 'fc-field__hint');
   hint.id = `fc-field-${seq}-hint`;
 
-  const validation = document.createElement('span');
-  validation.className = 'fc-field__validation';
+  const validation = h('span', 'fc-field__validation');
   validation.id = `fc-field-${seq}-validation`;
   validation.setAttribute('role', 'alert');
 

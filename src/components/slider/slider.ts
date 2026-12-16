@@ -1,6 +1,8 @@
 // 滑块。原生 input[type=range]，值和填充比例都由 update 说了算。
 // 拖动时先抛 input（拖动中）/ change（松手），外面按需回灌。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium';
 
 export interface FSliderOptions {
@@ -28,15 +30,13 @@ export interface FSliderHandle {
 }
 
 export function FSlider(initial: FSliderOptions = {}): FSliderHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-slider';
+  const element = h('div', 'fc-slider');
 
   const input = document.createElement('input');
   input.type = 'range';
   input.className = 'fc-slider__input';
 
-  const valueEl = document.createElement('span');
-  valueEl.className = 'fc-slider__value';
+  const valueEl = h('span', 'fc-slider__value');
 
   element.append(input, valueEl);
 

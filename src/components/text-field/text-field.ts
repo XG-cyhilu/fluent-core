@@ -1,6 +1,8 @@
 // 输入框：input / textarea / search 三种皮，一个工厂。
 // 值永远由 update() 灌，输入事件原样冒泡（input / change）。
 
+import { h } from '../../core/dom';
+
 export type FluentSize = 'small' | 'medium' | 'large';
 export type FTextFieldVariant = 'input' | 'textarea' | 'search';
 
@@ -40,22 +42,18 @@ function createControl(
   type: FTextFieldOptions['type'],
 ): HTMLInputElement | HTMLTextAreaElement {
   if (variant === 'textarea') {
-    const area = document.createElement('textarea');
-    area.className = 'fc-textfield__control';
+    const area = h('textarea', 'fc-textfield__control');
     return area;
   }
-  const input = document.createElement('input');
-  input.className = 'fc-textfield__control';
+  const input = h('input', 'fc-textfield__control');
   input.type = variant === 'search' ? 'search' : type ?? 'text';
   return input;
 }
 
 export function FTextField(initial: FTextFieldOptions = {}): FTextFieldHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-textfield';
+  const element = h('div', 'fc-textfield');
 
-  const iconSlot = document.createElement('span');
-  iconSlot.className = 'fc-textfield__icon';
+  const iconSlot = h('span', 'fc-textfield__icon');
 
   let state: Required<
     Pick<FTextFieldOptions, 'variant' | 'size' | 'disabled' | 'readOnly' | 'required' | 'validation'>

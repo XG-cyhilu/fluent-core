@@ -14,13 +14,43 @@ const compRoot = join(root, 'src/components');
 // CSS 顺序：token → core（reset 打头）→ components（按目录名排序）
 const coreOrder = ['reset.css', 'motion.css', 'elevation.css', 'focus.css', 'base.css'];
 
+// CSS 压缩：去注释、折叠空白、去掉分隔符两侧空格。
+// 字符串（引号内）原样保留；calc() 里的 +/- 两侧空格不能动，所以只处理 { } ; : , > 这几个分隔符。
 function minifyCss(text) {
-  return text
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .join('');
+  const parts = [];
+  let buf = '';
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === '/' && text[i + 1] === '*') {
+      const end = text.indexOf('*/', i + 2);
+      i = end < 0 ? text.length : end + 2;
+    } else if (ch === '"' || ch === "'") {
+      let j = i + 1;
+      while (j < text.length && text[j] !== ch) {
+        if (text[j] === '\\') j += 1;
+        j += 1;
+      }
+      parts.push({ text: buf, raw: false }, { text: text.slice(i, j + 1), raw: true });
+      buf = '';
+      i = j + 1;
+    } else {
+      buf += ch;
+      i += 1;
+    }
+  }
+  if (buf) parts.push({ text: buf, raw: false });
+  return parts
+    .map((part) =>
+      part.raw
+        ? part.text
+        : part.text
+            .replace(/\s+/g, ' ')
+            .replace(/\s*([{};:,>])\s*/g, '$1'),
+    )
+    .join('')
+    .replace(/;}/g, '}')
+    .trim();
 }
 
 function readCss(files) {
@@ -104,6 +134,8 @@ await esbuild.build({
   outdir: join(root, 'dist'),
   bundle: true,
   splitting: true,
+  // chunk 文件名只留 hash，少一截文件名前缀，几十条 import 加起来也能省几百字节
+  chunkNames: '[hash]',
   format: 'esm',
   target: 'es2022',
   minify: true,

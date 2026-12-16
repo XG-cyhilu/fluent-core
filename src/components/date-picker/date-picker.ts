@@ -2,7 +2,9 @@
 // 相邻月日期淡色可点；视图月由组件自己管（纯 UI），选中值受控，只抛事件。
 // 日期选择器只提供「框 + 弹层 + 点外面收起」，日历节点由外面塞进 content。
 
-import { icon } from '../../core/icon';
+import { h } from '../../core/dom';
+import { createDismiss } from '../../core/dismiss';
+import { glyph, icon } from '../../core/icon';
 
 export interface FCalendarOptions {
   /** 'YYYY-MM-DD' */
@@ -35,21 +37,17 @@ const parseMonth = (text: string | undefined): { year: number; month: number } |
 };
 
 const arrow = (direction: 'prev' | 'next'): SVGSVGElement =>
-  icon(direction === 'prev' ? 'M8 1l-5 5 5 5z' : 'M4 1l5 5-5 5z', 12);
+  icon(direction === 'prev' ? glyph.prev : glyph.next, 12);
 
 export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-calendar';
+  const element = h('div', 'fc-calendar');
   element.setAttribute('role', 'dialog');
 
-  const header = document.createElement('div');
-  header.className = 'fc-calendar__header';
+  const header = h('div', 'fc-calendar__header');
 
-  const title = document.createElement('div');
-  title.className = 'fc-calendar__title';
+  const title = h('div', 'fc-calendar__title');
 
-  const navGroup = document.createElement('div');
-  navGroup.className = 'fc-calendar__nav-group';
+  const navGroup = h('div', 'fc-calendar__nav-group');
 
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
@@ -66,17 +64,14 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
   navGroup.append(prevBtn, nextBtn);
   header.append(title, navGroup);
 
-  const weekdays = document.createElement('div');
-  weekdays.className = 'fc-calendar__weekdays';
+  const weekdays = h('div', 'fc-calendar__weekdays');
   for (const label of ['日', '一', '二', '三', '四', '五', '六']) {
-    const cell = document.createElement('span');
-    cell.className = 'fc-calendar__weekday';
+    const cell = h('span', 'fc-calendar__weekday');
     cell.textContent = label;
     weekdays.append(cell);
   }
 
-  const grid = document.createElement('div');
-  grid.className = 'fc-calendar__grid';
+  const grid = h('div', 'fc-calendar__grid');
   grid.setAttribute('role', 'grid');
 
   element.append(header, weekdays, grid);
@@ -124,8 +119,7 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
       const date = dateString(year, month, current.getDate());
       const inMonth = year === view.year && month === view.month;
 
-      const cell = document.createElement('div');
-      cell.className = 'fc-calendar__day-cell';
+      const cell = h('div', 'fc-calendar__day-cell');
       cell.setAttribute('role', 'gridcell');
 
       const day = document.createElement('button');
@@ -138,17 +132,22 @@ export function FCalendar(initial: FCalendarOptions = {}): FCalendarHandle {
       day.setAttribute('aria-label', `${year}年${month}月${current.getDate()}日`);
       day.setAttribute('aria-selected', date === state.value ? 'true' : 'false');
 
-      const label = document.createElement('span');
-      label.className = 'fc-calendar__day-label';
+      const label = h('span', 'fc-calendar__day-label');
       label.textContent = String(current.getDate());
       day.append(label);
-
-      day.addEventListener('click', () => select(date, year, month));
-
       cell.append(day);
       grid.append(cell);
     }
   };
+
+  // 42 个格子共用一个监听，避免每次换月都挂 42 个闭包
+  grid.addEventListener('click', (event) => {
+    const day = (event.target as HTMLElement).closest<HTMLButtonElement>('.fc-calendar__day');
+    const date = day?.dataset.date;
+    if (!date) return;
+    const [year, month] = date.split('-').map(Number);
+    select(date, year, month);
+  });
 
   const shiftMonth = (delta: number) => {
     const next = new Date(view.year, view.month - 1 + delta, 1);
@@ -213,23 +212,19 @@ const calendarGlyph = (): SVGSVGElement =>
   );
 
 export function FDatePicker(initial: FDatePickerOptions = {}): FDatePickerHandle {
-  const element = document.createElement('div');
-  element.className = 'fc-date-picker';
+  const element = h('div', 'fc-date-picker');
   element.dataset.open = initial.open ? 'true' : 'false';
 
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'fc-date-picker__trigger fc-focusable';
 
-  const valueEl = document.createElement('span');
-  valueEl.className = 'fc-date-picker__value';
-  const icon = document.createElement('span');
-  icon.className = 'fc-date-picker__icon';
-  icon.append(calendarGlyph());
-  trigger.append(valueEl, icon);
+  const valueEl = h('span', 'fc-date-picker__value');
+  const iconWrap = h('span', 'fc-date-picker__icon');
+  iconWrap.append(calendarGlyph());
+  trigger.append(valueEl, iconWrap);
 
-  const popup = document.createElement('div');
-  popup.className = 'fc-date-picker__popup';
+  const popup = h('div', 'fc-date-picker__popup');
 
   element.append(trigger, popup);
 
@@ -241,29 +236,26 @@ export function FDatePicker(initial: FDatePickerOptions = {}): FDatePickerHandle
   };
   let open = state.open;
 
-  const onOutside = (event: PointerEvent) => {
-    if (element.contains(event.target as Node)) return;
-    setOpen(false);
-    element.dispatchEvent(new CustomEvent('dismiss', { bubbles: true }));
-  };
-  const onKey = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape') return;
-    setOpen(false);
-    element.dispatchEvent(new CustomEvent('dismiss', { bubbles: true }));
-  };
+  const emitDismiss = () => element.dispatchEvent(new CustomEvent('dismiss', { bubbles: true }));
+  const dismiss = createDismiss({
+    element,
+    onOutside: () => {
+      setOpen(false);
+      emitDismiss();
+    },
+    onEscape: () => {
+      setOpen(false);
+      emitDismiss();
+    },
+  });
 
   const setOpen = (next: boolean) => {
     if (open === next) return;
     open = next;
     element.dataset.open = open ? 'true' : 'false';
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      document.addEventListener('pointerdown', onOutside, true);
-      document.addEventListener('keydown', onKey, true);
-    } else {
-      document.removeEventListener('pointerdown', onOutside, true);
-      document.removeEventListener('keydown', onKey, true);
-    }
+    if (open) dismiss.start();
+    else dismiss.stop();
     element.dispatchEvent(new CustomEvent('open-change', { detail: { open }, bubbles: true }));
   };
 
@@ -291,6 +283,7 @@ export function FDatePicker(initial: FDatePickerOptions = {}): FDatePickerHandle
   };
 
   apply({ content: initial.content });
+  if (open) dismiss.start();
 
   return {
     element,
