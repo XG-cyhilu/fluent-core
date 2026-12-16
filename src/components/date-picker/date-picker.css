@@ -242,3 +242,7 @@
 .fc-date-picker[data-open='false'] .fc-date-picker__popup {
   display: none;
 }
+
+.fc-date-picker[data-open='true'] .fc-date-picker__popup {
+  animation: fc-popup-in var(--durationFast) var(--curveEasyEase);
+}

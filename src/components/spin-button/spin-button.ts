@@ -49,12 +49,12 @@ export function FSpinButton(initial: FSpinButtonOptions = {}): FSpinButtonHandle
   const steppers = h('div', 'fc-spin-button__steppers');
   const upBtn = document.createElement('button');
   upBtn.type = 'button';
-  upBtn.className = 'fc-spin-button__step';
+  upBtn.className = 'fc-spin-button__step fc-focusable';
   upBtn.setAttribute('aria-label', '增加');
   upBtn.append(chevron(true));
   const downBtn = document.createElement('button');
   downBtn.type = 'button';
-  downBtn.className = 'fc-spin-button__step';
+  downBtn.className = 'fc-spin-button__step fc-focusable';
   downBtn.setAttribute('aria-label', '减少');
   downBtn.append(chevron(false));
   steppers.append(upBtn, downBtn);

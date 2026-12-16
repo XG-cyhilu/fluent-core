@@ -135,6 +135,10 @@
   display: none;
 }
 
+.fc-dropdown[data-open='true'] .fc-dropdown__list {
+  animation: fc-popup-in var(--durationFast) var(--curveEasyEase);
+}
+
 .fc-dropdown__option {
   display: flex;
   align-items: center;
@@ -144,6 +148,9 @@
   border-radius: var(--borderRadiusMedium);
   color: var(--colorNeutralForeground1);
   cursor: pointer;
+  transition:
+    background-color var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-dropdown__option:hover:not([data-disabled='true']),

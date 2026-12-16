@@ -45,7 +45,7 @@ export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
 
   const clearBtn = document.createElement('button');
   clearBtn.type = 'button';
-  clearBtn.className = 'fc-search-box__clear';
+  clearBtn.className = 'fc-search-box__clear fc-focusable';
   clearBtn.setAttribute('aria-label', '清空搜索');
   clearBtn.append(clearGlyph());
 

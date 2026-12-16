@@ -43,7 +43,7 @@ export function FBreadcrumb(initial: FBreadcrumbOptions): FBreadcrumbHandle {
     state.items.forEach((item, index) => {
       const tag = item.href ? 'a' : 'button';
       const node = document.createElement(tag) as HTMLAnchorElement | HTMLButtonElement;
-      node.className = 'fc-breadcrumb__item';
+      node.className = 'fc-breadcrumb__item fc-focusable';
       node.dataset.current = item.current ? 'true' : 'false';
 
       if (node instanceof HTMLAnchorElement) {

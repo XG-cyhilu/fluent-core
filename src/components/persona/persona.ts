@@ -133,7 +133,7 @@ const presenceGlyph = (presence: FPersonaPresence): SVGElement | null => {
 };
 
 export function FPersona(initial: FPersonaOptions): FPersonaHandle {
-  const element = h('div', 'fc-persona');
+  const element = h('div', 'fc-persona fc-focusable');
 
   const avatarWrap = h('span', 'fc-persona__avatar');
   const media = h('span', 'fc-persona__media');

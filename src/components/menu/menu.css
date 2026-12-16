@@ -38,6 +38,9 @@
   border: 0;
   border-radius: var(--borderRadiusMedium);
   cursor: pointer;
+  transition:
+    background-color var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-menu[data-size='small'] .fc-menu__item {
@@ -133,6 +136,10 @@
   position: fixed;
   z-index: 900;
   margin: 0;
+}
+
+.fc-context-menu:not([hidden]) {
+  animation: fc-popup-in var(--durationFast) var(--curveEasyEase);
 }
 
 .fc-context-menu__host {

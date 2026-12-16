@@ -1,5 +1,5 @@
 /* 浮层。照官方 PopoverSurface 抄：白底、1px 透明描边、drop-shadow、默认 16 内边距。
-   官方没有进出场动画，这里也只做显隐，不加 fade/位移。 */
+   打开时做一点点淡入 + 4px 下落（WinUI 浮层进场手感），prefers-reduced-motion 自动关闭。 */
 
 .fc-popover {
   position: relative;
@@ -55,4 +55,5 @@
 
 .fc-popover[data-open='true'] .fc-popover__surface {
   visibility: visible;
+  animation: fc-popup-in var(--durationFast) var(--curveEasyEase);
 }

@@ -45,7 +45,7 @@ export function FMessageBar(initial: FMessageBarOptions = {}): FMessageBarHandle
 
   const dismissBtn = document.createElement('button');
   dismissBtn.type = 'button';
-  dismissBtn.className = 'fc-message-bar__dismiss';
+  dismissBtn.className = 'fc-message-bar__dismiss fc-focusable';
   dismissBtn.setAttribute('aria-label', fLabel('dismiss'));
   dismissBtn.append(dismissGlyph());
 

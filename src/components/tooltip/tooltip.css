@@ -1,5 +1,5 @@
 /* 工具提示。照官方 Tooltip 抄：白底黑字、4px 圆角、4/11/6/11 内边距，
-   阴影用 drop-shadow（不用 box-shadow），没有进出场动画，直接显隐。 */
+   阴影用 drop-shadow（不用 box-shadow）；出现时按 WinUI ToolTip 做一次淡入。 */
 
 .fc-tooltip {
   position: relative;
@@ -40,4 +40,5 @@
 .fc-tooltip:hover .fc-tooltip__surface,
 .fc-tooltip:focus-within .fc-tooltip__surface {
   visibility: visible;
+  animation: fc-fade-only var(--durationFast) var(--curveEasyEase);
 }

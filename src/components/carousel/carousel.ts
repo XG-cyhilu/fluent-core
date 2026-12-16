@@ -34,14 +34,14 @@ export function FCarousel(initial: FCarouselOptions): FCarouselHandle {
 
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
-  prevBtn.className = 'fc-carousel__nav';
+  prevBtn.className = 'fc-carousel__nav fc-focusable';
   prevBtn.dataset.direction = 'prev';
   prevBtn.setAttribute('aria-label', '上一页');
   prevBtn.append(arrow('prev'));
 
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
-  nextBtn.className = 'fc-carousel__nav';
+  nextBtn.className = 'fc-carousel__nav fc-focusable';
   nextBtn.dataset.direction = 'next';
   nextBtn.setAttribute('aria-label', '下一页');
   nextBtn.append(arrow('next'));
@@ -81,7 +81,7 @@ export function FCarousel(initial: FCarouselOptions): FCarouselHandle {
     for (let i = 0; i < count; i += 1) {
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = 'fc-carousel__dot';
+      dot.className = 'fc-carousel__dot fc-focusable';
       dot.dataset.selected = i === index ? 'true' : 'false';
       dot.setAttribute('aria-label', `第 ${i + 1} 页`);
       dot.addEventListener('click', () => go(i));

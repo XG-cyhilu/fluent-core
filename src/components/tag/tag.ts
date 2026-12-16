@@ -27,13 +27,13 @@ export interface FTagHandle {
 const closeGlyph = (): SVGSVGElement => icon(glyph.close, 10, 12);
 
 export function FTag(initial: FTagOptions): FTagHandle {
-  const element = h('span', 'fc-tag');
+  const element = h('span', 'fc-tag fc-focusable');
 
   const iconSlot = h('span', 'fc-tag__icon');
   const label = h('span', 'fc-tag__label');
   const dismissBtn = document.createElement('button');
   dismissBtn.type = 'button';
-  dismissBtn.className = 'fc-tag__dismiss';
+  dismissBtn.className = 'fc-tag__dismiss fc-focusable';
   dismissBtn.setAttribute('aria-label', '移除标签');
   dismissBtn.append(closeGlyph());
 

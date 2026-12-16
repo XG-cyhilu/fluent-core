@@ -97,7 +97,7 @@ export function FTable(initial: FTableOptions): FTableHandle {
 
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'fc-table__sort';
+        button.className = 'fc-table__sort fc-focusable';
         button.dataset.key = column.key;
 
         const label = h('span', 'fc-table__sort-label');

@@ -64,7 +64,7 @@ export function FList(initial: FListOptions = {}): FListHandle {
 }
 
 export function FListItem(initial: FListItemOptions): FListItemHandle {
-  const element = h('div', 'fc-list-item');
+  const element = h('div', 'fc-list-item fc-focusable');
   element.tabIndex = -1;
 
   const iconSlot = h('span', 'fc-list-item__icon');
