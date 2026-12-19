@@ -134,7 +134,7 @@
   color: var(--colorNeutralForeground1);
   --fc-checkBorder: var(--colorCompoundBrandBackground);
   --fc-checkBackground: var(--colorCompoundBrandBackground);
-  --fc-checkColor: var(--colorNeutralForegroundInverted);
+  --fc-checkColor: var(--colorNeutralForegroundOnBrand);
 }
 
 .fc-checkbox[data-checked='true']:not([data-disabled='true']):hover {

@@ -1,5 +1,6 @@
-/* 开关。照官方 Switch 抄：轨道 40×20 / 32×16，滑块 18 / 14，200ms 曲线过渡。
-   未选中是空心轨道 + 灰色滑块；选中是 compoundBrand 轨道 + 反白滑块。 */
+/* 开关。照 WinUI ToggleSwitch：轨道 40×20 / 32×16，里面的圆点正常 12 / 10，
+   hover 14 / 12，按下横向拉成 17×14（小号同比），200ms 曲线过渡。
+   未选中是空心轨道 + 灰色圆点；选中是 compoundBrand 轨道 + 反白圆点。 */
 
 .fc-switch {
   position: relative;
@@ -49,10 +50,10 @@
 
 .fc-switch__thumb {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 18px;
-  height: 18px;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
   border-radius: var(--borderRadiusCircular);
   background-color: currentColor;
   transition:
@@ -60,13 +61,13 @@
     scale var(--durationNormal) var(--curveEasyEase);
 }
 
-/* WinUI 滑块 hover 变大、按下略收 */
+/* WinUI 圆点 hover 12→14，按下横向 17×14 */
 .fc-switch:not(:disabled):hover .fc-switch__thumb {
-  scale: 1.06;
+  scale: 1.1667;
 }
 
 .fc-switch:not(:disabled):active .fc-switch__thumb {
-  scale: 0.94;
+  scale: 1.4 1.1667;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,8 +83,18 @@
 }
 
 .fc-switch[data-size='small'] .fc-switch__thumb {
-  width: 14px;
-  height: 14px;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+}
+
+.fc-switch[data-size='small']:not(:disabled):hover .fc-switch__thumb {
+  scale: 1.2;
+}
+
+.fc-switch[data-size='small']:not(:disabled):active .fc-switch__thumb {
+  scale: 1.4 1.2;
 }
 
 .fc-switch__label {
@@ -111,7 +122,7 @@
 .fc-switch[data-checked='true'] .fc-switch__track {
   background-color: var(--colorCompoundBrandBackground);
   border-color: var(--colorTransparentStroke);
-  color: var(--colorNeutralForegroundInverted);
+  color: var(--colorNeutralForegroundOnBrand);
 }
 
 .fc-switch[data-checked='true'] .fc-switch__thumb {
@@ -125,13 +136,13 @@
 .fc-switch[data-checked='true']:not(:disabled):hover .fc-switch__track {
   background-color: var(--colorCompoundBrandBackgroundHover);
   border-color: var(--colorTransparentStrokeInteractive);
-  color: var(--colorNeutralForegroundInverted);
+  color: var(--colorNeutralForegroundOnBrand);
 }
 
 .fc-switch[data-checked='true']:not(:disabled):active .fc-switch__track {
   background-color: var(--colorCompoundBrandBackgroundPressed);
   border-color: var(--colorTransparentStrokeInteractive);
-  color: var(--colorNeutralForegroundInverted);
+  color: var(--colorNeutralForegroundOnBrand);
 }
 
 /* 禁用 */
