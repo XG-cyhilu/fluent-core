@@ -1,5 +1,5 @@
 /* 复选框。盒子 16 / 20，圆角 2；颜色靠 CSS 变量切。
-   WinUI 勾是 AnimatedAccept 画出来的，这里用勾的缩放落位近似（167ms，0,0,0,1）。
+   WinUI 的勾是 AnimatedAccept 画出来的，这里用 SVG 描边绘制来还原（267ms，0,0,0,1）。
    官方默认标签是 foreground3（偏灰），选中/半选才转 foreground1。 */
 
 .fc-checkbox {
@@ -58,64 +58,63 @@
   height: 20px;
 }
 
-/* 勾 */
-.fc-checkbox__box::after {
-  content: '';
-  width: 0;
-  height: 0;
-  border: 0 solid var(--fc-checkColor);
+/* 勾 / 半选：SVG 描边绘制（WinUI AnimatedAccept 是画出来的），267ms 缓出 */
+.fc-checkbox__glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.fc-checkbox[data-checked='true'] .fc-checkbox__box::after {
-  width: 5px;
-  height: 9px;
-  margin-top: -2px;
-  border-right-width: 2px;
-  border-bottom-width: 2px;
-  transform: rotate(45deg);
-  animation: fc-check-mark-in 167ms var(--curveDecelerateMid);
+.fc-checkbox__mark,
+.fc-checkbox__dash {
+  fill: none;
+  stroke: var(--fc-checkColor);
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-@keyframes fc-check-mark-in {
-  from {
-    opacity: 0;
-    transform: rotate(45deg) scale(0.3);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(45deg) scale(1);
-  }
+.fc-checkbox__mark {
+  stroke-width: 1.7;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 267ms var(--curveDecelerateMid),
+    opacity 0s linear 267ms;
 }
 
-.fc-checkbox[data-size='large'][data-checked='true'] .fc-checkbox__box::after {
-  width: 6px;
-  height: 11px;
+.fc-checkbox[data-checked='true'] .fc-checkbox__mark {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 267ms var(--curveDecelerateMid),
+    opacity 0s linear 0s;
 }
 
-/* 半选：一根横杠 */
-.fc-checkbox[data-indeterminate='true'] .fc-checkbox__box::after {
-  width: 8px;
-  height: 2px;
-  margin: 0;
-  border: 0;
-  background-color: var(--fc-checkColor);
-  transform: none;
-  animation: fc-check-bar-in 167ms var(--curveDecelerateMid);
+.fc-checkbox__dash {
+  stroke-width: 2;
+  stroke-dasharray: 8;
+  stroke-dashoffset: 8;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 200ms var(--curveDecelerateMid),
+    opacity 0s linear 200ms;
 }
 
-@keyframes fc-check-bar-in {
-  from {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
+.fc-checkbox[data-indeterminate='true'] .fc-checkbox__dash {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 200ms var(--curveDecelerateMid),
+    opacity 0s linear 0s;
 }
 
-.fc-checkbox[data-size='large'][data-indeterminate='true'] .fc-checkbox__box::after {
-  width: 10px;
+/* 半选优先于选中：把勾收回去 */
+.fc-checkbox[data-indeterminate='true'] .fc-checkbox__mark {
+  stroke-dashoffset: 20;
+  opacity: 0;
+  transition: none;
 }
 
 /* 未选中：hover / active 只改描边和标签色 */

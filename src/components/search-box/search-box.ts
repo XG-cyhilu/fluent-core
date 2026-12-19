@@ -36,9 +36,6 @@ const clearGlyph = (): SVGSVGElement => icon(glyph.close, 12);
 export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
   const element = h('div', 'fc-search-box');
 
-  const icon = h('span', 'fc-search-box__icon');
-  icon.append(searchGlyph());
-
   const control = document.createElement('input');
   control.type = 'search';
   control.className = 'fc-search-box__control';
@@ -49,7 +46,14 @@ export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
   clearBtn.setAttribute('aria-label', '清空搜索');
   clearBtn.append(clearGlyph());
 
-  element.append(icon, control, clearBtn);
+  // 放大镜放右侧，做成可点击的搜索按钮（WinUI AutoSuggestBox 的查询按钮在右侧）
+  const searchBtn = document.createElement('button');
+  searchBtn.type = 'button';
+  searchBtn.className = 'fc-search-box__search fc-focusable';
+  searchBtn.setAttribute('aria-label', '搜索');
+  searchBtn.append(searchGlyph());
+
+  element.append(control, clearBtn, searchBtn);
 
   let state: Required<Pick<FSearchBoxOptions, 'value' | 'size' | 'disabled'>> & FSearchBoxOptions = {
     value: '',
@@ -71,6 +75,8 @@ export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
     if (state.placeholder !== undefined) control.placeholder = state.placeholder;
     if (state.name) control.name = state.name;
     else control.removeAttribute('name');
+    clearBtn.disabled = !!state.disabled;
+    searchBtn.disabled = !!state.disabled;
     control.setAttribute('aria-label', fLabel('search', state.ariaLabel));
     syncFilled();
   };
@@ -80,11 +86,20 @@ export function FSearchBox(initial: FSearchBoxOptions = {}): FSearchBoxHandle {
     syncFilled();
   });
 
+  const emitSearch = () => {
+    element.dispatchEvent(new CustomEvent('search', { detail: { value: control.value }, bubbles: true }));
+  };
+
   control.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.isComposing) {
       event.preventDefault();
-      element.dispatchEvent(new CustomEvent('search', { detail: { value: control.value }, bubbles: true }));
+      emitSearch();
     }
+  });
+
+  searchBtn.addEventListener('click', () => {
+    if (state.disabled) return;
+    emitSearch();
   });
 
   clearBtn.addEventListener('click', () => {

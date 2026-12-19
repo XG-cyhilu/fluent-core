@@ -38,6 +38,22 @@ export function FCheckbox(initial: FCheckboxOptions = {}): FCheckboxHandle {
   const box = h('span', 'fc-checkbox__box');
   box.setAttribute('aria-hidden', 'true');
 
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const glyphSvg = document.createElementNS(svgNS, 'svg');
+  glyphSvg.setAttribute('class', 'fc-checkbox__glyph');
+  glyphSvg.setAttribute('viewBox', '0 0 16 16');
+  glyphSvg.setAttribute('aria-hidden', 'true');
+  const markPath = document.createElementNS(svgNS, 'path');
+  markPath.setAttribute('class', 'fc-checkbox__mark');
+  markPath.setAttribute('d', 'M3.5 8.3 L6.4 11.2 L12.5 4.7');
+  markPath.setAttribute('pathLength', '20');
+  const dashPath = document.createElementNS(svgNS, 'path');
+  dashPath.setAttribute('class', 'fc-checkbox__dash');
+  dashPath.setAttribute('d', 'M4 8 H12');
+  dashPath.setAttribute('pathLength', '8');
+  glyphSvg.append(markPath, dashPath);
+  box.append(glyphSvg);
+
   const labelEl = h('span', 'fc-checkbox__label');
 
   element.append(input, box, labelEl);

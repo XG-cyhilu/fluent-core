@@ -1,4 +1,4 @@
-/* 搜索框。输入框 + 放大镜 + 清空按钮，回车抛 search，清空抛 clear。 */
+/* 搜索框。输入框 + 清空按钮 + 右侧放大镜按钮；回车或点放大镜抛 search，清空抛 clear。 */
 
 .fc-search-box {
   position: relative;
@@ -73,14 +73,38 @@
   border-bottom-color: var(--colorNeutralStrokeAccessiblePressed);
 }
 
-.fc-search-box__icon {
+.fc-search-box__search {
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--fc-iconMedium);
-  height: var(--fc-iconMedium);
+  width: 24px;
+  height: 24px;
+  padding: 0;
   color: var(--colorNeutralForeground3);
+  background: transparent;
+  border: 0;
+  border-radius: var(--borderRadiusSmall);
+  cursor: pointer;
+  transition:
+    color var(--durationFaster) var(--curveEasyEase),
+    background-color var(--durationFaster) var(--curveEasyEase);
+}
+
+.fc-search-box__search:hover:not(:disabled) {
+  color: var(--colorNeutralForeground1);
+  background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-search-box__search:active:not(:disabled) {
+  color: var(--colorNeutralForeground1Pressed);
+  background-color: var(--colorNeutralBackground1Pressed);
+}
+
+.fc-search-box__search:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  background: transparent;
+  cursor: not-allowed;
 }
 
 .fc-search-box__control {
@@ -117,11 +141,25 @@
   border: 0;
   border-radius: var(--borderRadiusSmall);
   cursor: pointer;
+  transition:
+    color var(--durationFaster) var(--curveEasyEase),
+    background-color var(--durationFaster) var(--curveEasyEase);
 }
 
-.fc-search-box__clear:hover {
+.fc-search-box__clear:hover:not(:disabled) {
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1Hover);
+}
+
+.fc-search-box__clear:active:not(:disabled) {
+  color: var(--colorNeutralForeground1Pressed);
+  background-color: var(--colorNeutralBackground1Pressed);
+}
+
+.fc-search-box__clear:disabled {
+  color: var(--colorNeutralForegroundDisabled);
+  background: transparent;
+  cursor: not-allowed;
 }
 
 .fc-search-box[data-filled='true'] .fc-search-box__clear {
