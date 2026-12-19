@@ -113,6 +113,9 @@
   border: 0;
   border-radius: var(--borderRadiusSmall);
   cursor: pointer;
+  transition:
+    color var(--durationFaster) var(--curveEasyEase),
+    background-color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-message-bar__dismiss:hover {

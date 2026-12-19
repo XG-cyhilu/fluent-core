@@ -6,8 +6,8 @@ export interface FDismissOptions {
   element: HTMLElement;
   onOutside?: () => void;
   onEscape?: () => void;
-  /** 滚动或窗口尺寸变化时回调（比如右键菜单跟着收起） */
-  onViewportChange?: () => void;
+  /** 滚动或窗口尺寸变化时回调（比如右键菜单跟着收起、下拉跟着重新定位） */
+  onViewportChange?: (event: Event) => void;
   /** 默认 true；键盘焦点在别处时也能第一时间收到 Esc */
   capture?: boolean;
 }
@@ -28,7 +28,7 @@ export function createDismiss(options: FDismissOptions): FDismissWatcher {
   const onKey = (event: KeyboardEvent) => {
     if (event.key === 'Escape') options.onEscape?.();
   };
-  const onViewport = () => options.onViewportChange?.();
+  const onViewport = (event: Event) => options.onViewportChange?.(event);
 
   const start = () => {
     if (active) return;

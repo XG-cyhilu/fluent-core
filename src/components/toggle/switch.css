@@ -55,7 +55,18 @@
   height: 18px;
   border-radius: var(--borderRadiusCircular);
   background-color: currentColor;
-  transition: transform var(--durationNormal) var(--curveEasyEase);
+  transition:
+    transform var(--durationNormal) var(--curveEasyEase),
+    scale var(--durationNormal) var(--curveEasyEase);
+}
+
+/* WinUI 滑块 hover 变大、按下略收 */
+.fc-switch:not(:disabled):hover .fc-switch__thumb {
+  scale: 1.06;
+}
+
+.fc-switch:not(:disabled):active .fc-switch__thumb {
+  scale: 0.94;
 }
 
 @media (prefers-reduced-motion: reduce) {

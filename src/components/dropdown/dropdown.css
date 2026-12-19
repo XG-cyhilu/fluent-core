@@ -109,21 +109,27 @@
   transform: rotate(180deg);
 }
 
+/* WinUI Popup 表面：Acrylic 半透明 + 模糊，8px 圆角、1px 细描边、浮层阴影。
+   顶层 Popover 定位由 JS 计算（fixed），宽度不小于触发器，可随内容变宽。 */
 .fc-dropdown__list {
-  position: absolute;
-  z-index: 500;
-  top: calc(100% + var(--spacingVerticalXS));
-  left: 0;
-  right: 0;
+  position: fixed;
+  inset: auto;
+  z-index: 950;
   box-sizing: border-box;
-  max-height: 80vh;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-height: 504px;
   margin: 0;
-  padding: var(--spacingVerticalXS);
+  padding: var(--spacingVerticalXS) 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   list-style: none;
-  background-color: var(--colorNeutralBackground1);
-  border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
-  border-radius: var(--borderRadiusMedium);
+  color: var(--colorNeutralForeground1);
+  background-color: color-mix(in srgb, var(--colorNeutralBackground1) 86%, transparent);
+  -webkit-backdrop-filter: blur(30px) saturate(125%);
+  backdrop-filter: blur(30px) saturate(125%);
+  border: var(--strokeWidthThin) solid color-mix(in srgb, var(--colorNeutralStroke1) 65%, transparent);
+  border-radius: var(--borderRadiusXLarge);
   box-shadow: var(--shadow16);
 }
 
@@ -135,22 +141,77 @@
   display: none;
 }
 
-.fc-dropdown[data-open='true'] .fc-dropdown__list {
-  animation: fc-popup-in var(--durationFast) var(--curveEasyEase);
+/* WinUI SplitOpenThemeAnimation：不透明，裁剪区从 50% 高度展开满高，250ms cubic-bezier(0,0,0,1) */
+.fc-dropdown[data-open='true'] .fc-dropdown__list[data-placement='below'] {
+  animation: fc-dropdown-expand-below 250ms var(--curveDecelerateMid);
 }
 
+.fc-dropdown[data-open='true'] .fc-dropdown__list[data-placement='above'] {
+  animation: fc-dropdown-expand-above 250ms var(--curveDecelerateMid);
+}
+
+@keyframes fc-dropdown-expand-below {
+  from {
+    clip-path: inset(0 0 50% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes fc-dropdown-expand-above {
+  from {
+    clip-path: inset(50% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* WinUI ComboBoxItem：5/2 外边距、3px 圆角、5/11/7 内边距；底部微描边 */
 .fc-dropdown__option {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--spacingHorizontalXS);
+  box-sizing: border-box;
   min-height: 32px;
-  padding: var(--spacingVerticalSNudge) var(--spacingHorizontalS);
-  border-radius: var(--borderRadiusMedium);
+  margin: 2px 5px;
+  padding: 5px 11px 7px;
+  border: var(--strokeWidthThin) solid transparent;
+  border-radius: 3px;
   color: var(--colorNeutralForeground1);
   cursor: pointer;
   transition:
     background-color var(--durationFaster) var(--curveEasyEase),
+    border-color var(--durationFaster) var(--curveEasyEase),
     color var(--durationFaster) var(--curveEasyEase);
+}
+
+/* WinUI 选中态左侧 3×16 品牌竖条（ComboBoxItemPill），按下缩到 0.625 */
+.fc-dropdown__option::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  border-radius: 1.5px;
+  background-color: var(--colorBrandBackground);
+  opacity: 0;
+  transform: translateY(-50%) scaleY(1);
+  transition:
+    opacity var(--durationFaster) var(--curveEasyEase),
+    transform 167ms var(--curveDecelerateMid);
+}
+
+.fc-dropdown__option[data-selected='true']::before {
+  opacity: 1;
+}
+
+.fc-dropdown__option[data-selected='true'] {
+  background-color: var(--colorNeutralBackground1Selected);
+  border-color: color-mix(in srgb, var(--colorNeutralStroke1) 45%, transparent);
+  color: var(--colorNeutralForeground1);
 }
 
 .fc-dropdown__option:hover:not([data-disabled='true']),
@@ -164,22 +225,13 @@
   color: var(--colorNeutralForeground1Pressed);
 }
 
+.fc-dropdown__option:active:not([data-disabled='true'])::before {
+  transform: translateY(-50%) scaleY(0.625);
+}
+
 .fc-dropdown__option[data-disabled='true'] {
   color: var(--colorNeutralForegroundDisabled);
   pointer-events: none;
-}
-
-.fc-dropdown__check {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  margin-left: calc(var(--spacingHorizontalXXS) * -1);
-  margin-right: var(--spacingHorizontalXXS);
-  color: inherit;
-}
-
-.fc-dropdown__check[data-empty='true'] {
-  visibility: hidden;
 }
 
 .fc-dropdown__label {

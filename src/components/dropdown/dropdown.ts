@@ -40,9 +40,6 @@ let dropdownSeq = 0;
 const chevronIcon = () =>
   icon('M3.3 5.7a1 1 0 0 1 1.4 0L8 8.9l3.3-3.2a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z');
 
-const checkIcon = () =>
-  icon('M13.4 4.3a1 1 0 0 1 .3 1.4l-6 7a1 1 0 0 1-1.5 0l-3-3.4a1 1 0 0 1 1.5-1.4l2.2 2.6l5.3-6.2a1 1 0 0 1 1.4-.1z');
-
 export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   const seq = ++dropdownSeq;
   const element = h('div', 'fc-dropdown');
@@ -66,6 +63,8 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
   list.setAttribute('role', 'listbox');
   list.tabIndex = -1;
   list.setAttribute('aria-labelledby', trigger.id);
+  // 走浏览器顶层（Popover API）：弹层脱离父级裁剪和堆叠上下文，像 WinUI Popup 一样直接浮在上面
+  if (typeof list.showPopover === 'function') list.setAttribute('popover', 'manual');
   trigger.setAttribute('aria-controls', list.id);
 
   element.append(trigger, list);
@@ -121,14 +120,9 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
       item.setAttribute('aria-selected', option.value === state.value ? 'true' : 'false');
       item.setAttribute('aria-disabled', option.disabled ? 'true' : 'false');
 
-      const check = checkIcon();
-      check.classList.add('fc-dropdown__check');
-      if (option.value !== state.value) check.dataset.empty = 'true';
-
       const label = h('span', 'fc-dropdown__label');
       label.textContent = option.label;
-
-      item.append(check, label);
+      item.append(label);
       item.addEventListener('click', () => {
         if (option.disabled) return;
         activeIndex = index;
@@ -143,17 +137,56 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
     list.removeAttribute('aria-activedescendant');
   };
 
+  // WinUI ComboBox：弹层贴着触发器下沿（重叠 1px）或翻到上方，宽度不小于触发器，最高 504px
+  const positionList = () => {
+    const rect = trigger.getBoundingClientRect();
+    const edge = 8;
+    const overlap = 1;
+    const viewportHeight = window.innerHeight;
+    list.style.minWidth = `${rect.width}px`;
+    list.style.maxHeight = '504px';
+    const naturalHeight = Math.min(list.scrollHeight || 0, 504);
+    const spaceBelow = viewportHeight - rect.bottom;
+    const spaceAbove = rect.top;
+    const below = spaceBelow >= naturalHeight + edge || spaceBelow >= spaceAbove;
+    const available = Math.max(80, (below ? spaceBelow : spaceAbove) - edge);
+    list.style.maxHeight = `${Math.min(504, available)}px`;
+    list.style.top = below ? `${rect.bottom - overlap}px` : 'auto';
+    list.style.bottom = below ? 'auto' : `${viewportHeight - rect.top - overlap}px`;
+    list.dataset.placement = below ? 'below' : 'above';
+    list.style.left = `${rect.left}px`;
+    const width = list.offsetWidth || rect.width;
+    const left = Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge));
+    list.style.left = `${left}px`;
+  };
+
+  const hideList = () => {
+    if (typeof list.hidePopover === 'function' && list.matches(':popover-open')) {
+      list.hidePopover();
+    }
+  };
+
   const setOpen = (next: boolean) => {
     if (open === next) return;
     open = next;
     element.dataset.open = open ? 'true' : 'false';
     trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
+      if (typeof list.showPopover === 'function') {
+        try {
+          list.showPopover();
+        } catch {
+          // 老环境 / 被禁用时退回普通 fixed 定位
+          list.removeAttribute('popover');
+        }
+      }
+      positionList();
       const selectedIndex = state.options.findIndex((o) => o.value === state.value && !o.disabled);
       const firstEnabled = enabledIndexes()[0] ?? 0;
       setActive(selectedIndex >= 0 ? selectedIndex : firstEnabled);
       list.focus({ preventScroll: true });
     } else {
+      hideList();
       list.removeAttribute('aria-activedescendant');
       activeIndex = -1;
     }
@@ -272,6 +305,11 @@ export function FDropdown(initial: FDropdownOptions): FDropdownHandle {
       if (!open) return;
       setOpen(false);
       trigger.focus();
+    },
+    onViewportChange: (event) => {
+      // 列表自己滚动时不用重算，只在页面/容器滚动或窗口缩放时跟随触发器
+      if (!open || (event.target instanceof Node && list.contains(event.target))) return;
+      positionList();
     },
   });
   element.addEventListener('open-change', (event) => {

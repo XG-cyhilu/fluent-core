@@ -1,4 +1,5 @@
-/* 复选框。照官方 Checkbox 抄：盒子 16 / 20，圆角 2，无动画；状态颜色靠 CSS 变量切。
+/* 复选框。盒子 16 / 20，圆角 2；颜色靠 CSS 变量切。
+   WinUI 勾是 AnimatedAccept 画出来的，这里用勾的缩放落位近似（167ms，0,0,0,1）。
    官方默认标签是 foreground3（偏灰），选中/半选才转 foreground1。 */
 
 .fc-checkbox {
@@ -47,6 +48,9 @@
   border-radius: var(--borderRadiusSmall);
   background-color: var(--fc-checkBackground);
   pointer-events: none;
+  transition:
+    background-color var(--durationFaster) var(--curveEasyEase),
+    border-color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-checkbox[data-size='large'] .fc-checkbox__box {
@@ -69,6 +73,18 @@
   border-right-width: 2px;
   border-bottom-width: 2px;
   transform: rotate(45deg);
+  animation: fc-check-mark-in 167ms var(--curveDecelerateMid);
+}
+
+@keyframes fc-check-mark-in {
+  from {
+    opacity: 0;
+    transform: rotate(45deg) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
 }
 
 .fc-checkbox[data-size='large'][data-checked='true'] .fc-checkbox__box::after {
@@ -83,6 +99,19 @@
   margin: 0;
   border: 0;
   background-color: var(--fc-checkColor);
+  transform: none;
+  animation: fc-check-bar-in 167ms var(--curveDecelerateMid);
+}
+
+@keyframes fc-check-bar-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 .fc-checkbox[data-size='large'][data-indeterminate='true'] .fc-checkbox__box::after {
@@ -147,6 +176,7 @@
 }
 
 .fc-checkbox__label {
+  transition: color var(--durationFaster) var(--curveEasyEase);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
