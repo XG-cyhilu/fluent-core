@@ -114,10 +114,14 @@
 .fc-accordion__panel-inner {
   min-height: 0;
   overflow: hidden;
-  padding-bottom: var(--spacingVerticalM);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
   color: var(--colorNeutralForeground2);
+}
+
+/* 下内边距放在裁剪层里面，收起时才能跟着 0fr 一起被裁掉 */
+.fc-accordion__panel-body {
+  padding-bottom: var(--spacingVerticalM);
 }
 
 .fc-accordion[data-size='small'] .fc-accordion__panel-inner {

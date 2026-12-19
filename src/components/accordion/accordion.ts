@@ -68,11 +68,17 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
     }
   };
 
+  const syncRoot = () => {
+    element.dataset.size = state.size;
+    element.dataset.expandIcon = state.expandIconPosition;
+    if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
+    else element.removeAttribute('aria-label');
+  };
+
   const render = () => {
     element.replaceChildren();
     rows = [];
-    element.dataset.size = state.size;
-    element.dataset.expandIcon = state.expandIconPosition;
+    syncRoot();
 
     for (const item of state.items) {
       const open = openIds.includes(item.id);
@@ -97,8 +103,10 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
       const panel = h('div', 'fc-accordion__panel');
       panel.setAttribute('role', 'region');
       const inner = h('div', 'fc-accordion__panel-inner');
-      if (Array.isArray(item.content)) inner.append(...item.content);
-      else inner.append(item.content);
+      const body = h('div', 'fc-accordion__panel-body');
+      if (Array.isArray(item.content)) body.append(...item.content);
+      else body.append(item.content);
+      inner.append(body);
       panel.append(inner);
 
       header.addEventListener('click', () => {
@@ -130,22 +138,24 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
       element.append(row);
       rows.push([item, row, header]);
     }
-
-    if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-    else element.removeAttribute('aria-label');
   };
+
+  // 受控回灌 update({ items }) 时，只有 expanded 变化就原地同步，别整棵重建把过渡打断
+  const canPatch = (): boolean =>
+    rows.length === state.items.length &&
+    state.items.every((item, index) => {
+      const prev = rows[index][0];
+      return prev.id === item.id && prev.title === item.title && prev.disabled === item.disabled && prev.content === item.content;
+    });
 
   const apply = (patch: Partial<FAccordionOptions>) => {
     state = { ...state, ...patch };
     if ('items' in patch) {
       openIds = state.items.filter((item) => item.expanded && !item.disabled).map((item) => item.id);
-      render();
-    } else {
-      element.dataset.size = state.size;
-      element.dataset.expandIcon = state.expandIconPosition;
-      if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
-      else element.removeAttribute('aria-label');
+      if (canPatch()) sync();
+      else render();
     }
+    syncRoot();
   };
 
   apply(initial);
