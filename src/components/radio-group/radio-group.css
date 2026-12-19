@@ -1,6 +1,6 @@
-/* 单选组。圆圈 16px；未选中标签为 foreground3。
-   选中时描边走 compoundBrand，内点用 currentColor 缩到 62.5%。
-   动效照 WinUI RadioButton：内点 hover 放大、按下缩小，选中时落位。 */
+/* 单选组。照 WinUI RadioButton：外圈 20px，未选中有 3% 中性填充；
+   未选中标签为 foreground1。选中时整个外圈填品牌色、内点反白（12px / 60%），
+   hover 14、按下 10；禁用降级为灰底灰点。 */
 
 .fc-radio-group {
   display: flex;
@@ -44,13 +44,13 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   margin: var(--spacingVerticalS) var(--spacingHorizontalS);
   overflow: hidden;
   border: var(--strokeWidthThin) solid var(--colorNeutralStrokeAccessible);
   border-radius: var(--borderRadiusCircular);
-  background-color: transparent;
+  background-color: color-mix(in srgb, var(--colorNeutralForeground1) 3%, transparent);
   color: transparent;
   pointer-events: none;
   transition:
@@ -61,11 +61,11 @@
 /* WinUI RadioButton CheckGlyph：hover 放大 250ms、按下缩小 250ms，曲线均 (0,0,0,1) */
 .fc-radio__dot::after {
   content: '';
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   border-radius: var(--borderRadiusCircular);
   background-color: currentColor;
-  transform: scale(0.625);
+  transform: scale(0.6);
   transition: transform var(--fc-motionNormal) var(--fc-motionCurve);
 }
 
@@ -73,15 +73,16 @@
   align-self: center;
   padding: var(--spacingVerticalS) var(--spacingHorizontalS) var(--spacingVerticalS)
     var(--spacingHorizontalXS);
-  margin-top: calc((16px - var(--lineHeightBase300)) / 2);
-  margin-bottom: calc((16px - var(--lineHeightBase300)) / 2);
-  color: var(--colorNeutralForeground3);
+  margin-top: calc((20px - var(--lineHeightBase300)) / 2);
+  margin-bottom: calc((20px - var(--lineHeightBase300)) / 2);
+  color: var(--colorNeutralForeground1);
   transition: color var(--fc-motionFaster) linear;
 }
 
 .fc-radio[data-checked='true'] .fc-radio__dot {
   border-color: var(--colorCompoundBrandStroke);
-  color: var(--colorCompoundBrandForeground1);
+  background-color: var(--colorCompoundBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
 }
 
 .fc-radio[data-checked='true'] .fc-radio__dot::after {
@@ -93,7 +94,7 @@
     transform: scale(0);
   }
   to {
-    transform: scale(0.625);
+    transform: scale(0.6);
   }
 }
 
@@ -101,34 +102,30 @@
   color: var(--colorNeutralForeground1);
 }
 
-.fc-radio:hover:not([data-disabled='true']) .fc-radio__label {
-  color: var(--colorNeutralForeground2);
-}
-
 .fc-radio:hover:not([data-disabled='true']) .fc-radio__dot {
   border-color: var(--colorNeutralStrokeAccessibleHover);
+  background-color: color-mix(in srgb, var(--colorNeutralForeground1) 6%, transparent);
 }
 
 .fc-radio[data-checked='true']:hover:not([data-disabled='true']) .fc-radio__dot {
   border-color: var(--colorCompoundBrandStrokeHover);
-  color: var(--colorCompoundBrandForeground1Hover);
+  background-color: var(--colorCompoundBrandBackgroundHover);
+  color: var(--colorNeutralForegroundOnBrand);
 }
 
 .fc-radio:hover:not([data-disabled='true']) .fc-radio__dot::after {
-  transform: scale(0.75);
-}
-
-.fc-radio:active:not([data-disabled='true']) .fc-radio__label {
-  color: var(--colorNeutralForeground1);
+  transform: scale(0.7);
 }
 
 .fc-radio:active:not([data-disabled='true']) .fc-radio__dot {
   border-color: var(--colorNeutralStrokeAccessiblePressed);
+  background-color: color-mix(in srgb, var(--colorNeutralForeground1) 9%, transparent);
 }
 
 .fc-radio[data-checked='true']:active:not([data-disabled='true']) .fc-radio__dot {
   border-color: var(--colorCompoundBrandStrokePressed);
-  color: var(--colorCompoundBrandForeground1Pressed);
+  background-color: var(--colorCompoundBrandBackgroundPressed);
+  color: var(--colorNeutralForegroundOnBrand);
 }
 
 .fc-radio:active:not([data-disabled='true']) .fc-radio__dot::after {
@@ -140,8 +137,10 @@
   pointer-events: none;
 }
 
-.fc-radio[data-disabled='true'] .fc-radio__dot {
+.fc-radio[data-disabled='true'] .fc-radio__dot,
+.fc-radio[data-disabled='true'][data-checked='true'] .fc-radio__dot {
   border-color: var(--colorNeutralStrokeDisabled);
+  background-color: var(--colorNeutralBackgroundDisabled);
   color: var(--colorNeutralForegroundDisabled);
 }
 

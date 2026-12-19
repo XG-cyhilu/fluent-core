@@ -38,9 +38,9 @@
   user-select: none;
   -webkit-user-select: none;
   transition:
-    color var(--durationFast) var(--fc-curveEnter),
-    background-color var(--durationFast) var(--fc-curveEnter),
-    border-color var(--durationFast) var(--fc-curveEnter);
+    color var(--fc-motionFaster) linear,
+    background-color var(--fc-motionFaster) linear,
+    border-color var(--fc-motionFaster) linear;
 }
 
 .fc-control[data-size='small'] {
@@ -73,7 +73,7 @@
   border-radius: inherit;
   background-color: transparent;
   pointer-events: none;
-  transition: background-color var(--durationUltraFast) var(--fc-curveEnter);
+  transition: background-color var(--fc-motionFaster) linear;
 }
 
 .fc-control:hover:not(:disabled):not([aria-disabled='true'])::after {

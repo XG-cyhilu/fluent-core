@@ -1,11 +1,11 @@
-/* 按钮。尺寸、过渡、状态色全部照官方 Button（react-button）抄。
-   官方不用叠 tint，hover 直接换 token，所以这里关掉 base 的状态层。 */
+/* 按钮。尺寸、过渡、状态色照 WinUI Button：
+   内边距 11,5,11,6，无最小宽度，高度 32 / 小 24 / 大 40，过渡 83ms 线性。 */
 
 .fc-btn {
-  min-width: 96px;
+  min-width: 0;
   max-width: 100%;
   min-height: var(--fc-sizeMedium);
-  padding: 5px 12px;
+  padding: 5px 11px 6px 11px;
   gap: var(--spacingHorizontalSNudge);
   font-size: var(--fontSizeBase300);
   font-weight: var(--fontWeightSemibold);
@@ -29,9 +29,9 @@
 }
 
 .fc-btn[data-size='small'] {
-  min-width: 64px;
+  min-width: 0;
   min-height: var(--fc-sizeSmall);
-  padding: 3px 8px;
+  padding: 3px 8px 4px 8px;
   gap: var(--spacingHorizontalXS);
   font-size: var(--fontSizeBase200);
   font-weight: var(--fontWeightRegular);
@@ -40,9 +40,9 @@
 }
 
 .fc-btn[data-size='large'] {
-  min-width: 96px;
+  min-width: 0;
   min-height: var(--fc-sizeLarge);
-  padding: 8px 16px;
+  padding: 8px 16px 9px 16px;
   gap: var(--spacingHorizontalSNudge);
   font-size: var(--fontSizeBase400);
   font-weight: var(--fontWeightSemibold);

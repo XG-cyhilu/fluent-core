@@ -91,16 +91,17 @@
   opacity: 1;
 }
 
+/* WinUI NavigationView 抽屉：展开 350ms、收起 120ms，曲线 (0.1,0.9,0.2,1) */
 .fc-panel[data-variant='drawer'] .fc-panel__surface {
   transition:
-    transform var(--fc-durationExit) var(--fc-curveExit),
-    opacity var(--fc-durationExit) var(--fc-curveExit);
+    transform var(--fc-motionPaneClose) var(--fc-motionPaneCurve),
+    opacity var(--fc-motionPaneClose) var(--fc-motionPaneCurve);
 }
 
 .fc-panel[data-variant='drawer'][data-open='true'] .fc-panel__surface {
   transition:
-    transform var(--fc-durationEnter) var(--fc-curveEnter),
-    opacity var(--fc-durationEnter) var(--fc-curveEnter);
+    transform var(--fc-motionPaneOpen) var(--fc-motionPaneCurve),
+    opacity var(--fc-motionPaneOpen) var(--fc-motionPaneCurve);
 }
 
 .fc-panel[data-variant='sheet'] .fc-panel__surface {

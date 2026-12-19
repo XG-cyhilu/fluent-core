@@ -41,7 +41,7 @@
   margin: var(--spacingVerticalS) var(--spacingHorizontalS);
   border: var(--strokeWidthThin) solid currentColor;
   border-radius: var(--borderRadiusCircular);
-  background-color: transparent;
+  background-color: color-mix(in srgb, var(--colorNeutralForeground1) 3%, transparent);
   color: var(--colorNeutralStrokeAccessible);
   transition:
     background-color var(--fc-motionFaster) linear,
@@ -113,10 +113,12 @@
 /* 未选中 hover / active */
 .fc-switch:not(:disabled):hover .fc-switch__track {
   color: var(--colorNeutralStrokeAccessibleHover);
+  background-color: color-mix(in srgb, var(--colorNeutralForeground1) 6%, transparent);
 }
 
 .fc-switch:not(:disabled):active .fc-switch__track {
   color: var(--colorNeutralStrokeAccessiblePressed);
+  background-color: color-mix(in srgb, var(--colorNeutralForeground1) 9%, transparent);
 }
 
 /* 选中：compoundBrand 轨道 + 反白滑块 */

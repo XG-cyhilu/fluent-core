@@ -15,6 +15,10 @@
   --fc-motionSlow: 333ms;
   --fc-motionCurve: cubic-bezier(0, 0, 0, 1);
   --fc-motionCurveExit: cubic-bezier(1, 1, 0, 1);
+  /* WinUI NavigationView 抽屉/侧栏：展开 350ms、收起 120ms，曲线 (0.1,0.9,0.2,1) */
+  --fc-motionPaneOpen: 350ms;
+  --fc-motionPaneClose: 120ms;
+  --fc-motionPaneCurve: cubic-bezier(0.1, 0.9, 0.2, 1);
 }
 
 .fc-motion-enter {

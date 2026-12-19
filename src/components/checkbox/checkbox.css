@@ -1,10 +1,10 @@
-/* 复选框。盒子 16 / 20，圆角 2；颜色靠 CSS 变量切。
-   WinUI 的勾是 AnimatedAccept 画出来的，这里用 SVG 描边绘制来还原（267ms，0,0,0,1）。
-   官方默认标签是 foreground3（偏灰），选中/半选才转 foreground1。 */
+/* 复选框。照 WinUI CheckBox：盒子 20px（large 24）、圆角 4、描边 1；
+   默认 3% 中性填充 + 标签 foreground1，半选也是品牌实底 + 反白横杠；
+   勾是 AnimatedAccept 的 267ms 绘制，这里用 SVG 描边还原。 */
 
 .fc-checkbox {
   --fc-checkBorder: var(--colorNeutralStrokeAccessible);
-  --fc-checkBackground: transparent;
+  --fc-checkBackground: color-mix(in srgb, var(--colorNeutralForeground1) 3%, transparent);
   --fc-checkColor: transparent;
 
   position: relative;
@@ -12,7 +12,7 @@
   align-items: center;
   cursor: pointer;
   max-width: fit-content;
-  color: var(--colorNeutralForeground3);
+  color: var(--colorNeutralForeground1);
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
@@ -41,11 +41,11 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   margin: var(--spacingVerticalS) var(--spacingHorizontalS);
   border: var(--strokeWidthThin) solid var(--fc-checkBorder);
-  border-radius: var(--borderRadiusSmall);
+  border-radius: var(--borderRadiusMedium);
   background-color: var(--fc-checkBackground);
   pointer-events: none;
   transition:
@@ -54,8 +54,8 @@
 }
 
 .fc-checkbox[data-size='large'] .fc-checkbox__box {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 /* 勾 / 半选：SVG 描边绘制（WinUI AnimatedAccept 是画出来的），267ms 缓出 */
@@ -117,20 +117,18 @@
   transition: none;
 }
 
-/* 未选中：hover / active 只改描边和标签色 */
+/* 未选中：hover / active 提亮填充，标签保持 foreground1 */
 .fc-checkbox:not([data-disabled='true'])[data-checked='false'][data-indeterminate='false']:hover {
-  color: var(--colorNeutralForeground2);
-  --fc-checkBorder: var(--colorNeutralStrokeAccessibleHover);
+  --fc-checkBackground: color-mix(in srgb, var(--colorNeutralForeground1) 6%, transparent);
 }
 
 .fc-checkbox:not([data-disabled='true'])[data-checked='false'][data-indeterminate='false']:active {
-  color: var(--colorNeutralForeground1);
   --fc-checkBorder: var(--colorNeutralStrokeAccessiblePressed);
+  --fc-checkBackground: color-mix(in srgb, var(--colorNeutralForeground1) 9%, transparent);
 }
 
-/* 选中：compoundBrand 底 + 反白勾 */
+/* 选中：品牌实底 + 反白勾 */
 .fc-checkbox[data-checked='true'] {
-  color: var(--colorNeutralForeground1);
   --fc-checkBorder: var(--colorCompoundBrandBackground);
   --fc-checkBackground: var(--colorCompoundBrandBackground);
   --fc-checkColor: var(--colorNeutralForegroundOnBrand);
@@ -146,22 +144,21 @@
   --fc-checkBackground: var(--colorCompoundBrandBackgroundPressed);
 }
 
-/* 半选：品牌描边 + 品牌横杠，底色透明 */
+/* 半选：WinUI 也是品牌实底 + 反白横杠 */
 .fc-checkbox[data-indeterminate='true'] {
-  color: var(--colorNeutralForeground1);
-  --fc-checkBorder: var(--colorCompoundBrandStroke);
-  --fc-checkBackground: transparent;
-  --fc-checkColor: var(--colorCompoundBrandForeground1);
+  --fc-checkBorder: var(--colorCompoundBrandBackground);
+  --fc-checkBackground: var(--colorCompoundBrandBackground);
+  --fc-checkColor: var(--colorNeutralForegroundOnBrand);
 }
 
 .fc-checkbox[data-indeterminate='true']:not([data-disabled='true']):hover {
-  --fc-checkBorder: var(--colorCompoundBrandStrokeHover);
-  --fc-checkColor: var(--colorCompoundBrandForeground1Hover);
+  --fc-checkBorder: var(--colorCompoundBrandBackgroundHover);
+  --fc-checkBackground: var(--colorCompoundBrandBackgroundHover);
 }
 
 .fc-checkbox[data-indeterminate='true']:not([data-disabled='true']):active {
-  --fc-checkBorder: var(--colorCompoundBrandStrokePressed);
-  --fc-checkColor: var(--colorCompoundBrandForeground1Pressed);
+  --fc-checkBorder: var(--colorCompoundBrandBackgroundPressed);
+  --fc-checkBackground: var(--colorCompoundBrandBackgroundPressed);
 }
 
 /* 禁用：描边、勾、标签一起降级 */
@@ -174,17 +171,22 @@
   pointer-events: none;
 }
 
+.fc-checkbox[data-disabled='true'][data-checked='true'],
+.fc-checkbox[data-disabled='true'][data-indeterminate='true'] {
+  --fc-checkBackground: var(--colorNeutralBackgroundDisabled);
+}
+
 .fc-checkbox__label {
   transition: color var(--fc-motionFaster) linear;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   padding: var(--spacingVerticalS) var(--spacingHorizontalS);
-  margin-top: calc((16px - var(--lineHeightBase300)) / 2);
-  margin-bottom: calc((16px - var(--lineHeightBase300)) / 2);
+  margin-top: calc((20px - var(--lineHeightBase300)) / 2);
+  margin-bottom: calc((20px - var(--lineHeightBase300)) / 2);
 }
 
 .fc-checkbox[data-size='large'] .fc-checkbox__label {
-  margin-top: calc((20px - var(--lineHeightBase300)) / 2);
-  margin-bottom: calc((20px - var(--lineHeightBase300)) / 2);
+  margin-top: calc((24px - var(--lineHeightBase300)) / 2);
+  margin-bottom: calc((24px - var(--lineHeightBase300)) / 2);
 }

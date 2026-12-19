@@ -1,5 +1,5 @@
-/* 工具提示。照官方 Tooltip 抄：白底黑字、4px 圆角、4/11/6/11 内边距，
-   阴影用 drop-shadow（不用 box-shadow）；出现时按 WinUI ToolTip 做一次淡入。 */
+/* 工具提示。照 WinUI ToolTip 抄：padding 9,6,9,8，最大宽度 320，4px 圆角，
+   阴影用 drop-shadow（不用 box-shadow）；出现时按 FadeInThemeAnimation 淡入。 */
 
 .fc-tooltip {
   position: relative;
@@ -14,8 +14,8 @@
   bottom: calc(100% + var(--spacingVerticalM));
   transform: translateX(-50%);
   box-sizing: border-box;
-  max-width: 240px;
-  padding: 4px 11px 6px 11px;
+  max-width: 320px;
+  padding: 6px 9px 8px 9px;
   font-family: var(--fontFamilyBase);
   font-size: var(--fontSizeBase200);
   line-height: var(--lineHeightBase200);
