@@ -38,9 +38,9 @@
 .fc-card[data-interactive='true'] {
   cursor: pointer;
   transition:
-    background-color var(--durationFaster) var(--curveEasyEase),
-    box-shadow var(--durationFaster) var(--curveEasyEase),
-    color var(--durationFaster) var(--curveEasyEase);
+    background-color var(--fc-motionFaster) linear,
+    box-shadow var(--fc-motionFaster) var(--fc-motionCurve),
+    color var(--fc-motionFaster) linear;
 }
 
 .fc-card[data-interactive='true']:hover {

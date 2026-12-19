@@ -89,7 +89,7 @@
   border: var(--strokeWidthThin) solid transparent;
   border-radius: var(--borderRadiusNone);
   cursor: pointer;
-  transition: box-shadow var(--durationFast) var(--fc-curveEnter);
+  transition: box-shadow var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 .fc-swatch:hover:not(:disabled) {

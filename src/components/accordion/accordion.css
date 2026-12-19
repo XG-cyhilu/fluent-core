@@ -32,7 +32,7 @@
   border: 0;
   border-radius: var(--borderRadiusMedium);
   cursor: pointer;
-  transition: background-color var(--durationFast) var(--fc-curveEnter);
+  transition: background-color var(--fc-motionFaster) linear;
 }
 
 .fc-accordion__header:hover:not(:disabled) {
@@ -76,7 +76,7 @@
   height: var(--fc-iconMedium);
   margin-right: var(--spacingHorizontalS);
   color: inherit;
-  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+  transition: transform var(--fc-motionFast) var(--fc-motionCurveExit);
 }
 
 .fc-accordion[data-expand-icon='end'] .fc-accordion__chevron {
@@ -87,6 +87,7 @@
 
 .fc-accordion__item[data-expanded='true'] .fc-accordion__chevron {
   transform: rotate(90deg);
+  transition: transform var(--fc-motionSlow) var(--fc-motionCurve);
 }
 
 .fc-accordion__title {
@@ -101,23 +102,22 @@
   display: grid;
   grid-template-rows: 0fr;
   margin: 0 var(--spacingHorizontalM);
-  transition: grid-template-rows var(--durationNormal) var(--curveDecelerateMid);
+  /* WinUI Expander：收起 167ms 曲线 (1,1,0,1)，展开 333ms 曲线 (0,0,0,1) */
+  transition: grid-template-rows var(--fc-motionFast) var(--fc-motionCurveExit);
 }
 
 .fc-accordion__item[data-expanded='true'] .fc-accordion__panel {
   grid-template-rows: 1fr;
+  transition: grid-template-rows var(--fc-motionSlow) var(--fc-motionCurve);
 }
 
 .fc-accordion__panel-inner {
   min-height: 0;
   overflow: hidden;
+  padding-bottom: var(--spacingVerticalM);
   font-size: var(--fontSizeBase300);
   line-height: var(--lineHeightBase300);
   color: var(--colorNeutralForeground2);
-}
-
-.fc-accordion__item[data-expanded='true'] .fc-accordion__panel-inner {
-  padding-bottom: var(--spacingVerticalM);
 }
 
 .fc-accordion[data-size='small'] .fc-accordion__panel-inner {

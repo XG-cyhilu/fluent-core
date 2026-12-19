@@ -52,7 +52,7 @@
 }
 
 .fc-table tbody td {
-  transition: background-color var(--durationFaster) var(--curveEasyEase);
+  transition: background-color var(--fc-motionFaster) linear;
 }
 
 .fc-table tbody tr:hover td {
@@ -93,7 +93,7 @@
   width: 12px;
   height: 12px;
   color: var(--colorNeutralForeground3);
-  transition: color var(--durationFaster) var(--curveEasyEase);
+  transition: color var(--fc-motionFaster) linear;
 }
 
 .fc-table__sort-icon[data-active='true'] {

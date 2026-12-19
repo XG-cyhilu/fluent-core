@@ -18,8 +18,8 @@
   border-bottom-color: var(--colorNeutralStrokeAccessible);
   border-radius: var(--borderRadiusMedium);
   transition:
-    border-color var(--durationFast) var(--fc-curveEnter),
-    background-color var(--durationFast) var(--fc-curveEnter);
+    border-color var(--fc-motionFaster) linear,
+    background-color var(--fc-motionFaster) linear;
 }
 
 /* 官方焦点底线：2px compoundBrand，从中间 scaleX(0) 展开 */
@@ -34,13 +34,13 @@
   border-radius: 0 0 var(--borderRadiusMedium) var(--borderRadiusMedium);
   background-color: var(--colorCompoundBrandStroke);
   transform: scaleX(0);
-  transition: transform var(--durationFaster) var(--curveAccelerateMid);
+  transition: transform var(--fc-motionFaster) cubic-bezier(1, 0, 1, 1);
   pointer-events: none;
 }
 
 .fc-textfield:focus-within::after {
   transform: scaleX(1);
-  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+  transition: transform var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 @media (prefers-reduced-motion: reduce) {

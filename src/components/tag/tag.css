@@ -16,9 +16,9 @@
   border: var(--strokeWidthThin) solid transparent;
   border-radius: var(--borderRadiusSmall);
   transition:
-    background-color var(--durationFast) var(--fc-curveEnter),
-    border-color var(--durationFast) var(--fc-curveEnter),
-    color var(--durationFast) var(--fc-curveEnter);
+    background-color var(--fc-motionFaster) linear,
+    border-color var(--fc-motionFaster) linear,
+    color var(--fc-motionFaster) linear;
 }
 
 .fc-tag[data-appearance='primary'] {

@@ -1,5 +1,5 @@
 /* 加载圈。照官方 Spinner 抄：mask 出环形，三层 conic 弧旋转，弧长在 30°~255° 之间伸缩。
-   外圈 1.5s 匀速转，尾巴 1.5s easyEase。 */
+   WinUI ProgressRing 周期 2s（20000000 ticks），这里时长与之一致。 */
 
 .fc-spinner {
   display: inline-flex;
@@ -32,7 +32,7 @@
     white calc(100% - var(--fc-spinnerStroke)) calc(100% - 1px),
     transparent 100%
   );
-  animation: fc-spin var(--fc-spinnerDuration, 1.5s) linear infinite;
+  animation: fc-spin var(--fc-spinnerDuration, 2s) linear infinite;
 }
 
 /* 尾巴：先被 105deg 遮罩切掉，只留下可见弧段 */
@@ -43,7 +43,7 @@
   color: inherit;
   mask-image: conic-gradient(transparent 105deg, white 105deg);
   -webkit-mask-image: conic-gradient(transparent 105deg, white 105deg);
-  animation: fc-spinner-tail var(--fc-spinnerDuration, 1.5s) var(--curveEasyEase) infinite;
+  animation: fc-spinner-tail var(--fc-spinnerDuration, 2s) var(--curveEasyEase) infinite;
 }
 
 .fc-spinner__tail::before,
@@ -56,11 +56,11 @@
 }
 
 .fc-spinner__tail::before {
-  animation: fc-spinner-tail-in var(--fc-spinnerDuration, 1.5s) var(--curveEasyEase) infinite;
+  animation: fc-spinner-tail-in var(--fc-spinnerDuration, 2s) var(--curveEasyEase) infinite;
 }
 
 .fc-spinner__tail::after {
-  animation: fc-spinner-tail-out var(--fc-spinnerDuration, 1.5s) var(--curveEasyEase) infinite;
+  animation: fc-spinner-tail-out var(--fc-spinnerDuration, 2s) var(--curveEasyEase) infinite;
 }
 
 @keyframes fc-spin {

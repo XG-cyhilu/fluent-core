@@ -1,5 +1,6 @@
 /* 进度条。照官方 ProgressBar 抄：轨道 2px / 4px，中性 6 号底，compoundBrand 填充。
-   确定态宽度 300ms ease；不确定态 33% 宽的滑块 3s 匀速滑过。 */
+   确定态宽度 300ms；不确定态按 WinUI ProgressBar.cpp：
+   bar1 宽 40%，1.5s 内 -40% → 120%，bar2 宽 60% 先停 0.75s，再用 1.25s 从 -90% → 99.6%，周期 2s。 */
 
 .fc-progress {
   display: flex;
@@ -32,35 +33,64 @@
   transition: width 0.3s ease;
 }
 
-/* 不确定态：33% 宽，两端渐隐，-100% → 300% 匀速滑 */
+/* 不确定态：WinUI 两条 indicator，宽度 40% / 60%，周期 2s，分段 cubic-bezier(0.4,0,0.6,1) */
+.fc-progress__bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+  background-color: var(--colorCompoundBrandBackground);
+  display: none;
+}
+
 .fc-progress[data-indeterminate='true'] .fc-progress__fill {
-  width: 33%;
-  max-width: 33%;
-  position: relative;
-  transition: none;
-  background-image: linear-gradient(
-    to right,
-    var(--colorNeutralBackground6) 0%,
-    var(--colorTransparentBackground) 50%,
-    var(--colorNeutralBackground6) 100%
-  );
-  animation: fc-progress-slide 3s linear infinite;
+  display: none;
 }
 
-@keyframes fc-progress-slide {
-  from {
-    transform: translateX(-100%);
+.fc-progress[data-indeterminate='true'] .fc-progress__bar {
+  display: block;
+}
+
+.fc-progress__bar--1 {
+  width: 40%;
+  animation: fc-progress-ind1 2s infinite;
+}
+
+.fc-progress__bar--2 {
+  width: 60%;
+  animation: fc-progress-ind2 2s infinite;
+}
+
+@keyframes fc-progress-ind1 {
+  0% {
+    transform: translateX(-40%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
   }
-  to {
-    transform: translateX(300%);
+  75%,
+  100% {
+    transform: translateX(120%);
   }
 }
 
-.fc-progress[data-validation='error'] .fc-progress__fill {
+@keyframes fc-progress-ind2 {
+  0%,
+  37.5% {
+    transform: translateX(-90%);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    transform: translateX(99.6%);
+  }
+}
+
+.fc-progress[data-validation='error'] .fc-progress__fill,
+.fc-progress[data-validation='error'] .fc-progress__bar {
   background-color: var(--colorPaletteRedBackground3);
 }
 
-.fc-progress[data-validation='success'] .fc-progress__fill {
+.fc-progress[data-validation='success'] .fc-progress__fill,
+.fc-progress[data-validation='success'] .fc-progress__bar {
   background-color: var(--colorPaletteGreenBackground3);
 }
 
@@ -74,10 +104,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fc-progress[data-indeterminate='true'] .fc-progress__fill {
+  .fc-progress__bar--1 {
     width: 100%;
-    max-width: 100%;
-    animation: fc-progress-pulse 3s linear infinite;
+    animation: fc-progress-pulse 2s linear infinite;
+  }
+
+  .fc-progress__bar--2 {
+    display: none !important;
   }
 
   @keyframes fc-progress-pulse {

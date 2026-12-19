@@ -6,6 +6,15 @@
   --fc-durationExit: var(--durationFast);
   --fc-curveEnter: var(--curveEasyEase);
   --fc-curveExit: var(--curveDecelerateMid);
+
+  /* WinUI 运动常量：ControlFaster 83 / Fast 167 / Normal 250 ms，KeySpline (0,0,0,1)；
+     收起/退出用 (1,1,0,1)。控件动画统一走这一组，不再各自写数字。 */
+  --fc-motionFaster: 83ms;
+  --fc-motionFast: 167ms;
+  --fc-motionNormal: 250ms;
+  --fc-motionSlow: 333ms;
+  --fc-motionCurve: cubic-bezier(0, 0, 0, 1);
+  --fc-motionCurveExit: cubic-bezier(1, 1, 0, 1);
 }
 
 .fc-motion-enter {

@@ -40,5 +40,5 @@
 .fc-tooltip:hover .fc-tooltip__surface,
 .fc-tooltip:focus-within .fc-tooltip__surface {
   visibility: visible;
-  animation: fc-fade-only var(--durationFast) var(--curveEasyEase);
+  animation: fc-fade-only var(--fc-motionFast) linear;
 }

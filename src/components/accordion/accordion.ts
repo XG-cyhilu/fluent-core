@@ -58,9 +58,19 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
   };
 
   let openIds = state.items.filter((item) => item.expanded && !item.disabled).map((item) => item.id);
+  let rows: [FAccordionItem, HTMLElement, HTMLButtonElement][] = [];
+
+  const sync = () => {
+    for (const [item, row, header] of rows) {
+      const open = openIds.includes(item.id);
+      row.dataset.expanded = open ? 'true' : 'false';
+      header.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  };
 
   const render = () => {
     element.replaceChildren();
+    rows = [];
     element.dataset.size = state.size;
     element.dataset.expandIcon = state.expandIconPosition;
 
@@ -106,7 +116,8 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
           openIds = [item.id];
         }
 
-        render();
+        // 只翻转已有节点的状态，保留 DOM 才能让高度和 chevron 过渡真正播出来
+        sync();
         element.dispatchEvent(
           new CustomEvent('toggle', {
             detail: { id: item.id, expanded: !wasOpen, openItems: openIds.slice() },
@@ -117,6 +128,7 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
 
       row.append(header, panel);
       element.append(row);
+      rows.push([item, row, header]);
     }
 
     if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
@@ -127,8 +139,13 @@ export function FAccordion(initial: FAccordionOptions): FAccordionHandle {
     state = { ...state, ...patch };
     if ('items' in patch) {
       openIds = state.items.filter((item) => item.expanded && !item.disabled).map((item) => item.id);
+      render();
+    } else {
+      element.dataset.size = state.size;
+      element.dataset.expandIcon = state.expandIconPosition;
+      if (state.ariaLabel) element.setAttribute('aria-label', state.ariaLabel);
+      else element.removeAttribute('aria-label');
     }
-    render();
   };
 
   apply(initial);

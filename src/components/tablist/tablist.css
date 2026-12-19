@@ -1,5 +1,5 @@
 /* 标签页。照官方 Tab/TabList 抄：无容器底线，每个 tab 自己带 3px 指示条。
-   选中切换时指示条按上一页的位置做 400ms 滑动（translateX + scaleX）。 */
+   选中切换时指示条按上一页的位置滑动（333ms，colored 83ms）。 */
 
 .fc-tablist {
   display: flex;
@@ -33,8 +33,8 @@
   cursor: pointer;
   outline: none;
   transition:
-    color var(--durationFaster) var(--curveEasyEase),
-    background-color var(--durationFaster) var(--curveEasyEase);
+    color var(--fc-motionFaster) linear,
+    background-color var(--fc-motionFaster) linear;
 }
 
 /* 指示条：默认透明占位，选中才上色 */
@@ -56,7 +56,7 @@
 }
 
 .fc-tab[aria-selected='true'][data-animating='true']::after {
-  transition: transform var(--durationSlow) var(--curveDecelerateMax);
+  transition: transform var(--fc-motionSlow) var(--curveDecelerateMax);
 }
 
 .fc-tab[aria-selected='true']:hover:not(:disabled)::after {

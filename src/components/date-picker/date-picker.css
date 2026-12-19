@@ -181,8 +181,8 @@
   border-radius: var(--borderRadiusMedium);
   cursor: pointer;
   transition:
-    border-color var(--durationFast) var(--fc-curveEnter),
-    box-shadow var(--durationFast) var(--fc-curveEnter);
+    border-color var(--fc-motionFaster) linear,
+    box-shadow var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 .fc-date-picker__trigger:hover:not(:disabled) {
@@ -244,5 +244,5 @@
 }
 
 .fc-date-picker[data-open='true'] .fc-date-picker__popup {
-  animation: fc-popup-in var(--durationFast) var(--curveEasyEase);
+  animation: fc-popup-in var(--fc-motionFast) var(--fc-motionCurve);
 }

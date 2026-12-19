@@ -27,7 +27,9 @@ export function FProgress(initial: FProgressOptions = {}): FProgressHandle {
   track.setAttribute('role', 'presentation');
   track.setAttribute('aria-hidden', 'true');
   const fill = h('div', 'fc-progress__fill');
-  track.append(fill);
+  const bar1 = h('div', 'fc-progress__bar fc-progress__bar--1');
+  const bar2 = h('div', 'fc-progress__bar fc-progress__bar--2');
+  track.append(fill, bar1, bar2);
 
   const text = h('span', 'fc-progress__text');
 
@@ -78,3 +80,4 @@ export function FProgress(initial: FProgressOptions = {}): FProgressHandle {
 
   return { element, update: apply };
 }
+

@@ -55,5 +55,5 @@
 
 .fc-popover[data-open='true'] .fc-popover__surface {
   visibility: visible;
-  animation: fc-popup-in var(--durationFast) var(--curveEasyEase);
+  animation: fc-popup-in var(--fc-motionFast) var(--fc-motionCurve);
 }

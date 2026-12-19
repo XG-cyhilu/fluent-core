@@ -18,7 +18,7 @@
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-bottom-color: var(--colorNeutralStrokeAccessible);
   border-radius: var(--borderRadiusMedium);
-  transition: border-color var(--durationFaster) var(--curveEasyEase);
+  transition: border-color var(--fc-motionFaster) linear;
 }
 
 .fc-spin-button[data-size='small'] {
@@ -52,7 +52,7 @@
   border-radius: 0 0 var(--borderRadiusMedium) var(--borderRadiusMedium);
   background-color: var(--colorCompoundBrandStroke);
   transform: scaleX(0);
-  transition: transform var(--durationFaster) var(--curveAccelerateMid);
+  transition: transform var(--fc-motionFaster) cubic-bezier(1, 0, 1, 1);
   pointer-events: none;
 }
 
@@ -63,7 +63,7 @@
 
 .fc-spin-button:focus-within::after {
   transform: scaleX(1);
-  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+  transition: transform var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 .fc-spin-button__control {
@@ -103,8 +103,8 @@
   border-radius: 0;
   cursor: pointer;
   transition:
-    background-color var(--durationFaster) var(--curveEasyEase),
-    color var(--durationFaster) var(--curveEasyEase);
+    background-color var(--fc-motionFaster) linear,
+    color var(--fc-motionFaster) linear;
 }
 
 .fc-spin-button__step:hover:not(:disabled) {

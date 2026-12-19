@@ -43,19 +43,29 @@
   left: 50%;
   width: min(600px, calc(100% - 48px));
   max-height: 80vh;
-  transform: translate(-50%, -50%) scale(0.96);
+  transform: translate(-50%, -50%) scale(1.05);
   opacity: 0;
   transition:
-    transform var(--fc-durationExit) var(--fc-curveExit),
-    opacity var(--fc-durationExit) var(--fc-curveExit);
+    transform var(--fc-motionFast) var(--fc-motionCurve),
+    opacity var(--fc-motionFaster) linear;
 }
 
+/* WinUI ContentDialog：打开 1.05→1 / 250ms (0,0,0,1)，透明度 83ms 线性；
+   关闭 1→1.05 / 167ms，透明度 83ms 线性 */
 .fc-panel[data-variant='dialog'][data-open='true'] .fc-panel__surface {
   transform: translate(-50%, -50%) scale(1);
   opacity: 1;
   transition:
-    transform var(--fc-durationEnter) var(--fc-curveEnter),
-    opacity var(--fc-durationEnter) var(--fc-curveEnter);
+    transform var(--fc-motionNormal) var(--fc-motionCurve),
+    opacity var(--fc-motionFaster) linear;
+}
+
+.fc-panel[data-variant='dialog'] .fc-panel__backdrop {
+  transition: opacity var(--fc-motionFaster) linear;
+}
+
+.fc-panel[data-variant='dialog'][data-open='true'] .fc-panel__backdrop {
+  transition: opacity var(--fc-motionFaster) linear;
 }
 
 .fc-panel[data-variant='drawer'] .fc-panel__surface {

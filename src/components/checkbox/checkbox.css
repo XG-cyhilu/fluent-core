@@ -49,8 +49,8 @@
   background-color: var(--fc-checkBackground);
   pointer-events: none;
   transition:
-    background-color var(--durationFaster) var(--curveEasyEase),
-    border-color var(--durationFaster) var(--curveEasyEase);
+    background-color var(--fc-motionFaster) linear,
+    border-color var(--fc-motionFaster) linear;
 }
 
 .fc-checkbox[data-size='large'] .fc-checkbox__box {
@@ -175,7 +175,7 @@
 }
 
 .fc-checkbox__label {
-  transition: color var(--durationFaster) var(--curveEasyEase);
+  transition: color var(--fc-motionFaster) linear;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -29,7 +29,7 @@
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color var(--durationFast) var(--fc-curveEnter);
+  transition: background-color var(--fc-motionFaster) linear;
 }
 
 .fc-list[data-size='small'] .fc-list-item {
@@ -46,7 +46,7 @@
   border-radius: inherit;
   background-color: transparent;
   pointer-events: none;
-  transition: background-color var(--durationUltraFast) var(--fc-curveEnter);
+  transition: background-color var(--fc-motionFaster) linear;
 }
 
 .fc-list-item:hover:not([data-disabled='true'])::after {

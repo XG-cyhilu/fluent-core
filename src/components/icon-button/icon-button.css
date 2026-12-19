@@ -8,9 +8,9 @@
   padding: 0;
   border-radius: var(--borderRadiusMedium);
   transition:
-    background-color var(--durationFaster) var(--curveEasyEase),
-    border-color var(--durationFaster) var(--curveEasyEase),
-    color var(--durationFaster) var(--curveEasyEase);
+    background-color var(--fc-motionFaster) linear,
+    border-color var(--fc-motionFaster) linear,
+    color var(--fc-motionFaster) linear;
 }
 
 .fc-icon-btn::after {

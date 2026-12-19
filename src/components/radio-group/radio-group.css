@@ -54,10 +54,11 @@
   color: transparent;
   pointer-events: none;
   transition:
-    border-color var(--durationFaster) var(--curveEasyEase),
-    color var(--durationFaster) var(--curveEasyEase);
+    border-color var(--fc-motionFaster) linear,
+    color var(--fc-motionFaster) linear;
 }
 
+/* WinUI RadioButton CheckGlyph：hover 放大 250ms、按下缩小 250ms，曲线均 (0,0,0,1) */
 .fc-radio__dot::after {
   content: '';
   width: 16px;
@@ -65,7 +66,7 @@
   border-radius: var(--borderRadiusCircular);
   background-color: currentColor;
   transform: scale(0.625);
-  transition: transform var(--durationNormal) var(--curveEasyEase);
+  transition: transform var(--fc-motionNormal) var(--fc-motionCurve);
 }
 
 .fc-radio__label {
@@ -75,7 +76,7 @@
   margin-top: calc((16px - var(--lineHeightBase300)) / 2);
   margin-bottom: calc((16px - var(--lineHeightBase300)) / 2);
   color: var(--colorNeutralForeground3);
-  transition: color var(--durationFaster) var(--curveEasyEase);
+  transition: color var(--fc-motionFaster) linear;
 }
 
 .fc-radio[data-checked='true'] .fc-radio__dot {
@@ -84,7 +85,7 @@
 }
 
 .fc-radio[data-checked='true'] .fc-radio__dot::after {
-  animation: fc-radio-dot-in 167ms var(--curveDecelerateMid);
+  animation: fc-radio-dot-in var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 @keyframes fc-radio-dot-in {

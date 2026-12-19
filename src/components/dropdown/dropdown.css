@@ -29,7 +29,7 @@
   border-bottom-color: var(--colorNeutralStrokeAccessible);
   border-radius: var(--borderRadiusMedium);
   cursor: pointer;
-  transition: border-color var(--durationFaster) var(--curveEasyEase);
+  transition: border-color var(--fc-motionFaster) linear;
 }
 
 /* 官方焦点底线：2px compoundBrand，从中间展开 */
@@ -44,14 +44,14 @@
   border-radius: 0 0 var(--borderRadiusMedium) var(--borderRadiusMedium);
   background-color: var(--colorCompoundBrandStroke);
   transform: scaleX(0);
-  transition: transform var(--durationFaster) var(--curveAccelerateMid);
+  transition: transform var(--fc-motionFaster) cubic-bezier(1, 0, 1, 1);
   pointer-events: none;
 }
 
 .fc-dropdown:focus-within .fc-dropdown__trigger::after,
 .fc-dropdown__trigger:focus-visible::after {
   transform: scaleX(1);
-  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+  transition: transform var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -102,7 +102,7 @@
   width: 20px;
   height: 20px;
   color: var(--colorNeutralForeground3);
-  transition: transform var(--durationFaster) var(--curveEasyEase);
+  transition: transform var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 .fc-dropdown[data-open='true'] .fc-dropdown__chevron {
@@ -143,11 +143,11 @@
 
 /* WinUI SplitOpenThemeAnimation：不透明，裁剪区从 50% 高度展开满高，250ms cubic-bezier(0,0,0,1) */
 .fc-dropdown[data-open='true'] .fc-dropdown__list[data-placement='below'] {
-  animation: fc-dropdown-expand-below 250ms var(--curveDecelerateMid);
+  animation: fc-dropdown-expand-below var(--fc-motionNormal) var(--fc-motionCurve);
 }
 
 .fc-dropdown[data-open='true'] .fc-dropdown__list[data-placement='above'] {
-  animation: fc-dropdown-expand-above 250ms var(--curveDecelerateMid);
+  animation: fc-dropdown-expand-above var(--fc-motionNormal) var(--fc-motionCurve);
 }
 
 @keyframes fc-dropdown-expand-below {
@@ -182,9 +182,9 @@
   color: var(--colorNeutralForeground1);
   cursor: pointer;
   transition:
-    background-color var(--durationFaster) var(--curveEasyEase),
-    border-color var(--durationFaster) var(--curveEasyEase),
-    color var(--durationFaster) var(--curveEasyEase);
+    background-color var(--fc-motionFaster) linear,
+    border-color var(--fc-motionFaster) linear,
+    color var(--fc-motionFaster) linear;
 }
 
 /* WinUI 选中态左侧 3×16 品牌竖条（ComboBoxItemPill），按下缩到 0.625 */
@@ -200,8 +200,8 @@
   opacity: 0;
   transform: translateY(-50%) scaleY(1);
   transition:
-    opacity var(--durationFaster) var(--curveEasyEase),
-    transform 167ms var(--curveDecelerateMid);
+    opacity var(--fc-motionFaster) linear,
+    transform var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 .fc-dropdown__option[data-selected='true']::before {

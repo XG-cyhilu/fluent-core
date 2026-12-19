@@ -17,7 +17,7 @@
   border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
   border-bottom-color: var(--colorNeutralStrokeAccessible);
   border-radius: var(--borderRadiusMedium);
-  transition: border-color var(--durationFast) var(--fc-curveEnter);
+  transition: border-color var(--fc-motionFaster) linear;
 }
 
 /* 官方焦点底线：2px compoundBrand，从中间展开 */
@@ -32,13 +32,13 @@
   border-radius: 0 0 var(--borderRadiusMedium) var(--borderRadiusMedium);
   background-color: var(--colorCompoundBrandStroke);
   transform: scaleX(0);
-  transition: transform var(--durationFaster) var(--curveAccelerateMid);
+  transition: transform var(--fc-motionFaster) cubic-bezier(1, 0, 1, 1);
   pointer-events: none;
 }
 
 .fc-search-box:focus-within::after {
   transform: scaleX(1);
-  transition: transform var(--durationNormal) var(--curveDecelerateMid);
+  transition: transform var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -87,8 +87,8 @@
   border-radius: var(--borderRadiusSmall);
   cursor: pointer;
   transition:
-    color var(--durationFaster) var(--curveEasyEase),
-    background-color var(--durationFaster) var(--curveEasyEase);
+    color var(--fc-motionFaster) linear,
+    background-color var(--fc-motionFaster) linear;
 }
 
 .fc-search-box__search:hover:not(:disabled) {
@@ -142,8 +142,8 @@
   border-radius: var(--borderRadiusSmall);
   cursor: pointer;
   transition:
-    color var(--durationFaster) var(--curveEasyEase),
-    background-color var(--durationFaster) var(--curveEasyEase);
+    color var(--fc-motionFaster) linear,
+    background-color var(--fc-motionFaster) linear;
 }
 
 .fc-search-box__clear:hover:not(:disabled) {

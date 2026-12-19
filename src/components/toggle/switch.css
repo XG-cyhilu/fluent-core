@@ -1,6 +1,7 @@
 /* 开关。照 WinUI ToggleSwitch：轨道 40×20 / 32×16，里面的圆点正常 12 / 10，
-   hover 14 / 12，按下横向拉成 17×14（小号同比），200ms 曲线过渡。
-   未选中是空心轨道 + 灰色圆点；选中是 compoundBrand 轨道 + 反白圆点。 */
+   hover 14 / 12，按下横向拉成 17×14（小号同比）。
+   WinUI 动画：圆点尺寸 83ms (0,0,0,1)，轨道颜色 LinearColorKeyFrame 83ms 线性，
+   On/Off 位移按 RepositionThemeAnimation。 */
 
 .fc-switch {
   position: relative;
@@ -43,9 +44,9 @@
   background-color: transparent;
   color: var(--colorNeutralStrokeAccessible);
   transition:
-    background-color var(--durationNormal) var(--curveEasyEase),
-    border-color var(--durationNormal) var(--curveEasyEase),
-    color var(--durationNormal) var(--curveEasyEase);
+    background-color var(--fc-motionFaster) linear,
+    border-color var(--fc-motionFaster) linear,
+    color var(--fc-motionFaster) linear;
 }
 
 .fc-switch__thumb {
@@ -57,8 +58,8 @@
   border-radius: var(--borderRadiusCircular);
   background-color: currentColor;
   transition:
-    transform var(--durationNormal) var(--curveEasyEase),
-    scale var(--durationNormal) var(--curveEasyEase);
+    transform var(--fc-motionNormal) var(--fc-motionCurve),
+    scale var(--fc-motionFaster) var(--fc-motionCurve);
 }
 
 /* WinUI 圆点 hover 12→14，按下横向 17×14 */

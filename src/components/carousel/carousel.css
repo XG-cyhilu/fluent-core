@@ -16,7 +16,7 @@
 
 .fc-carousel__track {
   display: flex;
-  transition: transform var(--durationSlow) var(--curveDecelerateMid);
+  transition: transform var(--fc-motionSlow) var(--fc-motionCurve);
 }
 
 .fc-carousel__track[data-instant='true'] {
@@ -49,11 +49,11 @@
   cursor: pointer;
   transform: translateY(-50%);
   transition:
-    background-color var(--durationFaster) var(--curveEasyEase),
-    border-color var(--durationFaster) var(--curveEasyEase),
-    color var(--durationFaster) var(--curveEasyEase),
-    opacity var(--durationFaster) var(--curveEasyEase),
-    transform var(--durationFaster) var(--curveEasyEase);
+    background-color var(--fc-motionFaster) linear,
+    border-color var(--fc-motionFaster) linear,
+    color var(--fc-motionFaster) linear,
+    opacity var(--fc-motionFaster) linear,
+    transform var(--fc-motionFast) var(--fc-motionCurve);
 }
 
 .fc-carousel__nav:hover:not(:disabled) {
@@ -113,7 +113,7 @@
   border: 0;
   border-radius: var(--borderRadiusMedium);
   cursor: pointer;
-  transition: color var(--durationFaster) var(--curveEasyEase);
+  transition: color var(--fc-motionFaster) linear;
 }
 
 .fc-carousel__dot::after {
@@ -126,8 +126,8 @@
   background-color: currentColor;
   opacity: 0.6;
   transition:
-    width var(--durationNormal) var(--curveDecelerateMid),
-    opacity var(--durationFaster) var(--curveEasyEase);
+    width var(--fc-motionNormal) var(--fc-motionCurve),
+    opacity var(--fc-motionFaster) linear;
 }
 
 .fc-carousel__dot:hover::after {
