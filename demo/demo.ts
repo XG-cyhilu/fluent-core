@@ -656,8 +656,8 @@ const slide = (eyebrow: string, text: string): HTMLElement => {
     flexDirection: 'column',
     justifyContent: 'center',
     gap: '6px',
-    height: '150px',
-    padding: '24px 64px',
+    height: '184px',
+    padding: '24px 56px 48px',
     color: 'var(--colorNeutralForeground1)',
   });
   const small = document.createElement('span');

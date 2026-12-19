@@ -4,23 +4,30 @@
   position: relative;
   box-sizing: border-box;
   overflow: hidden;
+  overflow-anchor: none;
   border-radius: var(--borderRadiusMedium);
   background-color: var(--colorNeutralBackground2);
 }
 
 .fc-carousel__viewport {
+  max-width: 100%;
   overflow: hidden;
 }
 
 .fc-carousel__track {
   display: flex;
-  transition: transform var(--durationSlow) var(--fc-curveEnter);
+  transition: transform var(--durationSlow) var(--curveDecelerateMid);
+}
+
+.fc-carousel__track[data-instant='true'] {
+  transition: none;
 }
 
 .fc-carousel__slide {
   box-sizing: border-box;
   flex: 0 0 100%;
   min-width: 100%;
+  max-width: 100%;
 }
 
 .fc-carousel__nav {
@@ -30,6 +37,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 32px;
   height: 32px;
   padding: 0;
@@ -41,13 +49,22 @@
   cursor: pointer;
   transform: translateY(-50%);
   transition:
-    background-color var(--durationFast) var(--fc-curveEnter),
-    opacity var(--durationFast) var(--fc-curveEnter);
+    background-color var(--durationFaster) var(--curveEasyEase),
+    border-color var(--durationFaster) var(--curveEasyEase),
+    color var(--durationFaster) var(--curveEasyEase),
+    opacity var(--durationFaster) var(--curveEasyEase),
+    transform var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-carousel__nav:hover:not(:disabled) {
   color: var(--colorNeutralForeground1);
   background-color: var(--colorNeutralBackground1Hover);
+  border-color: var(--colorNeutralStroke1Hover);
+}
+
+.fc-carousel__nav:active:not(:disabled) {
+  background-color: var(--colorNeutralBackground1Pressed);
+  transform: translateY(-50%) scale(0.96);
 }
 
 .fc-carousel__nav:disabled {
@@ -64,9 +81,9 @@
 }
 
 .fc-carousel__nav svg {
-  width: 12px;
-  height: 12px;
-  fill: currentColor;
+  flex: none;
+  width: 20px;
+  height: 20px;
 }
 
 .fc-carousel__dots {
@@ -75,19 +92,28 @@
   left: 50%;
   z-index: 2;
   display: flex;
-  gap: 0;
+  align-items: center;
+  margin: 0;
+  border-radius: var(--borderRadiusXLarge);
+  background-color: var(--colorNeutralBackgroundAlpha);
   transform: translateX(-50%);
 }
 
-/* 官方 NavButton：内容 8×8，外圈 8 的内边距撑出点击区 */
+/* 圆点固定 24×24 点击区，内部 8×8；选中拉成 16×8，避免切换时整体位移 */
 .fc-carousel__dot {
-  box-sizing: content-box;
-  width: 8px;
-  height: 8px;
-  padding: var(--spacingVerticalS) var(--spacingHorizontalS);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--colorNeutralForeground1);
   background: transparent;
   border: 0;
+  border-radius: var(--borderRadiusMedium);
   cursor: pointer;
+  transition: color var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-carousel__dot::after {
@@ -97,11 +123,11 @@
   width: 8px;
   height: 8px;
   border-radius: var(--borderRadiusCircular);
-  background-color: var(--colorNeutralForeground1);
+  background-color: currentColor;
   opacity: 0.6;
   transition:
-    width var(--durationFast) var(--fc-curveEnter),
-    opacity var(--durationFast) var(--fc-curveEnter);
+    width var(--durationNormal) var(--curveDecelerateMid),
+    opacity var(--durationFaster) var(--curveEasyEase);
 }
 
 .fc-carousel__dot:hover::after {
@@ -113,14 +139,21 @@
 }
 
 .fc-carousel__dot[data-selected='true'] {
-  padding: var(--spacingVerticalS) var(--spacingHorizontalXS);
+  color: var(--colorCompoundBrandBackground);
 }
 
 .fc-carousel__dot[data-selected='true']::after {
   width: 16px;
   border-radius: 4px;
-  background-color: var(--colorCompoundBrandBackground);
   opacity: 1;
+}
+
+.fc-carousel__dot[data-selected='true']:hover {
+  color: var(--colorCompoundBrandBackgroundHover);
+}
+
+.fc-carousel__dot[data-selected='true']:active {
+  color: var(--colorCompoundBrandBackgroundPressed);
 }
 
 @media (prefers-reduced-motion: reduce) {
